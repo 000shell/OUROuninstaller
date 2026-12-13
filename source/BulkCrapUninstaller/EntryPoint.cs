@@ -49,6 +49,13 @@ namespace BulkCrapUninstaller
                 {
                     Application.SetCompatibleTextRenderingDefault(false);
                     Application.EnableVisualStyles();
+                    // Must run before any window is created; changing it later needs a restart
+                    Application.SetColorMode(Properties.Settings.Default.WindowColorMode switch
+                    {
+                        0 => SystemColorMode.Classic,
+                        2 => SystemColorMode.System,
+                        _ => SystemColorMode.Dark
+                    });
 
                     _mutex = new Mutex(true, MUTEX_NAME, out var createdNew);
                     if (!createdNew)

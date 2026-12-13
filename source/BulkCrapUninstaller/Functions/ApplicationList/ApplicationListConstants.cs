@@ -12,7 +12,9 @@ namespace BulkCrapUninstaller.Functions.ApplicationList
 {
     internal static class ApplicationListConstants
     {
-        public static ApplicationListColors Colors => Settings.Default.MiscColorblind ? ApplicationListColors.ColorBlind : ApplicationListColors.Normal;
+        public static ApplicationListColors Colors => System.Windows.Forms.Application.IsDarkModeEnabled
+            ? (Settings.Default.MiscColorblind ? ApplicationListColors.ColorBlindDark : ApplicationListColors.Dark)
+            : (Settings.Default.MiscColorblind ? ApplicationListColors.ColorBlind : ApplicationListColors.Normal);
 
         public static string GetApplicationCertificateText(ApplicationUninstallerEntry entry)
         {
@@ -99,7 +101,7 @@ namespace BulkCrapUninstaller.Functions.ApplicationList
                         : Colors.UnverifiedColor;
             }
 
-            return Color.White;
+            return System.Windows.Forms.Application.IsDarkModeEnabled ? Color.FromArgb(0x55, 0x55, 0x55) : Color.White;
         }
     }
 }

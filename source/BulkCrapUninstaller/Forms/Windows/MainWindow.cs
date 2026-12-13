@@ -40,6 +40,9 @@ namespace BulkCrapUninstaller.Forms
 {
     internal sealed partial class MainWindow : Form
     {
+        [System.Runtime.InteropServices.DllImport("uxtheme.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+        private static extern int SetWindowTheme(IntPtr hWnd, string pszSubAppName, string pszSubIdList);
+
         private string MainTitleBarText { get; }
 
         public static string CertificateCacheFilename { get; } = Path.Combine(Program.AssemblyLocation.FullName, "CertCache.xml");
@@ -192,6 +195,14 @@ namespace BulkCrapUninstaller.Forms
             PremadeDialogs.SendErrorAction = NBug.Exceptions.Report;
 
             SetupHotkeys();
+
+            if (Application.IsDarkModeEnabled)
+            {
+                // Native list groups/headers ignore SetColorMode; the ItemsView dark theme gives readable group text
+                uninstallerObjectListView.HandleCreated += (s, e) => SetWindowTheme(uninstallerObjectListView.Handle, "DarkMode_ItemsView", null);
+                if (uninstallerObjectListView.IsHandleCreated)
+                    SetWindowTheme(uninstallerObjectListView.Handle, "DarkMode_ItemsView", null);
+            }
 
             treeMap1.ObjectNameGetter = o => ((ApplicationUninstallerEntry)o).DisplayName;
             treeMap1.ObjectValueGetter = o => ((ApplicationUninstallerEntry)o).EstimatedSize.GetKbSize();
@@ -576,6 +587,31 @@ namespace BulkCrapUninstaller.Forms
                 !string.IsNullOrEmpty(_listView.SelectedUninstallers.FirstOrDefault()?.ModifyPath);
         }
 
+        private void AddColorModeMenu()
+        {
+            var root = new ToolStripMenuItem("Color mode");
+            var names = new[] { "Light", "Dark", "Follow system" };
+            for (var i = 0; i < names.Length; i++)
+            {
+                var mode = i;
+                var item = new ToolStripMenuItem(names[i]) { Checked = Settings.Default.WindowColorMode == mode };
+                item.Click += (s, e) =>
+                {
+                    if (Settings.Default.WindowColorMode == mode) return;
+                    Settings.Default.WindowColorMode = mode;
+                    Settings.Default.Save();
+                    if (MessageBox.Show(this, "Restart BCUninstaller now to apply the new color mode?", "Color mode",
+                            MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                        EntryPoint.Restart();
+                    else
+                        foreach (ToolStripMenuItem other in root.DropDownItems)
+                            other.Checked = ReferenceEquals(other, s);
+                };
+                root.DropDownItems.Add(item);
+            }
+            viewToolStripMenuItem.DropDownItems.Insert(viewToolStripMenuItem.DropDownItems.IndexOf(useSystemThemeToolStripMenuItem) + 1, root);
+        }
+
         private void BindControlsToSettings()
         {
             var settings = _setMan.Selected;
@@ -584,6 +620,7 @@ namespace BulkCrapUninstaller.Forms
             settings.BindControl(displayToolbarToolStripMenuItem, x => x.ToolbarsShowToolbar, this);
             settings.BindControl(displaySettingsToolStripMenuItem, x => x.ToolbarsShowSettings, this);
             settings.BindControl(useSystemThemeToolStripMenuItem, x => x.WindowUseSystemTheme, this);
+            AddColorModeMenu();
             settings.BindControl(displayStatusbarToolStripMenuItem, x => x.ToolbarsShowStatusbar, this);
 
             settings.BindControl(showColorLegendToolStripMenuItem, x => x.UninstallerListShowLegend, this);

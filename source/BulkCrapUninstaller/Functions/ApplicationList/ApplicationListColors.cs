@@ -19,6 +19,17 @@ namespace BulkCrapUninstaller.Functions.ApplicationList
             Color.FromArgb(unchecked((int) 0xff5189d3)), Color.FromArgb(unchecked((int)0xff91bfdb)),
             Color.FromArgb(unchecked((int)0xfffee090)), Color.FromArgb(unchecked((int) 0xffc9dade)));
 
+        // Dark-mode variants: muted backgrounds that keep light list text readable
+        public static ApplicationListColors Dark = new(
+            Color.FromArgb(0x1f, 0x4d, 0x2b), Color.FromArgb(0x1d, 0x3f, 0x66),
+            Color.FromArgb(0x3a, 0x3a, 0x3a), Color.FromArgb(0x5a, 0x34, 0x26),
+            Color.FromArgb(0x46, 0x30, 0x5e), Color.FromArgb(0x14, 0x52, 0x52));
+
+        public static ApplicationListColors ColorBlindDark = new(
+            Color.FromArgb(0x7a, 0x1c, 0x16), Color.FromArgb(0x7d, 0x45, 0x26),
+            Color.FromArgb(0x28, 0x44, 0x66), Color.FromArgb(0x3e, 0x5f, 0x74),
+            Color.FromArgb(0x6b, 0x5d, 0x22), Color.FromArgb(0x4a, 0x5a, 0x5e));
+
         public ApplicationListColors(Color verifiedColor, Color unverifiedColor, Color invalidColor,
             Color unregisteredColor, Color windowsFeatureColor, Color windowsStoreAppColor)
         {

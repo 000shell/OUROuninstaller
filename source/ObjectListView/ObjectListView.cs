@@ -6414,7 +6414,7 @@ namespace BrightIdeasSoftware
             const int CDDS_PREERASE = 3;
             const int CDDS_POSTERASE = 4;
             //const int CDRF_NEWFONT = 2;
-            //const int CDRF_SKIPDEFAULT = 4;
+            const int CDRF_SKIPDEFAULT = 4;
             const int CDDS_ITEM = 0x00010000;
             const int CDDS_SUBITEM = 0x00020000;
             const int CDDS_ITEMPREPAINT = (CDDS_ITEM | CDDS_PREPAINT);
@@ -6447,6 +6447,34 @@ namespace BrightIdeasSoftware
             // Ignore drawing of group items
             if (nmcustomdraw.dwItemType == 1)
             {
+                // Dark mode: native group header text stays dark blue, so draw the header ourselves
+                if (Application.IsDarkModeEnabled && nmcustomdraw.nmcd.dwDrawStage == CDDS_PREPAINT)
+                {
+                    int groupId = nmcustomdraw.nmcd.dwItemSpec.ToInt32();
+                    OLVGroup group = OLVGroups?.FirstOrDefault(x => x.GroupId == groupId);
+                    if (group != null)
+                    {
+                        NativeMethods.RECT r = nmcustomdraw.rcText;
+                        Rectangle row = Rectangle.FromLTRB(nmcustomdraw.nmcd.rc.left, r.top, nmcustomdraw.nmcd.rc.right, r.bottom);
+                        using (Graphics g = Graphics.FromHdc(nmcustomdraw.nmcd.hdc))
+                        using (SolidBrush bg = new SolidBrush(BackColor))
+                        using (Pen line = new Pen(Color.FromArgb(0x50, 0x50, 0x50)))
+                        {
+                            g.FillRectangle(bg, row);
+                            Rectangle textRect = Rectangle.FromLTRB(r.left, r.top, r.right, r.bottom);
+                            Font f = new Font(Font, FontStyle.Bold);
+                            Size sz = TextRenderer.MeasureText(g, group.Header ?? "", f);
+                            TextRenderer.DrawText(g, group.Header ?? "", f, textRect, Color.FromArgb(0x9c, 0xc8, 0xff),
+                                TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
+                            int y = row.Top + row.Height / 2;
+                            g.DrawLine(line, r.left + sz.Width + 6, y, row.Right - 4, y);
+                            f.Dispose();
+                        }
+                        m.Result = (IntPtr)CDRF_SKIPDEFAULT;
+                        return true;
+                    }
+                }
+
                 // This is the basis of an idea about how to owner draw group headers
 
                 //nmcustomdraw.clrText = ColorTranslator.ToWin32(Color.DeepPink);
