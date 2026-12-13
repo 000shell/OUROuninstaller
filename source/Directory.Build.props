@@ -6,7 +6,7 @@
 		<Copyright>Copyright Apache-2.0 © 2026</Copyright>
 
 		<Platforms>AnyCPU;x64;x86;ARM64</Platforms>
-		<TargetFramework>net8.0-windows10.0.18362.0</TargetFramework>
+		<TargetFramework>net9.0-windows10.0.18362.0</TargetFramework>
 		<TargetPlatformVersion>8.0</TargetPlatformVersion>
 
 		<OutputPath>..\..\bin\$(Configuration)\$(Platform)\</OutputPath>
@@ -14,6 +14,7 @@
 		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 
 		<Deterministic>true</Deterministic>
+		<NoWarn>$(NoWarn);WFO1000;WFO5001;WFO5002</NoWarn>
 
 		<UseWindowsForms>true</UseWindowsForms>
 		<ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
