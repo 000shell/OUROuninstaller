@@ -100,10 +100,22 @@ namespace BulkCrapUninstaller.Ouro
                     break;
                 case Button btn when Dark && Once(btn):
                     // Disabled standard buttons paint light grey in dark mode; flat ones use the dark colours
+                    var origBack = btn.BackColor;
+                    var origFore = btn.ForeColor;
                     void SyncButton()
                     {
-                        btn.FlatStyle = btn.Enabled ? FlatStyle.Standard : FlatStyle.Flat;
+                        if (btn.Enabled)
+                        {
+                            btn.FlatStyle = FlatStyle.Standard;
+                            btn.BackColor = origBack;
+                            btn.ForeColor = origFore;
+                            return;
+                        }
+                        // Explicit colours: the default back colour of a flat button is light even in dark mode
+                        btn.FlatStyle = FlatStyle.Flat;
                         btn.FlatAppearance.BorderColor = HeaderLine;
+                        btn.BackColor = InputBack;
+                        btn.ForeColor = TextDim;
                     }
                     btn.EnabledChanged += (s, e) => SyncButton();
                     SyncButton();
