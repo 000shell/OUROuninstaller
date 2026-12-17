@@ -577,12 +577,6 @@
   <data name="&gt;&gt;olvColumnUninstallerName.Type" xml:space="preserve">
     <value>BrightIdeasSoftware.OLVColumn, ObjectListView, Culture=neutral, PublicKeyToken=null</value>
   </data>
-  <data name="&gt;&gt;usageTracker1.Name" xml:space="preserve">
-    <value>usageTracker1</value>
-  </data>
-  <data name="&gt;&gt;usageTracker1.Type" xml:space="preserve">
-    <value>BulkCrapUninstaller.Functions.Tracking.UsageTracker, OUROuninstaller, Culture=neutral, PublicKeyToken=null</value>
-  </data>
   <data name="&gt;&gt;openToolStripMenuItem.Name" xml:space="preserve">
     <value>openToolStripMenuItem</value>
   </data>

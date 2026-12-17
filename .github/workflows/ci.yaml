@@ -1,6 +1,6 @@
 name: CI
 
-on: 
+on:
   push:
     branches:
     - master
@@ -16,39 +16,31 @@ jobs:
 
     steps:
     - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-    
-    - uses: microsoft/setup-msbuild@6fb02220983dee41ce7ae257b6f4d8f9bf5ed4ce # v2
 
-    - name: Restore
-      run: msbuild source\BulkCrapUninstaller.sln /t:Restore /p:Configuration=Release /p:Platform="Any CPU" /verbosity:minimal
-    
-    - name: Build
-      run: >
-           msbuild source\BulkCrapUninstaller.sln /t:Publish /p:Configuration=Release /p:Platform="Any CPU" /verbosity:minimal
-           /p:filealignment=512 /p:DeployOnBuild=true /p:PublishSingleFile=False /p:SelfContained=False /p:PublishReadyToRun=false /p:PublishTrimmed=False
-           /p:PublishProtocol=FileSystem /p:PublishDir="${{ github.workspace }}\bin\publish"
-
-    - name: Build launcher
-      run: >
-           msbuild "source\BCU-launcher\BCU-launcher.vcxproj" /t:Build /p:Configuration=Release /p:Platform=Win32 /m /verbosity:minimal
-
-    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+    - uses: actions/setup-dotnet@v4
       with:
-        name: ${{ github.event.repository.name }}_${{ github.sha }}
-        path: bin\publish
+        dotnet-version: 9.0.x
+
+    - name: Test Rust engine
+      working-directory: engine
+      run: cargo test --release
+
+    - name: Build
+      shell: pwsh
+      run: |
+        $msbuild = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.Component.MSBuild -find 'MSBuild\**\Bin\MSBuild.exe' | Select-Object -First 1
+        # The test project builds the app and the Rust engine too
+        & $msbuild source\BulkCrapUninstallerTests\BulkCrapUninstallerTests.csproj -restore -v:m -nologo `
+          -p:Configuration=Release -p:Platform=x64 "-p:OutputPath=$PWD\bin\testout\"
+        if ($LASTEXITCODE -ne 0) { exit 1 }
 
     - name: Test
-      run: >
-           dotnet test source\BulkCrapUninstallerTests\BulkCrapUninstallerTests.csproj
-           --configuration Release
-           --no-restore
-           --logger "trx;LogFileName=BulkCrapUninstallerTests.trx"
-           --results-directory "${{ github.workspace }}\TestResults"
+      run: dotnet test bin\testout\BulkCrapUninstallerTests.dll --logger "trx;LogFileName=BulkCrapUninstallerTests.trx" --results-directory TestResults
 
     - name: Upload test results
       if: always()
       uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
       with:
-        name: windows-test-results_${{ github.sha }}
+        name: test-results_${{ github.sha }}
         path: TestResults\*.trx
         if-no-files-found: warn

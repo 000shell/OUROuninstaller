@@ -875,12 +875,6 @@ If the process appears to be stuck you can click on the "Skip" button to avoid w
   <data name="&gt;&gt;toolStripButtonHelp.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripButton, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;usageTracker1.Name" xml:space="preserve">
-    <value>usageTracker1</value>
-  </data>
-  <data name="&gt;&gt;usageTracker1.Type" xml:space="preserve">
-    <value>BulkCrapUninstaller.Functions.Tracking.UsageTracker, OUROuninstaller, Culture=neutral, PublicKeyToken=null</value>
-  </data>
   <data name="&gt;&gt;forceUpdateTimer.Name" xml:space="preserve">
     <value>forceUpdateTimer</value>
   </data>

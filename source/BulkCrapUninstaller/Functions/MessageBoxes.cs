@@ -555,16 +555,32 @@ namespace BulkCrapUninstaller.Functions
                     Localisable.MessageBoxes_ModifyCommandMissing_Details, SystemIcons.Warning, Buttons.ButtonOk));
         }
 
-        internal static bool UpdateAskToDownload(Version latestVersion)
+        internal enum UpdateChoice { Download, Skip, Later }
+
+        /// <param name="canSkip">Offer "Skip this version" (automatic checks only; a manual check always asks)</param>
+        internal static UpdateChoice UpdateAskToDownload(Version latestVersion, bool canSkip)
         {
             if (latestVersion == null) throw new ArgumentNullException(nameof(latestVersion));
 
+            var heading = string.Format(CultureInfo.CurrentCulture, Localisable.MessageBoxes_UpdateAskToDownload_Message, latestVersion);
+            const string details = "The download page on GitHub has an installer and a portable version. The installer keeps your settings; extract the portable version over the old folder to keep them.";
+            if (!canSkip)
+            {
+                return CustomMessageBox.ShowDialog(DefaultOwner,
+                    new CmbBasicSettings(Localisable.MessageBoxes_Title_Search_for_updates, heading, details,
+                        SystemIcons.Information, "Download", "Later")) == CustomMessageBox.PressedButton.Middle
+                    ? UpdateChoice.Download
+                    : UpdateChoice.Later;
+            }
+
             return CustomMessageBox.ShowDialog(DefaultOwner,
-                new CmbBasicSettings(Localisable.MessageBoxes_Title_Search_for_updates,
-                    string.Format(CultureInfo.CurrentCulture, Localisable.MessageBoxes_UpdateAskToDownload_Message, latestVersion),
-            //      string.Format(CultureInfo.CurrentCulture, Localisable.MessageBoxes_UpdateAskToDownload_Details, string.Join("\n- ", changes)),
-                    string.Format(CultureInfo.CurrentCulture, "Do you want to open the download page to get the latest version of OUROuninstaller?"), //todo localize
-                    SystemIcons.Information, Buttons.ButtonYes, Buttons.ButtonNo)) == CustomMessageBox.PressedButton.Middle;
+                    new CmbBasicSettings(Localisable.MessageBoxes_Title_Search_for_updates, heading, details,
+                        SystemIcons.Information, "Download", "Skip this version", "Later")) switch
+            {
+                CustomMessageBox.PressedButton.Left => UpdateChoice.Download,
+                CustomMessageBox.PressedButton.Middle => UpdateChoice.Skip,
+                _ => UpdateChoice.Later
+            };
         }
 
         internal static void UpdateFailed(string errorMessage)

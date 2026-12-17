@@ -1,6 +1,5 @@
 ﻿using System.ComponentModel;
 using System.Windows.Forms;
-using BulkCrapUninstaller.Functions.Tracking;
 using Klocman.Controls;
 
 namespace BulkCrapUninstaller.Controls
@@ -53,7 +52,6 @@ namespace BulkCrapUninstaller.Controls
             checkBoxViewGroups = new CheckBox();
             checkBoxHighlightSpecial = new CheckBox();
             toolTip1 = new ToolTip(components);
-            usageTracker1 = new UsageTracker();
             groupBox2.SuspendLayout();
             flowLayoutPanel2.SuspendLayout();
             groupBox1.SuspendLayout();
@@ -185,10 +183,6 @@ namespace BulkCrapUninstaller.Controls
             toolTip1.SetToolTip(checkBoxHighlightSpecial, resources.GetString("checkBoxHighlightSpecial.ToolTip"));
             checkBoxHighlightSpecial.UseVisualStyleBackColor = true;
             // 
-            // usageTracker1
-            // 
-            usageTracker1.ContainerControl = this;
-            // 
             // PropertiesSidebar
             // 
             resources.ApplyResources(this, "$this");
@@ -221,7 +215,6 @@ namespace BulkCrapUninstaller.Controls
         private CheckBox checkBoxViewCheckboxes;
         private CheckBox checkBoxViewGroups;
         private ToolTip toolTip1;
-        private UsageTracker usageTracker1;
         private CheckBox checkBoxCertTest;
         private CheckBox checkBoxInvalidTest;
         private CheckBox checkBoxOrphans;

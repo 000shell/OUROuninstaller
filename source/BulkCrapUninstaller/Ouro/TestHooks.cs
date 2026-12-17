@@ -81,6 +81,15 @@ namespace BulkCrapUninstaller.Ouro
                                 btn?.PerformClick();
                                 return;
                             }
+                        case "text": // text:<TextBox name>=<value>, e.g. text:textBoxFilterText=Microsoft
+                            {
+                                var eq = arg.IndexOf('=');
+                                var name = eq < 0 ? arg : arg[..eq];
+                                var tb = FindAll<TextBox>(Current(main)).Concat(FindAll<TextBox>(main)).FirstOrDefault(x => x.Visible && x.Name == name);
+                                Log("text " + arg + (tb == null ? " (not found)" : ""));
+                                if (tb != null) tb.Text = eq < 0 ? "" : arg[(eq + 1)..];
+                                break;
+                            }
                         case "select":
                             {
                                 var ml = FindAll<ListView>(main).Where(l => l.Visible).OrderByDescending(l => l.Width * l.Height).First();

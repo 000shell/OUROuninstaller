@@ -1,6 +1,6 @@
 <Project>
 	<PropertyGroup>
-		<Version>6.3</Version>
+		<Version>1.0</Version>
 
 		<Authors>mzeera</Authors>
 		<Copyright>© 2026 mzeera · Apache-2.0</Copyright>
@@ -29,6 +29,8 @@
 		<FileAlignment>512</FileAlignment>
 		
 		<UseAppHost>true</UseAppHost>
+		<!-- English only: no translated resources, including the ones NuGet packages ship -->
+		<SatelliteResourceLanguages>en</SatelliteResourceLanguages>
 		<SelfContained>false</SelfContained>
 	</PropertyGroup>
 	

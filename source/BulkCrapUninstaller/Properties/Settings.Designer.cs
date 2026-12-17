@@ -331,7 +331,7 @@ namespace BulkCrapUninstaller.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Configuration.SettingsProviderAttribute(typeof(PortableSettingsProvider.PortableSettingsProvider))]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
         [global::System.Configuration.SettingsManageabilityAttribute(global::System.Configuration.SettingsManageability.Roaming)]
         public bool MiscCheckForUpdates {
             get {
@@ -339,6 +339,20 @@ namespace BulkCrapUninstaller.Properties {
             }
             set {
                 this["MiscCheckForUpdates"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Configuration.SettingsProviderAttribute(typeof(PortableSettingsProvider.PortableSettingsProvider))]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        [global::System.Configuration.SettingsManageabilityAttribute(global::System.Configuration.SettingsManageability.Roaming)]
+        public string MiscSkippedUpdate {
+            get {
+                return ((string)(this["MiscSkippedUpdate"]));
+            }
+            set {
+                this["MiscSkippedUpdate"] = value;
             }
         }
         
@@ -381,20 +395,6 @@ namespace BulkCrapUninstaller.Properties {
             }
             set {
                 this["MiscFeedbackNagShown"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Configuration.SettingsProviderAttribute(typeof(PortableSettingsProvider.PortableSettingsProvider))]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("False")]
-        [global::System.Configuration.SettingsManageabilityAttribute(global::System.Configuration.SettingsManageability.Roaming)]
-        public bool MiscSendStatistics {
-            get {
-                return ((bool)(this["MiscSendStatistics"]));
-            }
-            set {
-                this["MiscSendStatistics"] = value;
             }
         }
         
@@ -452,34 +452,6 @@ namespace BulkCrapUninstaller.Properties {
             }
             set {
                 this["ExternalEnable"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Configuration.SettingsProviderAttribute(typeof(PortableSettingsProvider.PortableSettingsProvider))]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("")]
-        [global::System.Configuration.SettingsManageabilityAttribute(global::System.Configuration.SettingsManageability.Roaming)]
-        public string Language {
-            get {
-                return ((string)(this["Language"]));
-            }
-            set {
-                this["Language"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Configuration.SettingsProviderAttribute(typeof(PortableSettingsProvider.PortableSettingsProvider))]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("0")]
-        [global::System.Configuration.SettingsManageabilityAttribute(global::System.Configuration.SettingsManageability.Roaming)]
-        public ulong MiscUserId {
-            get {
-                return ((ulong)(this["MiscUserId"]));
-            }
-            set {
-                this["MiscUserId"] = value;
             }
         }
         
@@ -592,20 +564,6 @@ namespace BulkCrapUninstaller.Properties {
             }
             set {
                 this["MiscAutoLoadDefaultList"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Configuration.SettingsProviderAttribute(typeof(PortableSettingsProvider.PortableSettingsProvider))]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("False")]
-        [global::System.Configuration.SettingsManageabilityAttribute(global::System.Configuration.SettingsManageability.Roaming)]
-        public bool MiscUserRatings {
-            get {
-                return ((bool)(this["MiscUserRatings"]));
-            }
-            set {
-                this["MiscUserRatings"] = value;
             }
         }
         
@@ -798,20 +756,6 @@ namespace BulkCrapUninstaller.Properties {
             }
             set {
                 this["MessagesShowAllBadJunk"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Configuration.SettingsProviderAttribute(typeof(PortableSettingsProvider.PortableSettingsProvider))]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("False")]
-        [global::System.Configuration.SettingsManageabilityAttribute(global::System.Configuration.SettingsManageability.Roaming)]
-        public bool MiscFeedbackNagNeverShow {
-            get {
-                return ((bool)(this["MiscFeedbackNagNeverShow"]));
-            }
-            set {
-                this["MiscFeedbackNagNeverShow"] = value;
             }
         }
         

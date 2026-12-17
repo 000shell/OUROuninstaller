@@ -1,0 +1,86 @@
+name: Release
+
+# Push a tag like v1.1 (matching <Version> in source/Directory.Build.props) to build the installer and
+# the portable zip, test the installer and publish both as a GitHub release.
+# Run it by hand (workflow_dispatch) for a dry run: it builds and tests, uploads the files as an artifact, publishes nothing.
+on:
+  push:
+    tags:
+    - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+
+  release:
+    runs-on: windows-2022
+
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+    - uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 9.0.x
+
+    - name: Check version
+      shell: pwsh
+      run: |
+        [xml]$props = Get-Content source\Directory.Build.props
+        $version = ($props.Project.PropertyGroup | Where-Object { $_.Version } | Select-Object -First 1).Version
+        if ($env:GITHUB_REF_TYPE -eq 'tag' -and "v$version" -ne $env:GITHUB_REF_NAME) { throw "Tag $env:GITHUB_REF_NAME does not match <Version>$version</Version>" }
+        "VERSION=$version" >> $env:GITHUB_ENV
+
+    - name: Install Inno Setup
+      shell: pwsh
+      run: |
+        $found = 6, 7 | ForEach-Object { "${env:ProgramFiles(x86)}\Inno Setup $_\ISCC.exe", "$env:ProgramFiles\Inno Setup $_\ISCC.exe" } | Where-Object { Test-Path $_ }
+        if (-not $found) { choco install innosetup --no-progress -y }
+
+    - name: Build release files
+      shell: pwsh
+      run: tools\build-release.ps1
+
+    - name: Test installer
+      shell: pwsh
+      run: |
+        $setup = "bin\release-out\OUROuninstaller-$env:VERSION-setup.exe"
+        Start-Process $setup -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait
+        $dir = "$env:ProgramFiles\OUROuninstaller"
+        foreach ($f in 'OUROuninstaller.exe', 'bcu_ffi.dll', 'SteamHelper.dll', 'StoreAppHelper.dll', 'unins000.exe') {
+          if (-not (Test-Path "$dir\$f")) { throw "Not installed: $f" }
+        }
+        $key = Get-ChildItem HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall |
+          Where-Object PSChildName -like '*e20112be-d16c-48dd-b3a2-a819c3b4fb21*' | Get-ItemProperty
+        if (-not $key) { throw 'No uninstall entry' }
+        if ($key.DisplayVersion -ne $env:VERSION) { throw "DisplayVersion is $($key.DisplayVersion)" }
+        if ($key.InstallLocation.TrimEnd('\') -ne $dir) { throw "InstallLocation is $($key.InstallLocation)" }
+
+        Start-Process "$dir\unins000.exe" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait
+        # The uninstaller runs from a temporary copy: wait until it is done
+        for ($i = 0; $i -lt 60 -and (Test-Path "$dir\OUROuninstaller.exe"); $i++) { Start-Sleep 1 }
+        if (Test-Path "$dir\OUROuninstaller.exe") { throw 'Uninstall left the program behind' }
+        Write-Host 'Install and uninstall OK'
+
+    - name: Upload files (dry run)
+      if: github.ref_type != 'tag'
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      with:
+        name: release-files_${{ github.sha }}
+        path: bin/release-out/*
+
+    - name: Publish release
+      if: github.ref_type == 'tag'
+      shell: pwsh
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        $notes = @"
+        **Which file?**
+        - ``OUROuninstaller-$env:VERSION-setup.exe``: installer (Start menu shortcut, uninstall from Windows settings).
+        - ``OUROuninstaller-$env:VERSION-portable.zip``: extract and run ``OUROuninstaller.exe``, nothing is installed.
+
+        Both include .NET. The files are not code-signed: if Windows SmartScreen shows "Windows protected your PC", click **More info** and then **Run anyway**. Checksums are in ``SHA256SUMS.txt``.
+        "@
+        gh release create $env:GITHUB_REF_NAME (Get-ChildItem bin\release-out -File).FullName --title "OUROuninstaller $env:VERSION" --notes $notes

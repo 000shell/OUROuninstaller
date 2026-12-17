@@ -1,7 +1,6 @@
 ﻿using System.ComponentModel;
 using System.Windows.Forms;
 using BrightIdeasSoftware;
-using BulkCrapUninstaller.Functions.Tracking;
 
 namespace BulkCrapUninstaller.Forms
 {
@@ -66,7 +65,6 @@ namespace BulkCrapUninstaller.Forms
             toolStripButtonSettings = new ToolStripButton();
             toolStripButtonHelp = new ToolStripButton();
             label2 = new Label();
-            usageTracker1 = new UsageTracker();
             panel3 = new Panel();
             panel1 = new Panel();
             pictureBox1 = new PictureBox();
@@ -290,10 +288,6 @@ namespace BulkCrapUninstaller.Forms
             resources.ApplyResources(label2, "label2");
             label2.Name = "label2";
             // 
-            // usageTracker1
-            // 
-            usageTracker1.ContainerControl = this;
-            // 
             // panel3
             // 
             panel3.Controls.Add(label1);
@@ -379,7 +373,6 @@ namespace BulkCrapUninstaller.Forms
         private GroupBox groupBox1;
         private Label label2;
         private Label label3;
-        private UsageTracker usageTracker1;
         private Panel panel3;
         private PictureBox pictureBox1;
         private FlowLayoutPanel flowLayoutPanel1;

@@ -55,12 +55,9 @@ namespace BulkCrapUninstaller.Forms
             button10 = new Button();
             button11 = new Button();
             button12 = new Button();
-            button13 = new Button();
-            button6 = new Button();
             button7 = new Button();
             button8 = new Button();
             button9 = new Button();
-            button14 = new Button();
             checkBoxSysRestoreAvail = new CheckBox();
             button15 = new Button();
             button16 = new Button();
@@ -336,12 +333,9 @@ namespace BulkCrapUninstaller.Forms
             flowLayoutPanel1.Controls.Add(button10);
             flowLayoutPanel1.Controls.Add(button11);
             flowLayoutPanel1.Controls.Add(button12);
-            flowLayoutPanel1.Controls.Add(button13);
-            flowLayoutPanel1.Controls.Add(button6);
             flowLayoutPanel1.Controls.Add(button7);
             flowLayoutPanel1.Controls.Add(button8);
             flowLayoutPanel1.Controls.Add(button9);
-            flowLayoutPanel1.Controls.Add(button14);
             flowLayoutPanel1.Controls.Add(checkBoxSysRestoreAvail);
             flowLayoutPanel1.Controls.Add(button15);
             flowLayoutPanel1.Controls.Add(button16);
@@ -393,32 +387,6 @@ namespace BulkCrapUninstaller.Forms
             button12.UseVisualStyleBackColor = true;
             button12.Click += TestCrashUiThread;
             // 
-            // button13
-            // 
-            button13.AutoSize = true;
-            button13.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            button13.Location = new System.Drawing.Point(386, 3);
-            button13.Margin = new Padding(4, 3, 4, 3);
-            button13.Name = "button13";
-            button13.Size = new System.Drawing.Size(130, 25);
-            button13.TabIndex = 4;
-            button13.Text = "Finish collecting stats";
-            button13.UseVisualStyleBackColor = true;
-            button13.Click += button13_Click;
-            // 
-            // button6
-            // 
-            button6.AutoSize = true;
-            button6.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            button6.Location = new System.Drawing.Point(4, 34);
-            button6.Margin = new Padding(4, 3, 4, 3);
-            button6.Name = "button6";
-            button6.Size = new System.Drawing.Size(70, 25);
-            button6.TabIndex = 8;
-            button6.Text = "Send stats";
-            button6.UseVisualStyleBackColor = true;
-            button6.Click += button6_Click;
-            // 
             // button7
             // 
             button7.AutoSize = true;
@@ -457,20 +425,6 @@ namespace BulkCrapUninstaller.Forms
             button9.Text = "Soft crash";
             button9.UseVisualStyleBackColor = true;
             button9.Click += SoftCrash;
-            // 
-            // button14
-            // 
-            button14.AutoSize = true;
-            button14.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            flowLayoutPanel1.SetFlowBreak(button14, true);
-            button14.Location = new System.Drawing.Point(343, 34);
-            button14.Margin = new Padding(4, 3, 4, 3);
-            button14.Name = "button14";
-            button14.Size = new System.Drawing.Size(90, 25);
-            button14.TabIndex = 12;
-            button14.Text = "Feedback box";
-            button14.UseVisualStyleBackColor = true;
-            button14.Click += button14_Click;
             // 
             // checkBoxSysRestoreAvail
             // 
@@ -595,12 +549,9 @@ namespace BulkCrapUninstaller.Forms
         private Button button10;
         private Button button11;
         private Button button12;
-        private Button button13;
-        private Button button6;
         private Button button7;
         private Button button8;
         private Button button9;
-        private Button button14;
         private Button button15;
         private Button button16;
         private Button button17;

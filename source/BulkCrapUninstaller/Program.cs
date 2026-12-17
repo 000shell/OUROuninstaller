@@ -7,14 +7,10 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Net.Http;
-using System.Net.NetworkInformation;
 using System.Reflection;
 using System.Runtime.InteropServices;
-using System.Security.Principal;
 using System.Xml.Linq;
 using BulkCrapUninstaller.Forms;
-using BulkCrapUninstaller.Functions.Ratings;
 using BulkCrapUninstaller.Properties;
 using Klocman.Extensions;
 using Klocman.Forms.Tools;
@@ -135,35 +131,8 @@ namespace BulkCrapUninstaller
                 Settings.Default.Reload();
             }
 
-            // Ensure the user ID is valid
-            if (Settings.Default.MiscUserId == 0)
-                Settings.Default.MiscUserId = GetUniqueUserId();
-
             if (IsAfterUpgrade)
                 ClearCaches(false);
-        }
-
-        /// <summary>
-        /// Get an ID that is unlikely to be duplicate but that should always return the same on current pc
-        /// </summary>
-        private static ulong GetUniqueUserId()
-        {
-            var windowsIdentity = WindowsIdentity.GetCurrent();
-
-            string networkIdentity;
-            try
-            {
-                var networkInterfaces = NetworkInterface.GetAllNetworkInterfaces();
-                networkIdentity = string.Join("", networkInterfaces.Select(x => x.GetPhysicalAddress().ToString()));
-            }
-            catch (Exception e)
-            {
-                Console.WriteLine(e);
-                networkIdentity = e.ToString();
-            }
-
-            var idStr = windowsIdentity.User?.Value + string.Join("", windowsIdentity.Claims.Select(x => x.Value)) + networkIdentity;
-            return UninstallerRatingManager.Utils.StableHash(idStr);
         }
 
         /// <summary>
@@ -173,7 +142,7 @@ namespace BulkCrapUninstaller
         private static void GetInstalledRegKey()
         {
             // This GUID is the AppID from the installer. It can end with an optional identifier if the installer had to create a new key because of a conflict.
-            const string appId = "f4fef76c-1aa9-441c-af7e-d27f58d898d1";
+            const string appId = "e20112be-d16c-48dd-b3a2-a819c3b4fb21"; // installer/OUROuninstaller.iss AppId
             const string regUninstallersKeyDirect = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall";
 
             try
@@ -208,59 +177,6 @@ namespace BulkCrapUninstaller
             }
         }
 
-        public static void StartLogCleaner()
-        {
-            try
-            {
-                const string cleanerName = "CleanLogs.bat";
-                var cleanerPath = Path.Combine(AssemblyLocation.FullName, cleanerName);
-
-                if (!File.Exists(cleanerPath))
-                {
-                    Console.WriteLine(@"WARNING: CleanLogs.bat doesn't exist, can't clean logs.");
-                    return;
-                }
-
-                var cleanerUri = PathToUri(cleanerPath);
-                if (cleanerUri.IsUnc)
-                {
-                    // 'cmd.exe /c start' doesn't work with UNC paths, script has to run in foreground.
-                    Process.Start(new ProcessStartInfo(cleanerPath) { UseShellExecute = true });
-                }
-                else
-                {
-                    // Run cleanup script in minimized cmd window
-                    var ps = new ProcessStartInfo
-                    {
-                        WorkingDirectory = AssemblyLocation.FullName,
-                        FileName = "cmd.exe",
-                        Arguments = "/c start /min " + cleanerName,
-                        UseShellExecute = true,
-                        WindowStyle = ProcessWindowStyle.Minimized
-                    };
-                    Process.Start(ps);
-                }
-            }
-            catch (Exception ex)
-            {
-                // Ignore errors, not critical
-                Console.WriteLine(ex);
-            }
-        }
-
-        private static Uri PathToUri(string filePath)
-        {
-            try
-            {
-                return new Uri(filePath);
-            }
-            catch (UriFormatException)
-            {
-                filePath = Path.GetFullPath(filePath);
-                return new Uri(filePath);
-            }
-        }
-
         public static void ClearCaches(bool showErrors)
         {
             try
@@ -275,19 +191,6 @@ namespace BulkCrapUninstaller
                 else
                     Console.WriteLine(systemException);
             }
-        }
-
-        /// <summary>
-        /// OUROuninstaller has no home server: crash reports, usage statistics and ratings are never sent.
-        /// Every request fails the same way as when the server is offline, which all callers already handle.
-        /// </summary>
-        public static HttpClient HomeServerClient => new(new NoServer()) { BaseAddress = new Uri("http://localhost/") };
-
-        private sealed class NoServer : HttpMessageHandler
-        {
-            protected override System.Threading.Tasks.Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,
-                System.Threading.CancellationToken cancellationToken) =>
-                throw new HttpRequestException("OUROuninstaller has no home server");
         }
     }
 }

@@ -55,16 +55,8 @@
             flowLayoutPanel2 = new System.Windows.Forms.FlowLayoutPanel();
             p4netTitle = new System.Windows.Forms.Label();
             p4netDesc = new System.Windows.Forms.Label();
-            p4netDesc1 = new System.Windows.Forms.Label();
-            p4netDesc2 = new System.Windows.Forms.Label();
-            p4netDesc3 = new System.Windows.Forms.Label();
-            p4netDesc4 = new System.Windows.Forms.Label();
-            p4netErrors = new System.Windows.Forms.Label();
             checkBoxUpdateSearch = new System.Windows.Forms.CheckBox();
             p4netUpdateAdd = new System.Windows.Forms.Label();
-            checkBoxSendStats = new System.Windows.Forms.CheckBox();
-            p4netUsageAdd = new System.Windows.Forms.Label();
-            checkBoxRatings = new System.Windows.Forms.CheckBox();
             panel5 = new System.Windows.Forms.Panel();
             pageCorrupted = new System.Windows.Forms.Panel();
             flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
@@ -110,13 +102,6 @@
             flowLayoutPanel5 = new System.Windows.Forms.FlowLayoutPanel();
             p1welcomeHeading = new System.Windows.Forms.Label();
             p1welcomeSubheading = new System.Windows.Forms.Label();
-            p1languageHeading = new System.Windows.Forms.Label();
-            p1languageDesc = new System.Windows.Forms.Label();
-            panel9 = new System.Windows.Forms.Panel();
-            comboBoxLanguage = new System.Windows.Forms.ComboBox();
-            buttonLanguageApply = new System.Windows.Forms.Button();
-            p1languageExtradetails = new System.Windows.Forms.Label();
-            p1linkLabelContact = new System.Windows.Forms.LinkLabel();
             panel1 = new System.Windows.Forms.Panel();
             pictureBox1 = new System.Windows.Forms.PictureBox();
             label2 = new System.Windows.Forms.Label();
@@ -136,7 +121,6 @@
             flowLayoutPanel3.SuspendLayout();
             page1.SuspendLayout();
             flowLayoutPanel5.SuspendLayout();
-            panel9.SuspendLayout();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
@@ -306,16 +290,8 @@
             // 
             flowLayoutPanel2.Controls.Add(p4netTitle);
             flowLayoutPanel2.Controls.Add(p4netDesc);
-            flowLayoutPanel2.Controls.Add(p4netDesc1);
-            flowLayoutPanel2.Controls.Add(p4netDesc2);
-            flowLayoutPanel2.Controls.Add(p4netDesc3);
-            flowLayoutPanel2.Controls.Add(p4netDesc4);
-            flowLayoutPanel2.Controls.Add(p4netErrors);
             flowLayoutPanel2.Controls.Add(checkBoxUpdateSearch);
             flowLayoutPanel2.Controls.Add(p4netUpdateAdd);
-            flowLayoutPanel2.Controls.Add(checkBoxSendStats);
-            flowLayoutPanel2.Controls.Add(p4netUsageAdd);
-            flowLayoutPanel2.Controls.Add(checkBoxRatings);
             resources.ApplyResources(flowLayoutPanel2, "flowLayoutPanel2");
             flowLayoutPanel2.Name = "flowLayoutPanel2";
             // 
@@ -329,31 +305,6 @@
             resources.ApplyResources(p4netDesc, "p4netDesc");
             p4netDesc.Name = "p4netDesc";
             // 
-            // p4netDesc1
-            // 
-            resources.ApplyResources(p4netDesc1, "p4netDesc1");
-            p4netDesc1.Name = "p4netDesc1";
-            // 
-            // p4netDesc2
-            // 
-            resources.ApplyResources(p4netDesc2, "p4netDesc2");
-            p4netDesc2.Name = "p4netDesc2";
-            // 
-            // p4netDesc3
-            // 
-            resources.ApplyResources(p4netDesc3, "p4netDesc3");
-            p4netDesc3.Name = "p4netDesc3";
-            // 
-            // p4netDesc4
-            // 
-            resources.ApplyResources(p4netDesc4, "p4netDesc4");
-            p4netDesc4.Name = "p4netDesc4";
-            // 
-            // p4netErrors
-            // 
-            resources.ApplyResources(p4netErrors, "p4netErrors");
-            p4netErrors.Name = "p4netErrors";
-            // 
             // checkBoxUpdateSearch
             // 
             resources.ApplyResources(checkBoxUpdateSearch, "checkBoxUpdateSearch");
@@ -364,23 +315,6 @@
             // 
             resources.ApplyResources(p4netUpdateAdd, "p4netUpdateAdd");
             p4netUpdateAdd.Name = "p4netUpdateAdd";
-            // 
-            // checkBoxSendStats
-            // 
-            resources.ApplyResources(checkBoxSendStats, "checkBoxSendStats");
-            checkBoxSendStats.Name = "checkBoxSendStats";
-            checkBoxSendStats.UseVisualStyleBackColor = true;
-            // 
-            // p4netUsageAdd
-            // 
-            resources.ApplyResources(p4netUsageAdd, "p4netUsageAdd");
-            p4netUsageAdd.Name = "p4netUsageAdd";
-            // 
-            // checkBoxRatings
-            // 
-            resources.ApplyResources(checkBoxRatings, "checkBoxRatings");
-            checkBoxRatings.Name = "checkBoxRatings";
-            checkBoxRatings.UseVisualStyleBackColor = true;
             // 
             // panel5
             // 
@@ -640,11 +574,6 @@
             // 
             flowLayoutPanel5.Controls.Add(p1welcomeHeading);
             flowLayoutPanel5.Controls.Add(p1welcomeSubheading);
-            flowLayoutPanel5.Controls.Add(p1languageHeading);
-            flowLayoutPanel5.Controls.Add(p1languageDesc);
-            flowLayoutPanel5.Controls.Add(panel9);
-            flowLayoutPanel5.Controls.Add(p1languageExtradetails);
-            flowLayoutPanel5.Controls.Add(p1linkLabelContact);
             resources.ApplyResources(flowLayoutPanel5, "flowLayoutPanel5");
             flowLayoutPanel5.Name = "flowLayoutPanel5";
             // 
@@ -657,49 +586,6 @@
             // 
             resources.ApplyResources(p1welcomeSubheading, "p1welcomeSubheading");
             p1welcomeSubheading.Name = "p1welcomeSubheading";
-            // 
-            // p1languageHeading
-            // 
-            resources.ApplyResources(p1languageHeading, "p1languageHeading");
-            p1languageHeading.Name = "p1languageHeading";
-            // 
-            // p1languageDesc
-            // 
-            resources.ApplyResources(p1languageDesc, "p1languageDesc");
-            p1languageDesc.Name = "p1languageDesc";
-            // 
-            // panel9
-            // 
-            panel9.Controls.Add(comboBoxLanguage);
-            panel9.Controls.Add(buttonLanguageApply);
-            resources.ApplyResources(panel9, "panel9");
-            panel9.Name = "panel9";
-            // 
-            // comboBoxLanguage
-            // 
-            comboBoxLanguage.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            comboBoxLanguage.FormattingEnabled = true;
-            resources.ApplyResources(comboBoxLanguage, "comboBoxLanguage");
-            comboBoxLanguage.Name = "comboBoxLanguage";
-            // 
-            // buttonLanguageApply
-            // 
-            resources.ApplyResources(buttonLanguageApply, "buttonLanguageApply");
-            buttonLanguageApply.Name = "buttonLanguageApply";
-            buttonLanguageApply.UseVisualStyleBackColor = true;
-            buttonLanguageApply.Click += buttonLanguageApply_Click;
-            // 
-            // p1languageExtradetails
-            // 
-            resources.ApplyResources(p1languageExtradetails, "p1languageExtradetails");
-            p1languageExtradetails.Name = "p1languageExtradetails";
-            // 
-            // p1linkLabelContact
-            // 
-            resources.ApplyResources(p1linkLabelContact, "p1linkLabelContact");
-            p1linkLabelContact.Name = "p1linkLabelContact";
-            p1linkLabelContact.TabStop = true;
-            p1linkLabelContact.LinkClicked += OpenContactForm;
             // 
             // panel1
             // 
@@ -768,7 +654,6 @@
             page1.ResumeLayout(false);
             flowLayoutPanel5.ResumeLayout(false);
             flowLayoutPanel5.PerformLayout();
-            panel9.ResumeLayout(false);
             panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
@@ -791,26 +676,13 @@
         private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel2;
         private System.Windows.Forms.Label p4netTitle;
         private System.Windows.Forms.Label p4netDesc;
-        private System.Windows.Forms.Label p4netDesc1;
-        private System.Windows.Forms.Label p4netDesc2;
-        private System.Windows.Forms.Label p4netDesc3;
-        private System.Windows.Forms.Label p4netErrors;
         private System.Windows.Forms.CheckBox checkBoxUpdateSearch;
         private System.Windows.Forms.Label p4netUpdateAdd;
-        private System.Windows.Forms.CheckBox checkBoxSendStats;
-        private System.Windows.Forms.Label p4netUsageAdd;
         private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel3;
         private System.Windows.Forms.Label p2viewTitle;
         private System.Windows.Forms.Label p2viewDetail;
         private System.Windows.Forms.Label p2viewAdd;
         private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel5;
-        private System.Windows.Forms.Label p1languageHeading;
-        private System.Windows.Forms.Label p1languageDesc;
-        private System.Windows.Forms.Panel panel9;
-        private System.Windows.Forms.ComboBox comboBoxLanguage;
-        private System.Windows.Forms.Button buttonLanguageApply;
-        private System.Windows.Forms.Label p1languageExtradetails;
-        private System.Windows.Forms.LinkLabel p1linkLabelContact;
         private System.Windows.Forms.Label p2viewDetail1;
         private System.Windows.Forms.Label p2viewDetail2;
         private System.Windows.Forms.Label p2viewDetail3;
@@ -862,8 +734,6 @@
         private System.Windows.Forms.CheckBox checkBoxGroups;
         private System.Windows.Forms.CheckBox checkBoxCheckboxes;
         private System.Windows.Forms.Button buttonMore;
-        private System.Windows.Forms.Label p4netDesc4;
-        private System.Windows.Forms.CheckBox checkBoxRatings;
         private System.Windows.Forms.Button buttonHelp;
         private System.Windows.Forms.Label labelProgress;
         private System.Windows.Forms.Panel panel4;

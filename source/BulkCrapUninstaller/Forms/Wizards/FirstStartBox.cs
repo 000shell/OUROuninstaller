@@ -4,7 +4,6 @@
 */
 
 using System;
-using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
 using BulkCrapUninstaller.Functions;
@@ -38,7 +37,6 @@ namespace BulkCrapUninstaller.Forms
 
             Icon = Resources.Icon_Logo;
 
-            p1linkLabelContact.TabStop = false;
             p5LinkHomepage.TabStop = false;
             p5LinkContact.TabStop = false;
 
@@ -60,40 +58,11 @@ namespace BulkCrapUninstaller.Forms
             _settings.BindControl(checkBoxOrphans, x => x.AdvancedDisplayOrphans, this);
 
             // Network
-            _settings.BindControl(checkBoxSendStats, x => x.MiscSendStatistics, this);
             _settings.BindControl(checkBoxUpdateSearch, x => x.MiscCheckForUpdates, this);
-            _settings.BindControl(checkBoxRatings, x => x.MiscUserRatings, this);
-
-            comboBoxLanguage.Items.Add(Localisable.DefaultLanguage);
-            foreach (var languageCode in CultureConfigurator.SupportedLanguages.OrderBy(x => x.DisplayName))
-            {
-                comboBoxLanguage.Items.Add(new ComboBoxWrapper<CultureInfo>(languageCode, x => x.DisplayName));
-            }
-
-            var selectedItem = comboBoxLanguage.Items.OfType<ComboBoxWrapper<CultureInfo>>()
-                .FirstOrDefault(x => x.WrappedObject.Name.Equals(_settings.Settings.Language));
-            if (selectedItem != null)
-            {
-                comboBoxLanguage.SelectedItem = selectedItem;
-            }
-            else
-            {
-                comboBoxLanguage.SelectedIndex = 0;
-            }
 
             _settings.SendUpdates(this);
 
             UpdatePageEnabledState();
-        }
-
-        private void buttonLanguageApply_Click(object sender, EventArgs e)
-        {
-            _settings.Settings.Language = comboBoxLanguage.SelectedIndex == 0 ? string.Empty :
-                ((ComboBoxWrapper<CultureInfo>)comboBoxLanguage.SelectedItem).WrappedObject.Name;
-
-            _settings.Settings.Save();
-
-            EntryPoint.Restart();
         }
 
         private void buttonNext_Click(object sender, EventArgs e)

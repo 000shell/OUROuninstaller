@@ -11,7 +11,6 @@ using System.Threading;
 using System.Windows.Forms;
 using BulkCrapUninstaller.Functions;
 using BulkCrapUninstaller.Functions.ApplicationList;
-using BulkCrapUninstaller.Functions.Tracking;
 using BulkCrapUninstaller.Properties;
 using Klocman.Binding.Settings;
 using Klocman.Forms.Tools;
@@ -58,11 +57,6 @@ namespace BulkCrapUninstaller.Forms
             checkBoxSysRestoreAvail.Checked = SysRestore.SysRestoreAvailable();
         }
 
-        private void button13_Click(object sender, EventArgs e)
-        {
-            UsageManager.FinishCollectingData();
-        }
-
         private void button1_Click_1(object sender, EventArgs e)
         {
             _settings.SendUpdates(this);
@@ -97,11 +91,6 @@ namespace BulkCrapUninstaller.Forms
             {
                 settingsW.ShowDialog();
             }
-        }
-
-        private void button6_Click(object sender, EventArgs e)
-        {
-            UsageManager.SendUsageData();
         }
 
         private void button7_Click(object sender, EventArgs e)
@@ -160,13 +149,11 @@ namespace BulkCrapUninstaller.Forms
 
         private void TestCrashBackgroundThread(object sender, EventArgs e)
         {
-            NBug.Settings.ReleaseMode = false;
             new Thread(() => throw new ArgumentException("TestCrashBackgroundThread", new IOException("Inner exception"))).Start();
         }
 
         private void TestCrashUiThread(object sender, EventArgs e)
         {
-            NBug.Settings.ReleaseMode = false;
             throw new ArgumentException("TestCrashUiThread", new IOException("Inner exception"));
         }
 
@@ -197,11 +184,6 @@ namespace BulkCrapUninstaller.Forms
             {
                 PremadeDialogs.GenericError(ex);
             }
-        }
-
-        private void button14_Click(object sender, EventArgs e)
-        {
-            FeedbackBox.ShowFeedbackBox(this, true);
         }
 
         private static long _currentRestoreId;

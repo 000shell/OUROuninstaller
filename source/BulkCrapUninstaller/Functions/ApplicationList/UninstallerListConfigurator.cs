@@ -8,7 +8,6 @@ using System.Collections.Generic;
 using System.Windows.Forms;
 using BrightIdeasSoftware;
 using BulkCrapUninstaller.Forms;
-using BulkCrapUninstaller.Functions.Ratings;
 using BulkCrapUninstaller.Properties;
 using Klocman.Binding.Settings;
 using Klocman.Extensions;
@@ -46,17 +45,9 @@ namespace BulkCrapUninstaller.Functions.ApplicationList
             };
 
             SetupListView();
-
-            RatingManagerWrapper = new RatingManagerWrapper();
-            RatingManagerWrapper.InitializeRatingColumn(_reference.olvColumnRating, _reference.uninstallerObjectListView);
-            _reference.FormClosed += (x, y) => { RatingManagerWrapper.ProcessGatheredRatings(); };
-
-            _settings.Subscribe((sender, args) => RatingManagerWrapper.InitializeRatings(), x => x.MiscUserRatings, this);
         }
 
         public ITestEntry FilteringOverride { get; set; }
-
-        public RatingManagerWrapper RatingManagerWrapper { get; }
 
         public void Dispose()
         {

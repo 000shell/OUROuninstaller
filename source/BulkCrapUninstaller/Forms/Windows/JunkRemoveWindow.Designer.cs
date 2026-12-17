@@ -1,7 +1,6 @@
 ﻿using System.ComponentModel;
 using System.Windows.Forms;
 using BrightIdeasSoftware;
-using BulkCrapUninstaller.Functions.Tracking;
 
 namespace BulkCrapUninstaller.Forms
 {
@@ -51,7 +50,6 @@ namespace BulkCrapUninstaller.Forms
             headerIntro = new Label();
             headerConfTitle = new Label();
             headerConfInfo = new Label();
-            usageTracker1 = new UsageTracker();
             listViewContextMenuStrip = new ContextMenuStrip(components);
             openToolStripMenuItem = new ToolStripMenuItem();
             toolStripSeparator1 = new ToolStripSeparator();
@@ -188,10 +186,6 @@ namespace BulkCrapUninstaller.Forms
             resources.ApplyResources(headerConfInfo, "headerConfInfo");
             headerConfInfo.Name = "headerConfInfo";
             // 
-            // usageTracker1
-            // 
-            usageTracker1.ContainerControl = this;
-            // 
             // listViewContextMenuStrip
             // 
             listViewContextMenuStrip.Items.AddRange(new ToolStripItem[] { openToolStripMenuItem, toolStripSeparator1, copyToClipboardToolStripMenuItem, detailsToolStripMenuItem });
@@ -259,7 +253,6 @@ namespace BulkCrapUninstaller.Forms
         private OLVColumn olvColumnPath;
         private OLVColumn olvColumnSafety;
         private OLVColumn olvColumnUninstallerName;
-        private UsageTracker usageTracker1;
         private FlowLayoutPanel flowLayoutPanel1;
         private Label headerConfInfo;
         private Label headerIntro;

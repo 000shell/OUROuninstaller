@@ -2,7 +2,6 @@ using System.ComponentModel;
 using System.Windows.Forms;
 using BrightIdeasSoftware;
 using BulkCrapUninstaller.Controls;
-using BulkCrapUninstaller.Functions.Tracking;
 
 namespace BulkCrapUninstaller.Forms
 {
@@ -31,7 +30,6 @@ namespace BulkCrapUninstaller.Forms
             olvColumnDisplayName = new OLVColumn();
             olvColumnPublisher = new OLVColumn();
             olvColumnCertificate = new OLVColumn();
-            olvColumnRating = new OLVColumn();
             olvColumnDisplayVersion = new OLVColumn();
             olvColumnInstallDate = new OLVColumn();
             olvColumnSize = new OLVColumn();
@@ -116,7 +114,6 @@ namespace BulkCrapUninstaller.Forms
             sourceForgecomToolStripMenuItem = new ToolStripMenuItem();
             gitHubcomToolStripMenuItem = new ToolStripMenuItem();
             fileHippocomToolStripMenuItem = new ToolStripMenuItem();
-            rateToolStripMenuItem = new ToolStripMenuItem();
             toolStripSeparator7 = new ToolStripSeparator();
             propertiesContextMenuStripItem = new ToolStripMenuItem();
             exportDialog = new SaveFileDialog();
@@ -185,7 +182,6 @@ namespace BulkCrapUninstaller.Forms
             toolStripMenuItem18 = new ToolStripMenuItem();
             toolStripMenuItem20 = new ToolStripMenuItem();
             toolStripMenuItem19 = new ToolStripMenuItem();
-            rateToolStripMenuItem1 = new ToolStripMenuItem();
             toolStripSeparator15 = new ToolStripSeparator();
             propertiesToolStripMenuItem = new ToolStripMenuItem();
             advancedOperationsToolStripMenuItem = new ToolStripMenuItem();
@@ -234,7 +230,6 @@ namespace BulkCrapUninstaller.Forms
             createBackupFileDialog = new SaveFileDialog();
             globalHotkeys1 = new Klocman.Subsystems.GlobalHotkeys();
             splashScreen1 = new Klocman.Forms.SplashScreen();
-            usageTracker = new UsageTracker();
             editCustomNoteMenuItem = new ToolStripMenuItem();
             ((ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
@@ -303,7 +298,6 @@ namespace BulkCrapUninstaller.Forms
             uninstallerObjectListView.AllColumns.Add(olvColumnCustomNote);
             uninstallerObjectListView.AllColumns.Add(olvColumnPublisher);
             uninstallerObjectListView.AllColumns.Add(olvColumnCertificate);
-            uninstallerObjectListView.AllColumns.Add(olvColumnRating);
             uninstallerObjectListView.AllColumns.Add(olvColumnDisplayVersion);
             uninstallerObjectListView.AllColumns.Add(olvColumnInstallDate);
             uninstallerObjectListView.AllColumns.Add(olvColumnSize);
@@ -325,7 +319,7 @@ namespace BulkCrapUninstaller.Forms
             uninstallerObjectListView.CellEditActivation = ObjectListView.CellEditActivateMode.DoubleClick;
             uninstallerObjectListView.CellEditUseWholeCell = false;
             uninstallerObjectListView.CheckBoxes = true;
-            uninstallerObjectListView.Columns.AddRange(new ColumnHeader[] { olvColumnDisplayName, olvColumnCustomNote, olvColumnPublisher, olvColumnCertificate, olvColumnRating, olvColumnDisplayVersion, olvColumnInstallDate, olvColumnSize, olvColumnStartup, olvColumnIs64, olvColumnUninstallString, olvColumnAbout, olvColumnInstallSource, olvColumnInstallLocation, olvColumnUninstallerKind, olvColumnSystemComponent, olvColumnProtected, olvColumnIntegrity, olvColumnRegistryKeyName, olvColumnGuid, olvColumnQuietUninstallString });
+            uninstallerObjectListView.Columns.AddRange(new ColumnHeader[] { olvColumnDisplayName, olvColumnCustomNote, olvColumnPublisher, olvColumnCertificate, olvColumnDisplayVersion, olvColumnInstallDate, olvColumnSize, olvColumnStartup, olvColumnIs64, olvColumnUninstallString, olvColumnAbout, olvColumnInstallSource, olvColumnInstallLocation, olvColumnUninstallerKind, olvColumnSystemComponent, olvColumnProtected, olvColumnIntegrity, olvColumnRegistryKeyName, olvColumnGuid, olvColumnQuietUninstallString });
             resources.ApplyResources(uninstallerObjectListView, "uninstallerObjectListView");
             uninstallerObjectListView.FullRowSelect = true;
             uninstallerObjectListView.GridLines = true;
@@ -360,15 +354,6 @@ namespace BulkCrapUninstaller.Forms
             // olvColumnCertificate
             // 
             resources.ApplyResources(olvColumnCertificate, "olvColumnCertificate");
-            // 
-            // olvColumnRating
-            // 
-            olvColumnRating.IsEditable = false;
-            olvColumnRating.MaximumWidth = 160;
-            olvColumnRating.MinimumWidth = 80;
-            olvColumnRating.Searchable = false;
-            resources.ApplyResources(olvColumnRating, "olvColumnRating");
-            olvColumnRating.UseFiltering = false;
             // 
             // olvColumnDisplayVersion
             // 
@@ -638,7 +623,7 @@ namespace BulkCrapUninstaller.Forms
             // uninstallListContextMenuStrip
             // 
             uninstallListContextMenuStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
-            uninstallListContextMenuStrip.Items.AddRange(new ToolStripItem[] { uninstallContextMenuStripItem, quietUninstallContextMenuStripItem, manualUninstallToolStripMenuItem1, uninstallUsingMsiExecContextMenuStripItem, toolStripSeparator3, excludeToolStripMenuItem, includeToolStripMenuItem, toolStripSeparatorFiltering, runToolStripMenuItem, toolStripSeparator8, copyToClipboardContextMenuStripItem, deleteRegistryEntryContextMenuStripItem, renameContextMenuStripItem, toolStripSeparator6, openInExplorerContextMenuStripItem, openWebPageContextMenuStripItem, lookUpOnlineToolStripMenuItem, rateToolStripMenuItem, toolStripSeparator7, editCustomNoteMenuItem, propertiesContextMenuStripItem });
+            uninstallListContextMenuStrip.Items.AddRange(new ToolStripItem[] { uninstallContextMenuStripItem, quietUninstallContextMenuStripItem, manualUninstallToolStripMenuItem1, uninstallUsingMsiExecContextMenuStripItem, toolStripSeparator3, excludeToolStripMenuItem, includeToolStripMenuItem, toolStripSeparatorFiltering, runToolStripMenuItem, toolStripSeparator8, copyToClipboardContextMenuStripItem, deleteRegistryEntryContextMenuStripItem, renameContextMenuStripItem, toolStripSeparator6, openInExplorerContextMenuStripItem, openWebPageContextMenuStripItem, lookUpOnlineToolStripMenuItem, toolStripSeparator7, editCustomNoteMenuItem, propertiesContextMenuStripItem });
             uninstallListContextMenuStrip.Name = "uninstallListContextMenuStrip";
             resources.ApplyResources(uninstallListContextMenuStrip, "uninstallListContextMenuStrip");
             uninstallListContextMenuStrip.Opening += UpdateUninstallListContextMenuStrip;
@@ -870,13 +855,6 @@ namespace BulkCrapUninstaller.Forms
             fileHippocomToolStripMenuItem.Name = "fileHippocomToolStripMenuItem";
             resources.ApplyResources(fileHippocomToolStripMenuItem, "fileHippocomToolStripMenuItem");
             fileHippocomToolStripMenuItem.Click += fileHippocomToolStripMenuItem_Click;
-            // 
-            // rateToolStripMenuItem
-            // 
-            rateToolStripMenuItem.Image = Properties.Resources.star;
-            rateToolStripMenuItem.Name = "rateToolStripMenuItem";
-            resources.ApplyResources(rateToolStripMenuItem, "rateToolStripMenuItem");
-            rateToolStripMenuItem.Click += rateToolStripMenuItem_Click;
             // 
             // toolStripSeparator7
             // 
@@ -1128,7 +1106,7 @@ namespace BulkCrapUninstaller.Forms
             // 
             // basicOperationsToolStripMenuItem
             // 
-            basicOperationsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { uninstallToolStripMenuItem, quietUninstallToolStripMenuItem, modifyToolStripMenuItem, toolStripSeparator2, toolStripMenuItem8, toolStripMenuItem1, toolStripMenuItem14, onlineSearchToolStripMenuItem, rateToolStripMenuItem1, toolStripSeparator15, propertiesToolStripMenuItem });
+            basicOperationsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { uninstallToolStripMenuItem, quietUninstallToolStripMenuItem, modifyToolStripMenuItem, toolStripSeparator2, toolStripMenuItem8, toolStripMenuItem1, toolStripMenuItem14, onlineSearchToolStripMenuItem, toolStripSeparator15, propertiesToolStripMenuItem });
             resources.ApplyResources(basicOperationsToolStripMenuItem, "basicOperationsToolStripMenuItem");
             basicOperationsToolStripMenuItem.Name = "basicOperationsToolStripMenuItem";
             basicOperationsToolStripMenuItem.DropDownOpening += basicOperationsToolStripMenuItem_DropDownOpening;
@@ -1286,13 +1264,6 @@ namespace BulkCrapUninstaller.Forms
             toolStripMenuItem19.Name = "toolStripMenuItem19";
             resources.ApplyResources(toolStripMenuItem19, "toolStripMenuItem19");
             toolStripMenuItem19.Click += gitHubcomToolStripMenuItem_Click;
-            // 
-            // rateToolStripMenuItem1
-            // 
-            rateToolStripMenuItem1.Image = Properties.Resources.star;
-            rateToolStripMenuItem1.Name = "rateToolStripMenuItem1";
-            resources.ApplyResources(rateToolStripMenuItem1, "rateToolStripMenuItem1");
-            rateToolStripMenuItem1.Click += rateToolStripMenuItem_Click;
             // 
             // toolStripSeparator15
             // 
@@ -1578,10 +1549,6 @@ namespace BulkCrapUninstaller.Forms
             splashScreen1.ContainerControl = this;
             splashScreen1.SplashScreenImage = Properties.Resources._bcu_logo;
             // 
-            // usageTracker
-            // 
-            usageTracker.ContainerControl = this;
-            // 
             // MainWindow
             // 
             resources.ApplyResources(this, "$this");
@@ -1727,7 +1694,6 @@ namespace BulkCrapUninstaller.Forms
         private PropertiesSidebar propertiesSidebar;
         private ToolStripMenuItem debugToolStripMenuItem;
         private ToolStripMenuItem uninstallBCUninstallToolstripMenuItem;
-        private UsageTracker usageTracker;
         private StatusStrip statusStrip1;
         private ToolStripStatusLabel toolStripLabelStatus;
         private ToolStripStatusLabel toolStripLabelSize;
@@ -1763,9 +1729,6 @@ namespace BulkCrapUninstaller.Forms
         internal OLVColumn olvColumnStartup;
         private Panel listViewPanel;
         private ToolStripMenuItem disableAutostartToolStripMenuItem;
-        internal OLVColumn olvColumnRating;
-        private ToolStripMenuItem rateToolStripMenuItem;
-        private ToolStripMenuItem rateToolStripMenuItem1;
         private ToolStripButton toolStripButtonTarget;
         private ToolStripSeparator toolStripSeparator23;
         private ToolStripMenuItem viewWindowsStoreAppsToolStripMenuItem;

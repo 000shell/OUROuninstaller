@@ -219,7 +219,7 @@ Want some functionality added or a bug fixed? Please send me your feedback using
 </value>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Message" xml:space="preserve">
-    <value>New version {0} is available, do you want to upgrade now?</value>
+    <value>OUROuninstaller {0} is available</value>
     <comment>0 is version number</comment>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Details" xml:space="preserve">
@@ -532,10 +532,6 @@ Do you want to use "loud" uninstallers for those items, or should they be remove
   </data>
   <data name="MessageBoxes_ExternalCommandFailed_Title" xml:space="preserve">
     <value>External execute failed</value>
-  </data>
-  <data name="DefaultLanguage" xml:space="preserve">
-    <value>Default</value>
-    <comment>Used in language select box when you want to use the system language</comment>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Details" xml:space="preserve">
     <value>Some settings will not take effect until the application is restarted.</value>

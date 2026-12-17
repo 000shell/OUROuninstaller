@@ -5,7 +5,6 @@
 
 using System;
 using System.ComponentModel;
-using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
 using BulkCrapUninstaller.Functions;
@@ -40,11 +39,8 @@ namespace BulkCrapUninstaller.Forms
 
             _settings.BindControl(checkBoxLoud, x => x.MessagesAskRemoveLoudItems, this);
             _settings.BindControl(checkBoxShowAllBadJunk, x => x.MessagesShowAllBadJunk, this);
-            _settings.BindControl(checkBoxNeverFeedback, x => x.MiscFeedbackNagNeverShow, this);
             _settings.BindControl(checkBoxUpdateSearch, x => x.MiscCheckForUpdates, this);
-            _settings.BindControl(checkBoxSendStats, x => x.MiscSendStatistics, this);
             _settings.BindControl(checkBoxAutoLoad, x => x.MiscAutoLoadDefaultList, this);
-            _settings.BindControl(checkBoxRatings, x => x.MiscUserRatings, this);
             _settings.BindControl(checkBoxColorblind, x => x.MiscColorblind, this);
             _settings.BindControl(checkBoxDpiaware, x => x.WindowDpiAware, this);
 
@@ -85,13 +81,6 @@ namespace BulkCrapUninstaller.Forms
             }
             _settings.Subscribe(DoubleClickSettingChanged, x => x.UninstallerListDoubleClickAction, this);
 
-            comboBoxLanguage.Items.Add(Localisable.DefaultLanguage);
-            foreach (var languageCode in CultureConfigurator.SupportedLanguages.OrderBy(x => x.DisplayName))
-            {
-                comboBoxLanguage.Items.Add(new ComboBoxWrapper<CultureInfo>(languageCode, x => x.DisplayName));
-            }
-            _settings.Subscribe(LanguageSettingChanged, x => x.Language, this);
-
             _settings.Subscribe(BackupSettingChanged, x => x.BackupLeftovers, this);
             _settings.BindProperty(directorySelectBoxBackup,
                 box => box.DirectoryPath, nameof(directorySelectBoxBackup.DirectoryPathChanged),
@@ -127,20 +116,6 @@ namespace BulkCrapUninstaller.Forms
             }
         }
 
-        private void comboBoxLanguage_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (comboBoxLanguage.SelectedItem is ComboBoxWrapper<CultureInfo> wrapper)
-            {
-                _settings.Settings.Language = wrapper.WrappedObject.Name;
-                _restartNeeded = true;
-            }
-            else if (comboBoxLanguage.SelectedItem is string)
-            {
-                _settings.Settings.Language = string.Empty;
-                _restartNeeded = true;
-            }
-        }
-
         private void comboBoxRestore_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (comboBoxRestore.SelectedItem is LocalisedEnumWrapper wrapper)
@@ -157,21 +132,6 @@ namespace BulkCrapUninstaller.Forms
                 return;
 
             comboBoxJunk.SelectedItem = newSelection;
-        }
-
-        private void LanguageSettingChanged(object sender, SettingChangedEventArgs<string> args)
-        {
-            if (!string.IsNullOrEmpty(args.NewValue))
-            {
-                var selectedItem = comboBoxLanguage.Items.OfType<ComboBoxWrapper<CultureInfo>>()
-                    .FirstOrDefault(x => x.WrappedObject.Name.Equals(args.NewValue));
-                if (selectedItem != null)
-                {
-                    comboBoxLanguage.SelectedItem = selectedItem;
-                    return;
-                }
-            }
-            comboBoxLanguage.SelectedIndex = 0;
         }
 
         private void RestoreSettingChanged(object sender, SettingChangedEventArgs<YesNoAsk> args)

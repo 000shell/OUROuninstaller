@@ -229,15 +229,6 @@ namespace BulkCrapUninstaller.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to http://klocmansoftware.weebly.com/donate.html.
-        /// </summary>
-        internal static string DonateLink {
-            get {
-                return ResourceManager.GetString("DonateLink", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
         internal static System.Drawing.Bitmap edit_box {
@@ -580,15 +571,6 @@ namespace BulkCrapUninstaller.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to https://dappcdn.com/download/utilities/bulk-crap-uninstaller.
-        /// </summary>
-        internal static string ReviewLink {
-            get {
-                return ResourceManager.GetString("ReviewLink", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
         internal static System.Drawing.Bitmap save {
@@ -629,15 +611,6 @@ namespace BulkCrapUninstaller.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to https://github.com/Klocman/Bulk-Crap-Uninstaller/discussions.
-        /// </summary>
-        internal static string SubmitFeedbackLink {
-            get {
-                return ResourceManager.GetString("SubmitFeedbackLink", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
         internal static System.Drawing.Bitmap table_add {
@@ -664,24 +637,6 @@ namespace BulkCrapUninstaller.Properties {
             get {
                 object obj = ResourceManager.GetObject("timer", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to https://github.com/Klocman/Bulk-Crap-Uninstaller/blob/master/CONTRIBUTING.md.
-        /// </summary>
-        internal static string TranslateLink {
-            get {
-                return ResourceManager.GetString("TranslateLink", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to https://twitter.com/intent/tweet?text=Check+out+this+cool+uninstaller+that+I+found!+sourceforge.net/projects/bulk-crap-uninstaller/.
-        /// </summary>
-        internal static string TwitterLink {
-            get {
-                return ResourceManager.GetString("TwitterLink", resourceCulture);
             }
         }
         

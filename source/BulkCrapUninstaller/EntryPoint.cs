@@ -32,10 +32,16 @@ namespace BulkCrapUninstaller
         [STAThread]
         public static void Main(string[] args)
         {
-            NBugConfigurator.SetupNBug();
-
             using (LogWriter.StartLogging())
             {
+                // Errors stay on this PC: they go to OUROuninstaller.log, UI thread errors also to an error dialog
+                AppDomain.CurrentDomain.UnhandledException += (_, e) => Console.WriteLine("Unhandled exception: " + e.ExceptionObject);
+                Application.ThreadException += (_, e) =>
+                {
+                    Console.WriteLine("Unhandled UI exception: " + e.Exception);
+                    PremadeDialogs.GenericError(e.Exception);
+                };
+
                 try
                 {
                     Directory.SetCurrentDirectory(Program.AssemblyLocation.FullName);
@@ -50,12 +56,10 @@ namespace BulkCrapUninstaller
                     Application.SetCompatibleTextRenderingDefault(false);
                     Application.EnableVisualStyles();
                     // Must run before any window is created; changing it later needs a restart
-                    Application.SetColorMode(Properties.Settings.Default.WindowColorMode switch
-                    {
-                        0 => SystemColorMode.Classic,
-                        2 => SystemColorMode.System,
-                        _ => SystemColorMode.Dark
-                    });
+                    // 0 = light, anything else = dark (2 was "follow system", which was removed)
+                    Application.SetColorMode(Properties.Settings.Default.WindowColorMode == 0
+                        ? SystemColorMode.Classic
+                        : SystemColorMode.Dark);
 
                     _mutex = new Mutex(true, MUTEX_NAME, out var createdNew);
                     // Started by a theme switch: the old instance releases the lock and fades out after we appear
@@ -73,6 +77,8 @@ namespace BulkCrapUninstaller
                     }
 
                     SetupDependancies();
+                    // Start the parts of the first scan that need no settings while the window is built
+                    UninstallTools.Factory.ApplicationUninstallerFactory.WarmUp();
                     Ouro.OuroUi.Init();
 
                     if(Properties.Settings.Default.WindowDpiAware)
@@ -98,9 +104,6 @@ namespace BulkCrapUninstaller
             if (!IsRestarting && !_mutex.SafeWaitHandle.IsClosed)
                 ReleaseInstanceLock(); // not owned when a test instance runs next to the real one
             _mutex.Dispose();
-            // If running as portable, delete any leftovers from the system
-            if (!IsRestarting && !Program.IsInstalled && !Program.EnableDebug)
-                Program.StartLogCleaner();
         }
 
         /// <summary>Lets a new instance start while this one is still fading out (theme switch).</summary>

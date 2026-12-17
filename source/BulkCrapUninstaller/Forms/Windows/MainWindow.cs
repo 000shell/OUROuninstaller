@@ -7,7 +7,6 @@ using BrightIdeasSoftware;
 using BulkCrapUninstaller.Functions;
 using BulkCrapUninstaller.Functions.ApplicationList;
 using BulkCrapUninstaller.Functions.Tools;
-using BulkCrapUninstaller.Functions.Tracking;
 using BulkCrapUninstaller.Properties;
 using Klocman.Binding.Settings;
 using Klocman.Events;
@@ -101,6 +100,9 @@ namespace BulkCrapUninstaller.Forms
 
             // Setup list view
             _listView = new UninstallerListViewUpdater(this);
+            // Only the scan settings are needed for the first scan: send them now and scan while the window is built
+            _setMan.Selected.SendUpdates(ScanSettingsTag);
+            _listView.StartPrefetch();
 
             if (_setMan.Selected.Settings.CacheCertificates)
                 CertificateCache.LoadCertificateCache();
@@ -143,7 +145,9 @@ namespace BulkCrapUninstaller.Forms
 
             // Setup update manager, skip at first boot to let user change the setting
             UpdateGrabber.Setup();
-            // OUROuninstaller: the update check points at upstream BCU releases, so it stays off in this fork
+            // Checks the GitHub releases of OUROuninstaller; the dialog waits until the first list load is done
+            if (!_setMan.Selected.Settings.MiscFirstRun)
+                BackgroundSearchForUpdates();
 
             Ouro.OuroUi.MainForm = this;
             if (Ouro.Handoff.IsIncoming) Ouro.OuroUi.SuppressPop(this);
@@ -183,16 +187,12 @@ namespace BulkCrapUninstaller.Forms
             if (isDebug)
                 _setMan.Selected.Settings.AdvancedSimulate = true;
 
-            // Tracking
-            UsageManager.DataSender = new DatabaseStatSender(Settings.Default.MiscUserId);
-
             // Misc
             filterEditor1.ComparisonMethodChanged += SearchCriteriaChanged;
 
             MessageBoxes.DefaultOwner = this;
             LoadingDialog.DefaultOwner = this;
             PremadeDialogs.DefaultOwner = this;
-            PremadeDialogs.SendErrorAction = NBug.Exceptions.Report;
 
             SetupHotkeys();
 
@@ -278,6 +278,9 @@ namespace BulkCrapUninstaller.Forms
             uninstallListContextMenuStrip.Show(MousePosition);
         }
 
+        /// <summary>Settings that feed UninstallToolsGlobalConfig, sent early so the first scan can start in the constructor.</summary>
+        private static readonly object ScanSettingsTag = new();
+
         private void SetupBasicSettingBindings()
         {
             _setMan.Selected.Subscribe((x, y) =>
@@ -285,7 +288,7 @@ namespace BulkCrapUninstaller.Forms
                 var paths = y.NewValue.SplitNewlines(StringSplitOptions.RemoveEmptyEntries);
                 var trimmed = paths.Select(path => path.Trim().Trim('"').Trim()).ToArray();
                 UninstallToolsGlobalConfig.CustomProgramFiles = trimmed;
-            }, x => x.FoldersCustomProgramDirs, this);
+            }, x => x.FoldersCustomProgramDirs, ScanSettingsTag);
 
             _setMan.Selected.Subscribe((x, y) => _listView.RefreshList(), x => x.AdvancedHighlightSpecial, this);
 
@@ -296,26 +299,26 @@ namespace BulkCrapUninstaller.Forms
             _setMan.Selected.Subscribe(OnApplicationListVisibleItemsChanged, x => x.FilterShowWinFeatures, this);
             _setMan.Selected.Subscribe(OnApplicationListVisibleItemsChanged, x => x.AdvancedDisplayOrphans, this);
 
-            _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.ScanSteam = y.NewValue, x => x.ScanSteam, this);
-            _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.ScanStoreApps = y.NewValue, x => x.ScanStoreApps, this);
-            _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.ScanWinFeatures = y.NewValue, x => x.ScanWinFeatures, this);
-            _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.ScanWinUpdates = y.NewValue, x => x.ScanWinUpdates, this);
+            _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.ScanSteam = y.NewValue, x => x.ScanSteam, ScanSettingsTag);
+            _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.ScanStoreApps = y.NewValue, x => x.ScanStoreApps, ScanSettingsTag);
+            _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.ScanWinFeatures = y.NewValue, x => x.ScanWinFeatures, ScanSettingsTag);
+            _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.ScanWinUpdates = y.NewValue, x => x.ScanWinUpdates, ScanSettingsTag);
 
-            _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.ScanDrives = y.NewValue, x => x.ScanDrives, this);
-            _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.ScanRegistry = y.NewValue, x => x.ScanRegistry, this);
-            _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.ScanPreDefined = y.NewValue, x => x.ScanPreDefined, this);
-            _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.ScanChocolatey = y.NewValue, x => x.ScanChocolatey, this);
-            _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.ScanOculus = y.NewValue, x => x.ScanOculus, this);
-            _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.ScanScoop = y.NewValue, x => x.ScanScoop, this);
+            _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.ScanDrives = y.NewValue, x => x.ScanDrives, ScanSettingsTag);
+            _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.ScanRegistry = y.NewValue, x => x.ScanRegistry, ScanSettingsTag);
+            _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.ScanPreDefined = y.NewValue, x => x.ScanPreDefined, ScanSettingsTag);
+            _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.ScanChocolatey = y.NewValue, x => x.ScanChocolatey, ScanSettingsTag);
+            _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.ScanOculus = y.NewValue, x => x.ScanOculus, ScanSettingsTag);
+            _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.ScanScoop = y.NewValue, x => x.ScanScoop, ScanSettingsTag);
 
-            _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.AutoDetectCustomProgramFiles = y.NewValue, x => x.FoldersAutoDetect, this);
-            _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.AutoDetectScanRemovable = y.NewValue, x => x.FoldersScanRemovable, this);
+            _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.AutoDetectCustomProgramFiles = y.NewValue, x => x.FoldersAutoDetect, ScanSettingsTag);
+            _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.AutoDetectScanRemovable = y.NewValue, x => x.FoldersScanRemovable, ScanSettingsTag);
 
             _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.QuietAutomatization = y.NewValue, x => x.QuietAutomatization, this);
             _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.QuietAutomatizationKillStuck = y.NewValue, x => x.QuietAutomatizationKillStuck, this);
             _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.UseQuietUninstallDaemon = y.NewValue, x => x.QuietUseDaemon, this);
 
-            _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.EnableAppInfoCache = y.NewValue, x => x.CacheAppInfo, this);
+            _setMan.Selected.Subscribe((x, y) => UninstallToolsGlobalConfig.EnableAppInfoCache = y.NewValue, x => x.CacheAppInfo, ScanSettingsTag);
 
             _setMan.Selected.Subscribe((o, args) => _listView.RefreshList(), x => x.MiscColorblind, this);
         }
@@ -574,7 +577,7 @@ namespace BulkCrapUninstaller.Forms
         private void BackgroundSearchForUpdates()
         {
             UpdateGrabber.AutoUpdate(() => _listView.FirstRefreshCompleted,
-                v => this.SafeInvoke(() => UpdateGrabber.AskAndBeginUpdate(v)));
+                v => this.SafeInvoke(() => UpdateGrabber.AskAndBeginUpdate(v, true)));
         }
 
         private void basicOperationsToolStripMenuItem_DropDownOpening(object sender, EventArgs e)
@@ -590,14 +593,16 @@ namespace BulkCrapUninstaller.Forms
         private void AddColorModeMenu()
         {
             var root = new ToolStripMenuItem("Color mode");
-            var names = new[] { "Light", "Dark", "Follow system" };
+            var names = new[] { "Light", "Dark" };
             for (var i = 0; i < names.Length; i++)
             {
                 var mode = i;
-                var item = new ToolStripMenuItem(names[i]) { Checked = Settings.Default.WindowColorMode == mode };
+                // Any value but 0 is dark (old "follow system" settings included)
+                var current = Settings.Default.WindowColorMode == 0 ? 0 : 1;
+                var item = new ToolStripMenuItem(names[i]) { Checked = current == mode };
                 item.Click += (s, e) =>
                 {
-                    if (Settings.Default.WindowColorMode == mode) return;
+                    if (current == mode) return;
                     // Restarts behind a snapshot of this window and crossfades into the new theme
                     BeginInvoke((Action)(() => Ouro.Handoff.SwitchTheme(this, () => _setMan.SaveSettings(), mode)));
                 };
@@ -661,14 +666,6 @@ namespace BulkCrapUninstaller.Forms
             settings.Subscribe(RefreshList, x => x.FilterShowStoreApps, this);
             settings.Subscribe(RefreshList, x => x.FilterShowWinFeatures, this);
             settings.Subscribe(RefreshList, x => x.FilterShowTweaks, this);
-
-            settings.Subscribe((sender, args) =>
-            {
-                if (_listView.CheckIsAppDisposed()) return;
-
-                olvColumnRating.IsVisible = args.NewValue;
-                uninstallerObjectListView.RebuildColumns();
-            }, x => x.MiscUserRatings, this);
         }
 
         private void RefreshSidebarVisibility(object sender, EventArgs e)
@@ -791,11 +788,6 @@ namespace BulkCrapUninstaller.Forms
             }
 
             _listView.InitiateListRefresh();
-        }
-
-        private void donateButton_Click(object sender, EventArgs e)
-        {
-            OpenUrls(new[] { new Uri(Resources.DonateLink) });
         }
 
         private void exitToolStripMenuItem_Click(object sender, EventArgs e)
@@ -1019,7 +1011,7 @@ namespace BulkCrapUninstaller.Forms
 
         private void OpenSubmitFeedbackWindow(object sender, EventArgs e)
         {
-            FeedbackBox.ShowFeedbackBox(this, false);
+            OpenUrls(new[] { new Uri(Resources.GithubNewIssueLink) });
         }
 
         private void OpenUninstallerLocation(object sender, EventArgs eventArgs)
@@ -1407,34 +1399,6 @@ namespace BulkCrapUninstaller.Forms
                                                          sourceLocationOpenInExplorerContextMenuStripItem.Enabled;
         }
 
-        private void UsageTrackerSendData()
-        {
-            if (_setMan.Selected.Settings.MiscSendStatistics)
-            {
-                UsageManager.FinishCollectingData();
-
-                if (Program.EnableDebug || !WindowsTools.IsNetworkAvailable()) return;
-
-                var count = UsageManager.AppLaunchCount;
-
-                //Reduce frequency of the uploads
-                if (count != 2 && (count <= 0 || count % 5 != 0)) return;
-
-                try
-                {
-                    UsageManager.SendUsageData();
-                }
-                catch
-                {
-                    // Ignore, will try again next time
-                }
-            }
-            else
-            {
-                UsageManager.RemoveStoredData();
-            }
-        }
-
         private void listView_ListRefreshIsRunningChanged(object sender,
             UninstallerListViewUpdater.ListRefreshEventArgs e)
         {
@@ -1511,11 +1475,6 @@ namespace BulkCrapUninstaller.Forms
                             OnFirstApplicationStart();
                         }
 
-                        if (Program.IsAfterUpgrade || isFirstRun)
-                        {
-                            NewsPopup.ShowPopup(this);
-                        }
-
                         //if (!_setMan.Selected.Settings.MiscNet4NagShown && !Program.Net4IsAvailable)
                         //{
                         //    _setMan.Selected.Settings.MiscNet4NagShown = true;
@@ -1568,11 +1527,6 @@ namespace BulkCrapUninstaller.Forms
 
                 uninstallerObjectListView.RefreshObject(uninstaller);
             }
-        }
-
-        private void rateToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            _uninstallerListConfigurator.RatingManagerWrapper.RateEntries(_listView.SelectedUninstallers.ToArray(), Point.Empty);
         }
 
         private void OpenTargetWindow(object sender, EventArgs e)

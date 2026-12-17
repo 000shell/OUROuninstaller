@@ -36,7 +36,7 @@ namespace BulkCrapUninstaller.Functions.Tools
                         break;
 
                     case true:
-                        AskAndBeginUpdate(latestVersion);
+                        AskAndBeginUpdate(latestVersion, false);
                         break;
 
                     case false:
@@ -50,9 +50,16 @@ namespace BulkCrapUninstaller.Functions.Tools
             }
         }
 
-        public static void AskAndBeginUpdate(Version latestVersion)
+        /// <param name="automatic">Found by the startup check: offers "Skip this version"</param>
+        public static void AskAndBeginUpdate(Version latestVersion, bool automatic)
         {
-            if (MessageBoxes.UpdateAskToDownload(latestVersion))
+            var choice = MessageBoxes.UpdateAskToDownload(latestVersion, automatic);
+            if (choice == MessageBoxes.UpdateChoice.Skip)
+            {
+                Settings.Default.MiscSkippedUpdate = latestVersion.ToString();
+                Settings.Default.Save();
+            }
+            else if (choice == MessageBoxes.UpdateChoice.Download)
             {
                 try
                 {
@@ -93,7 +100,8 @@ namespace BulkCrapUninstaller.Functions.Tools
             {
                 new Thread(() =>
                 {
-                    if (IsUpdateAvailable(Assembly.GetExecutingAssembly().GetName().Version, out var updateVersion) == true)
+                    if (IsUpdateAvailable(Assembly.GetExecutingAssembly().GetName().Version, out var updateVersion) == true
+                        && updateVersion.ToString() != Settings.Default.MiscSkippedUpdate)
                     {
                         while (!canDisplayMessage())
                             Thread.Sleep(100);

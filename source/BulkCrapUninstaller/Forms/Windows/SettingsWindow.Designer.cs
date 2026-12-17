@@ -1,6 +1,5 @@
 ﻿using System.ComponentModel;
 using System.Windows.Forms;
-using BulkCrapUninstaller.Functions.Tracking;
 
 namespace BulkCrapUninstaller.Forms
 {
@@ -46,13 +45,7 @@ namespace BulkCrapUninstaller.Forms
             comboBoxDoubleClick = new ComboBox();
             label3 = new Label();
             checkBoxAutoLoad = new CheckBox();
-            checkBoxRatings = new CheckBox();
             checkBoxUpdateSearch = new CheckBox();
-            checkBoxSendStats = new CheckBox();
-            panel3 = new Panel();
-            comboBoxLanguage = new ComboBox();
-            label9 = new Label();
-            label10 = new Label();
             groupBoxMessages = new GroupBox();
             groupBoxBackup = new GroupBox();
             directorySelectBoxBackup = new Klocman.Controls.DirectorySelectBox();
@@ -63,7 +56,6 @@ namespace BulkCrapUninstaller.Forms
             flowLayoutPanel1 = new FlowLayoutPanel();
             checkBoxShowAllBadJunk = new CheckBox();
             checkBoxLoud = new CheckBox();
-            checkBoxNeverFeedback = new CheckBox();
             panel1 = new Panel();
             comboBoxJunk = new ComboBox();
             label1 = new Label();
@@ -79,7 +71,6 @@ namespace BulkCrapUninstaller.Forms
             tabPageGeneral = new TabPage();
             propertiesSidebar1 = new BulkCrapUninstaller.Controls.PropertiesSidebar();
             tabPageInterface = new TabPage();
-            groupBoxLanguage = new GroupBox();
             tabPageUninstallation = new TabPage();
             uninstallationSettings1 = new BulkCrapUninstaller.Controls.UninstallationSettings();
             tabPageDetection = new TabPage();
@@ -112,7 +103,6 @@ namespace BulkCrapUninstaller.Forms
             groupBox3 = new GroupBox();
             flowLayoutPanel10 = new FlowLayoutPanel();
             panel4 = new Panel();
-            usageTracker1 = new UsageTracker();
             ((ISupportInitialize)splitContainer1).BeginInit();
             splitContainer1.Panel1.SuspendLayout();
             splitContainer1.Panel2.SuspendLayout();
@@ -120,7 +110,6 @@ namespace BulkCrapUninstaller.Forms
             groupBoxMisc.SuspendLayout();
             flowLayoutPanel3.SuspendLayout();
             panel5.SuspendLayout();
-            panel3.SuspendLayout();
             groupBoxMessages.SuspendLayout();
             groupBoxBackup.SuspendLayout();
             flowLayoutPanel9.SuspendLayout();
@@ -132,7 +121,6 @@ namespace BulkCrapUninstaller.Forms
             tabControl.SuspendLayout();
             tabPageGeneral.SuspendLayout();
             tabPageInterface.SuspendLayout();
-            groupBoxLanguage.SuspendLayout();
             tabPageUninstallation.SuspendLayout();
             tabPageDetection.SuspendLayout();
             groupBoxAppStores.SuspendLayout();
@@ -238,48 +226,11 @@ namespace BulkCrapUninstaller.Forms
             checkBoxAutoLoad.Name = "checkBoxAutoLoad";
             checkBoxAutoLoad.UseVisualStyleBackColor = true;
             // 
-            // checkBoxRatings
-            // 
-            resources.ApplyResources(checkBoxRatings, "checkBoxRatings");
-            checkBoxRatings.Name = "checkBoxRatings";
-            checkBoxRatings.UseVisualStyleBackColor = true;
-            // 
             // checkBoxUpdateSearch
             // 
             resources.ApplyResources(checkBoxUpdateSearch, "checkBoxUpdateSearch");
             checkBoxUpdateSearch.Name = "checkBoxUpdateSearch";
             checkBoxUpdateSearch.UseVisualStyleBackColor = true;
-            // 
-            // checkBoxSendStats
-            // 
-            resources.ApplyResources(checkBoxSendStats, "checkBoxSendStats");
-            checkBoxSendStats.Name = "checkBoxSendStats";
-            checkBoxSendStats.UseVisualStyleBackColor = true;
-            // 
-            // panel3
-            // 
-            resources.ApplyResources(panel3, "panel3");
-            panel3.Controls.Add(comboBoxLanguage);
-            panel3.Controls.Add(label9);
-            panel3.Name = "panel3";
-            // 
-            // comboBoxLanguage
-            // 
-            resources.ApplyResources(comboBoxLanguage, "comboBoxLanguage");
-            comboBoxLanguage.DropDownStyle = ComboBoxStyle.DropDownList;
-            comboBoxLanguage.FormattingEnabled = true;
-            comboBoxLanguage.Name = "comboBoxLanguage";
-            comboBoxLanguage.SelectedIndexChanged += comboBoxLanguage_SelectedIndexChanged;
-            // 
-            // label9
-            // 
-            resources.ApplyResources(label9, "label9");
-            label9.Name = "label9";
-            // 
-            // label10
-            // 
-            resources.ApplyResources(label10, "label10");
-            label10.Name = "label10";
             // 
             // groupBoxMessages
             // 
@@ -345,7 +296,6 @@ namespace BulkCrapUninstaller.Forms
             resources.ApplyResources(flowLayoutPanel1, "flowLayoutPanel1");
             flowLayoutPanel1.Controls.Add(checkBoxShowAllBadJunk);
             flowLayoutPanel1.Controls.Add(checkBoxLoud);
-            flowLayoutPanel1.Controls.Add(checkBoxNeverFeedback);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
             // 
             // checkBoxShowAllBadJunk
@@ -359,12 +309,6 @@ namespace BulkCrapUninstaller.Forms
             resources.ApplyResources(checkBoxLoud, "checkBoxLoud");
             checkBoxLoud.Name = "checkBoxLoud";
             checkBoxLoud.UseVisualStyleBackColor = true;
-            // 
-            // checkBoxNeverFeedback
-            // 
-            resources.ApplyResources(checkBoxNeverFeedback, "checkBoxNeverFeedback");
-            checkBoxNeverFeedback.Name = "checkBoxNeverFeedback";
-            checkBoxNeverFeedback.UseVisualStyleBackColor = true;
             // 
             // panel1
             // 
@@ -476,17 +420,8 @@ namespace BulkCrapUninstaller.Forms
             resources.ApplyResources(tabPageInterface, "tabPageInterface");
             tabPageInterface.Controls.Add(groupBoxMisc);
             tabPageInterface.Controls.Add(groupBoxMessages);
-            tabPageInterface.Controls.Add(groupBoxLanguage);
             tabPageInterface.Name = "tabPageInterface";
             tabPageInterface.UseVisualStyleBackColor = true;
-            // 
-            // groupBoxLanguage
-            // 
-            resources.ApplyResources(groupBoxLanguage, "groupBoxLanguage");
-            groupBoxLanguage.Controls.Add(panel3);
-            groupBoxLanguage.Controls.Add(label10);
-            groupBoxLanguage.Name = "groupBoxLanguage";
-            groupBoxLanguage.TabStop = false;
             // 
             // tabPageUninstallation
             // 
@@ -695,8 +630,6 @@ namespace BulkCrapUninstaller.Forms
             // 
             resources.ApplyResources(flowLayoutPanel10, "flowLayoutPanel10");
             flowLayoutPanel10.Controls.Add(checkBoxUpdateSearch);
-            flowLayoutPanel10.Controls.Add(checkBoxSendStats);
-            flowLayoutPanel10.Controls.Add(checkBoxRatings);
             flowLayoutPanel10.Name = "flowLayoutPanel10";
             // 
             // panel4
@@ -704,10 +637,6 @@ namespace BulkCrapUninstaller.Forms
             panel4.Controls.Add(button2);
             resources.ApplyResources(panel4, "panel4");
             panel4.Name = "panel4";
-            // 
-            // usageTracker1
-            // 
-            usageTracker1.ContainerControl = this;
             // 
             // SettingsWindow
             // 
@@ -733,8 +662,6 @@ namespace BulkCrapUninstaller.Forms
             flowLayoutPanel3.PerformLayout();
             panel5.ResumeLayout(false);
             panel5.PerformLayout();
-            panel3.ResumeLayout(false);
-            panel3.PerformLayout();
             groupBoxMessages.ResumeLayout(false);
             groupBoxMessages.PerformLayout();
             groupBoxBackup.ResumeLayout(false);
@@ -756,8 +683,6 @@ namespace BulkCrapUninstaller.Forms
             tabPageGeneral.PerformLayout();
             tabPageInterface.ResumeLayout(false);
             tabPageInterface.PerformLayout();
-            groupBoxLanguage.ResumeLayout(false);
-            groupBoxLanguage.PerformLayout();
             tabPageUninstallation.ResumeLayout(false);
             tabPageUninstallation.PerformLayout();
             tabPageDetection.ResumeLayout(false);
@@ -800,13 +725,11 @@ namespace BulkCrapUninstaller.Forms
         private Button button2;
         private GroupBox groupBoxMisc;
         private CheckBox checkBoxUpdateSearch;
-        private UsageTracker usageTracker1;
         private GroupBox groupBoxExternal;
         private FlowLayoutPanel flowLayoutPanel1;
         private Panel panel1;
         private Panel panel2;
         private FlowLayoutPanel flowLayoutPanel3;
-        private CheckBox checkBoxSendStats;
         private FlowLayoutPanel flowLayoutPanel2;
         private Label label5;
         private TextBox textBoxPreUninstall;
@@ -814,10 +737,6 @@ namespace BulkCrapUninstaller.Forms
         private TextBox textBoxPostUninstall;
         private Label label7;
         private CheckBox checkBoxEnableExternal;
-        private Panel panel3;
-        private ComboBox comboBoxLanguage;
-        private Label label9;
-        private Label label10;
         private SplitContainer splitContainer1;
         private TabControl tabControl;
         private TabPage tabPageMisc;
@@ -830,11 +749,9 @@ namespace BulkCrapUninstaller.Forms
         private Label labelProgramFolders;
         private TextBox textBoxProgramFolders;
         private CheckBox checkBoxAutoLoad;
-        private CheckBox checkBoxRatings;
         private TabPage tabPageUninstallation;
         private Controls.UninstallationSettings uninstallationSettings1;
         private CheckBox checkBoxShowAllBadJunk;
-        private CheckBox checkBoxNeverFeedback;
         private TabPage tabPageDetection;
         private GroupBox groupBoxAppStores;
         private CheckBox checkBoxScanSteam;
@@ -850,7 +767,6 @@ namespace BulkCrapUninstaller.Forms
         private CheckBox checkBoxScanDrives;
         private CheckBox checkBoxPreDefined;
         private TabPage tabPageInterface;
-        private GroupBox groupBoxLanguage;
         private GroupBox groupBoxBackup;
         private FlowLayoutPanel flowLayoutPanel9;
         private RadioButton radioButtonBackupAsk;

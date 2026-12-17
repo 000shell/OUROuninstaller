@@ -205,12 +205,6 @@
   <data name="olvColumnCertificate.Width" type="System.Int32, mscorlib">
     <value>70</value>
   </data>
-  <data name="olvColumnRating.Text" xml:space="preserve">
-    <value>User rating</value>
-  </data>
-  <data name="olvColumnRating.Width" type="System.Int32, mscorlib">
-    <value>80</value>
-  </data>
   <data name="olvColumnDisplayVersion.Text" xml:space="preserve">
     <value>Version</value>
   </data>
@@ -1264,12 +1258,6 @@
   <data name="lookUpOnlineToolStripMenuItem.Text" xml:space="preserve">
     <value>&amp;Search online</value>
   </data>
-  <data name="rateToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>211, 26</value>
-  </data>
-  <data name="rateToolStripMenuItem.Text" xml:space="preserve">
-    <value>Rate...</value>
-  </data>
   <data name="toolStripSeparator7.Size" type="System.Drawing.Size, System.Drawing">
     <value>208, 6</value>
   </data>
@@ -1780,12 +1768,6 @@
   <data name="onlineSearchToolStripMenuItem.Text" xml:space="preserve">
     <value>&amp;Search online</value>
   </data>
-  <data name="rateToolStripMenuItem1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>180, 22</value>
-  </data>
-  <data name="rateToolStripMenuItem1.Text" xml:space="preserve">
-    <value>Rate...</value>
-  </data>
   <data name="toolStripSeparator15.Size" type="System.Drawing.Size, System.Drawing">
     <value>177, 6</value>
   </data>
@@ -2091,7 +2073,7 @@
     <value>194, 22</value>
   </data>
   <data name="submitFeedbackToolStripMenuItem.Text" xml:space="preserve">
-    <value>Submit feedback...</value>
+    <value>Report an issue...</value>
   </data>
   <data name="toolStripSeparator18.Size" type="System.Drawing.Size, System.Drawing">
     <value>191, 6</value>
@@ -2214,12 +2196,6 @@
     <value>olvColumnCertificate</value>
   </data>
   <data name="&gt;&gt;olvColumnCertificate.Type" xml:space="preserve">
-    <value>BrightIdeasSoftware.OLVColumn, ObjectListView, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="&gt;&gt;olvColumnRating.Name" xml:space="preserve">
-    <value>olvColumnRating</value>
-  </data>
-  <data name="&gt;&gt;olvColumnRating.Type" xml:space="preserve">
     <value>BrightIdeasSoftware.OLVColumn, ObjectListView, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;olvColumnDisplayVersion.Name" xml:space="preserve">
@@ -2660,12 +2636,6 @@
   <data name="&gt;&gt;fileHippocomToolStripMenuItem.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;rateToolStripMenuItem.Name" xml:space="preserve">
-    <value>rateToolStripMenuItem</value>
-  </data>
-  <data name="&gt;&gt;rateToolStripMenuItem.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="&gt;&gt;toolStripSeparator7.Name" xml:space="preserve">
     <value>toolStripSeparator7</value>
   </data>
@@ -3068,12 +3038,6 @@
   <data name="&gt;&gt;toolStripMenuItem19.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;rateToolStripMenuItem1.Name" xml:space="preserve">
-    <value>rateToolStripMenuItem1</value>
-  </data>
-  <data name="&gt;&gt;rateToolStripMenuItem1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="&gt;&gt;toolStripSeparator15.Name" xml:space="preserve">
     <value>toolStripSeparator15</value>
   </data>
@@ -3361,12 +3325,6 @@
   </data>
   <data name="&gt;&gt;splashScreen1.Type" xml:space="preserve">
     <value>Klocman.Forms.SplashScreen, KlocTools, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="&gt;&gt;usageTracker.Name" xml:space="preserve">
-    <value>usageTracker</value>
-  </data>
-  <data name="&gt;&gt;usageTracker.Type" xml:space="preserve">
-    <value>BulkCrapUninstaller.Functions.Tracking.UsageTracker, OUROuninstaller, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;$this.Name" xml:space="preserve">
     <value>MainWindow</value>
