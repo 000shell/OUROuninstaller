@@ -78,10 +78,12 @@ namespace BulkCrapUninstaller.Ouro
 
             f.Opacity = 0;
             var started = false;
+            var t0 = Stopwatch.GetTimestamp();
             void Start()
             {
                 if (started || f.IsDisposed) return;
                 started = true;
+                Trace.WriteLine($"[OURO] pop {f.Name} starts {(Stopwatch.GetTimestamp() - t0) * 1000.0 / Stopwatch.Frequency:F0} ms after show");
                 PopIn(f);
             }
             // Start once the queue is idle: the first frames would otherwise compete with the window's own startup work

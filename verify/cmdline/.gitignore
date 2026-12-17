@@ -1,0 +1,5 @@
+*.local.*
+rust/cmdline-rs/cases.jsonl
+rust/cmdline-rs/*.local.*
+bin/
+obj/

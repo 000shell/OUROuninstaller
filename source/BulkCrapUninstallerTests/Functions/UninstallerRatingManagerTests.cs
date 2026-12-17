@@ -7,6 +7,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace BulkCrapUninstallerTests.Functions
 {
     [TestClass]
+    [Ignore("OUROuninstaller has no ratings server; these tests talked to the original BCU server")]
     public class UninstallerRatingManagerTests
     {
         private static readonly string[] TestEntryNames = ["Test_1", "Test_2", "Test_3", "Test_4"];

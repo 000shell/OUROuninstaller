@@ -1,0 +1,14 @@
+{"args":["C:\\x\\setup.msi /x C:\\y\\a.exe"],"fn":"Split"}
+{"args":["rundll32.exe C:\\Windows\\System32\\shell32.dll,Control_RunDLL"],"fn":"Split"}
+{"args":["rundll32 C:\\PROGRA~1\\app\\uninst.dll,Uninstall"],"fn":"Split"}
+{"args":["C:\\Program Files\\My App\\uninst.exe /S"],"fn":"Split"}
+{"args":["C:\\Program Files\\My.App v2\\uninst.exe /S"],"fn":"Split"}
+{"args":["C:\\test.dir thing\\filename.exe?0"],"fn":"Split"}
+{"args":["\"C:\\Program Files\\App\\u.exe\" --remove \"C:\\data dir\""],"fn":"Split"}
+{"args":["\"C:\\unterminated\\u.exe /S"],"fn":"Split"}
+{"args":["MsiExec.exe /X{12345678-1234-1234-1234-123456789012}"],"fn":"Split"}
+{"args":["notepad"],"fn":"Split"}
+{"args":["   "],"fn":"Split"}
+{"args":["C:\\Apps\\run.bat arg1 arg2"],"fn":"Split"}
+{"args":["cmd.exe /C del /S \"C:\\Users\\x\\AppData\\Local\\app\""],"fn":"Split"}
+{"args":["powershell.exe -NoProfile -File \"C:\\x\\remove.ps1\""],"fn":"Split"}

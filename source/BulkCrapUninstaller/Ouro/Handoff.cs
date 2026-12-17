@@ -60,6 +60,16 @@ namespace BulkCrapUninstaller.Ouro
                 var ready = !child.HasExited && child.MainWindowHandle != IntPtr.Zero && Native.IsWindowVisible(child.MainWindowHandle);
                 if (!ready && !child.HasExited && started.ElapsedMilliseconds < 12000) return;
                 poll.Dispose();
+                if (child.HasExited)
+                {
+                    // The new process died before showing a window: keep this one instead of leaving no app open
+                    overlay?.Dispose();
+                    main.Opacity = 1;
+                    EntryPoint.ReacquireInstanceLock();
+                    MessageBox.Show(main, "Could not restart to apply the color mode (exit code " + child.ExitCode +
+                        "). It will be used the next time OUROuninstaller starts.", "OUROuninstaller");
+                    return;
+                }
                 // Give the new window a moment to paint its first frame
                 var settle = new Timer { Interval = ready ? 120 : 1 };
                 settle.Tick += (s2, e2) =>

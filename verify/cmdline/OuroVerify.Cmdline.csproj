@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Oracle for rust-anything: the original C# command splitter (KlocTools ProcessTools.SeparateArgsFromCommand),
+       exposed as one public static method so `rust-anything record/diff` can compare it with
+       engine/crates/bcu-core/src/cmdline.rs. See verify/README.md. -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <RootNamespace>OuroVerify</RootNamespace>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="rust/**" />
+  </ItemGroup>
+</Project>

@@ -26,10 +26,37 @@ pub fn split_command(cmd: &str) -> Option<(String, String)> {
             from = end;
         }
     }
+    if !cmd.contains('.') {
+        return split_non_dotted(cmd);
+    }
     match cmd.find(' ') {
         Some(i) => Some((cmd[..i].to_string(), cmd[i + 1..].trim().to_string())),
         None => Some((cmd.to_string(), String::new())),
     }
+}
+
+/// Path.GetInvalidFileNameChars() plus ',' and ';', without '\\' (ProcessTools.SeparateNonDottedCommand's breakChars)
+fn is_break(c: char) -> bool {
+    matches!(c, '"' | '<' | '>' | '|' | ':' | '*' | '?' | '/' | ',' | ';') || (c as u32) < 32
+}
+
+/// Port of ProcessTools.SeparateNonDottedCommand: a command with no dot is a bare name or a path, and its
+/// arguments start at the first invalid filename character that follows a space. None where the C# throws.
+fn split_non_dotted(cmd: &str) -> Option<(String, String)> {
+    let root = cmd.find(":\\");
+    // An invalid character before the path root means the path is an argument: search from the start
+    let start = match root {
+        Some(r) if !cmd[..r].contains(is_break) => r + 2,
+        _ => 0,
+    };
+    let Some(rel) = cmd[start..].find(is_break) else {
+        return Some((cmd.trim_matches('"').to_string(), String::new()));
+    };
+    let at = start + rel;
+    if at > 0 && cmd.as_bytes()[at - 1] == b' ' {
+        return Some((cmd[..at - 1].trim_end().to_string(), cmd[at..].to_string()));
+    }
+    None
 }
 
 /// Finds the first {xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx} GUID in the text, returned lower-case without braces (like .NET Guid.ToString).
@@ -81,6 +108,14 @@ mod tests {
         let (f, a) = split_command("MsiExec.exe /X{AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE}").unwrap();
         assert_eq!(f, "MsiExec.exe");
         assert!(a.starts_with("/X{"));
+    }
+
+    #[test]
+    fn no_dot_like_csharp() {
+        // Recorded from ProcessTools.SeparateArgsFromCommand with rust-anything (verify/cmdline)
+        assert_eq!(split_command("hello world"), Some(("hello world".into(), String::new())));
+        assert_eq!(split_command("MsiExec /X{A}"), Some(("MsiExec".into(), "/X{A}".into())));
+        assert_eq!(split_command("a:b:c"), None);
     }
 
     #[test]

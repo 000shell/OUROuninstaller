@@ -29,6 +29,10 @@ namespace BulkCrapUninstaller.Ouro
         [DllImport("gdi32.dll")] public static extern bool DeleteDC(IntPtr hdc);
         [DllImport("gdi32.dll")] public static extern IntPtr SelectObject(IntPtr hdc, IntPtr obj);
         [DllImport("gdi32.dll")] public static extern bool DeleteObject(IntPtr obj);
+        [DllImport("gdi32.dll")] public static extern bool StretchBlt(IntPtr dst, int x, int y, int w, int h, IntPtr src, int sx, int sy, int sw, int sh, uint rop);
+        [DllImport("gdi32.dll")] public static extern int SetStretchBltMode(IntPtr hdc, int mode);
+        [DllImport("gdi32.dll")] public static extern bool SetBrushOrgEx(IntPtr hdc, int x, int y, IntPtr old);
+        [DllImport("gdi32.dll")] public static extern bool GdiFlush();
         [DllImport("gdi32.dll")]
         public static extern IntPtr CreateDIBSection(IntPtr hdc, ref BITMAPINFOHEADER bmi, uint usage, out IntPtr bits, IntPtr section, uint offset);
 
@@ -116,6 +120,7 @@ namespace BulkCrapUninstaller.Ouro
     {
         private readonly Bitmap _image;
         private IntPtr _memDc, _dib, _oldBmp, _bits;
+        private IntPtr _srcDc, _srcBmp, _srcOld;
         private Bitmap _canvas;
         private Size _size;
         private readonly Point _origin; // UpdateLayeredWindow moves the window, so shifts are relative to this
@@ -178,22 +183,36 @@ namespace BulkCrapUninstaller.Ouro
             if (IsDisposed) return;
             if (!IsHandleCreated) CreateHandle();
             EnsureCanvas();
-            // Redrawing a big snapshot costs tens of ms; alpha-only frames reuse the last drawing
-            if (scale != _drawnScale || offset != _drawnOffset)
-            using (var g = Graphics.FromImage(_canvas))
-            {
-                g.CompositingMode = CompositingMode.SourceCopy;
-                g.Clear(Color.Transparent);
-                g.CompositingMode = CompositingMode.SourceOver;
-                g.InterpolationMode = scale == 1.0 ? InterpolationMode.NearestNeighbor : InterpolationMode.Bilinear;
-                g.PixelOffsetMode = PixelOffsetMode.Half;
-                float w = (float)(_image.Width * scale), h = (float)(_image.Height * scale);
-                float x = (_size.Width - w) / 2f + offset.X, y = (_size.Height - h) / 2f + offset.Y;
-                g.DrawImage(_image, x, y, w, h);
-                _drawnScale = scale;
-                _drawnOffset = offset;
-            }
+            // Frames are scaled with GDI StretchBlt (HALFTONE): GDI+ DrawImage took about 15 ms per frame for a
+            // properties-sized window, which halved the frame rate of the pop. Alpha-only frames reuse the last drawing.
+            if (scale != _drawnScale || offset != _drawnOffset) Draw(scale, offset);
             Present(Point.Empty, alpha);
+        }
+
+        private unsafe void Draw(double scale, PointF offset)
+        {
+            if (_srcDc == IntPtr.Zero)
+            {
+                _srcDc = Native.CreateCompatibleDC(_memDc);
+                _srcBmp = _image.GetHbitmap(Color.Black);
+                _srcOld = Native.SelectObject(_srcDc, _srcBmp);
+            }
+            int w = (int)Math.Round(_image.Width * scale), h = (int)Math.Round(_image.Height * scale);
+            int x = (int)Math.Round((_size.Width - w) / 2f + offset.X), y = (int)Math.Round((_size.Height - h) / 2f + offset.Y);
+            new Span<byte>((void*)_bits, _size.Width * _size.Height * 4).Clear();
+            Native.SetStretchBltMode(_memDc, scale == 1.0 ? 3 /*COLORONCOLOR*/ : 4 /*HALFTONE*/);
+            Native.SetBrushOrgEx(_memDc, 0, 0, IntPtr.Zero);
+            Native.StretchBlt(_memDc, x, y, w, h, _srcDc, 0, 0, _image.Width, _image.Height, 0x00CC0020 /*SRCCOPY*/);
+            Native.GdiFlush();
+            // GDI leaves alpha undefined: the drawn area is the opaque window, everything else stays transparent
+            var area = Rectangle.Intersect(new Rectangle(x, y, w, h), new Rectangle(Point.Empty, _size));
+            for (var row = area.Top; row < area.Bottom; row++)
+            {
+                var p = (uint*)_bits + row * _size.Width;
+                for (var col = area.Left; col < area.Right; col++) p[col] |= 0xFF000000;
+            }
+            _drawnScale = scale;
+            _drawnOffset = offset;
         }
 
         /// <summary>Shows the last drawing moved by <paramref name=shift/> at <paramref name=alpha/>: no redraw, cheap for big windows.</summary>
@@ -216,6 +235,13 @@ namespace BulkCrapUninstaller.Ouro
         protected override void Dispose(bool disposing)
         {
             _canvas?.Dispose();
+            if (_srcDc != IntPtr.Zero)
+            {
+                Native.SelectObject(_srcDc, _srcOld);
+                Native.DeleteObject(_srcBmp);
+                Native.DeleteDC(_srcDc);
+                _srcDc = IntPtr.Zero;
+            }
             if (_memDc != IntPtr.Zero)
             {
                 Native.SelectObject(_memDc, _oldBmp);

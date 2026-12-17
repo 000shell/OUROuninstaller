@@ -623,7 +623,9 @@ namespace BulkCrapUninstaller.Forms
                 x => x.ToolbarsShowSettings, this);
             settings.Subscribe((x, y) => toolStrip.Visible = y.NewValue,
                 x => x.ToolbarsShowToolbar, this);
-            settings.Subscribe((x, y) => _styleController.SetStyles(y.NewValue),
+            // System styles draw native light controls and menus that the dark theme cannot paint over
+            useSystemThemeToolStripMenuItem.Visible = !Ouro.OuroUi.Dark;
+            settings.Subscribe((x, y) => _styleController.SetStyles(y.NewValue && !Ouro.OuroUi.Dark),
                 x => x.WindowUseSystemTheme, this);
             settings.Subscribe((x, y) => statusStrip1.Visible = y.NewValue,
                 x => x.ToolbarsShowStatusbar, this);

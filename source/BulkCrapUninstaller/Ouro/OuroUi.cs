@@ -33,6 +33,7 @@ namespace BulkCrapUninstaller.Ouro
 
         private static readonly HashSet<Form> NoPop = new();
         private static readonly ConditionalWeakTable<object, object> Done = new();
+        private static readonly ConditionalWeakTable<object, object> Watched = new();
 
         /// <summary>Called once from EntryPoint before the first window.</summary>
         public static void Init()
@@ -70,12 +71,20 @@ namespace BulkCrapUninstaller.Ouro
             return true;
         }
 
+        /// <summary>Walks controls added later to <paramref name="c"/>; separate from Once so themed containers still get it.</summary>
+        private static void WatchChildren(Control c)
+        {
+            if (Watched.TryGetValue(c, out _)) return;
+            Watched.Add(c, null);
+            c.ControlAdded += (s, e) => Walk(e.Control);
+        }
+
         /// <summary>Applies theme fixes and animations to a window and its children. Safe to call repeatedly.</summary>
         public static void ApplyTheme(Form f)
         {
             Walk(f);
             if (f.ContextMenuStrip != null) ThemeToolStrip(f.ContextMenuStrip);
-            if (Once(f)) f.ControlAdded += (s, e) => Walk(e.Control);
+            WatchChildren(f);
         }
 
         private static void Walk(Control c)
@@ -149,7 +158,7 @@ namespace BulkCrapUninstaller.Ouro
                     if (((ButtonBase)c).Image != null) ((ButtonBase)c).Image = LightIcon(((ButtonBase)c).Image);
                     DarkCheck.Attach((ButtonBase)c);
                     break;
-                case ButtonBase b when Dark && b.Image != null:
+                case ButtonBase b when Dark && b.Image != null && Once(b):
                     b.Image = LightIcon(b.Image);
                     break;
                 default:
@@ -157,7 +166,7 @@ namespace BulkCrapUninstaller.Ouro
             }
             if (c.ContextMenuStrip != null) ThemeToolStrip(c.ContextMenuStrip);
             foreach (Control child in c.Controls) Walk(child);
-            if (Once(c)) c.ControlAdded += (s, e) => Walk(e.Control);
+            WatchChildren(c);
         }
 
         [System.Runtime.InteropServices.DllImport("user32.dll")]
@@ -344,6 +353,9 @@ namespace BulkCrapUninstaller.Ouro
             }
         }
 
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern bool SetWindowPos(IntPtr hwnd, IntPtr after, int x, int y, int cx, int cy, uint flags);
+
         private static void AnimateDropDown(ToolStripDropDown dd)
         {
             dd.Opening += (s, e) =>
@@ -353,8 +365,31 @@ namespace BulkCrapUninstaller.Ouro
             dd.Opened += (s, e) =>
             {
                 if (!Motion.Enabled) { dd.Opacity = 1; return; }
-                Motion.Run(dd, 120, Ease.OutCubic, p => { if (!dd.IsDisposed) dd.Opacity = Math.Max(0.01, p); },
-                    () => { if (!dd.IsDisposed) dd.Opacity = 1; });
+                // animista fade-in-top: slides 10 px toward its final place while it fades in. Submenus slide from the
+                // side of their parent; menus that open upward rise instead. Moved with SetWindowPos (no layout pass).
+                var end = dd.Bounds;
+                var dx = 0;
+                var dy = -10;
+                if (dd.OwnerItem?.Owner is ToolStripDropDown parent && !parent.IsDisposed)
+                {
+                    dy = 0;
+                    dx = end.Left >= parent.Bounds.Right - 4 ? -10 : 10;
+                }
+                else if (dd.OwnerItem?.Owner is { } bar && !bar.IsDisposed)
+                    dy = end.Top < bar.PointToScreen(System.Drawing.Point.Empty).Y ? 10 : -10;
+                else if (end.Bottom <= Cursor.Position.Y + 2) dy = 10;
+                void Place(double k)
+                {
+                    if (dd.IsDisposed || !dd.IsHandleCreated) return;
+                    SetWindowPos(dd.Handle, IntPtr.Zero, end.X + (int)Math.Round(dx * k), end.Y + (int)Math.Round(dy * k), 0, 0, 0x1 | 0x4 | 0x10 | 0x200);
+                }
+                Place(1);
+                Motion.Run(dd, 200, Ease.OutCubic, p =>
+                {
+                    if (dd.IsDisposed) return;
+                    dd.Opacity = Math.Max(0.01, Math.Min(1, p * 1.3));
+                    Place(1 - p);
+                }, () => { if (!dd.IsDisposed) { dd.Opacity = 1; Place(0); } });
             };
             dd.Closed += (s, e) => Motion.Cancel(dd);
         }

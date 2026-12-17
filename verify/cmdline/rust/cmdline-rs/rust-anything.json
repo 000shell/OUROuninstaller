@@ -1,0 +1,33 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/",
+  "language": "csharp",
+  "kind": "ffi",
+  "crate_name": "cmdline-rs",
+  "exports": [
+    {
+      "name": "Split",
+      "file": "src/CmdLine.cs",
+      "line": 11,
+      "params": [
+        {
+          "name": "command",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        }
+      ],
+      "returns": "string[] | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "string[]?",
+      "prototype": "OuroVerify.CmdLine.Split(string command)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

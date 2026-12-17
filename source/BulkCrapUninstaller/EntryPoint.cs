@@ -96,7 +96,7 @@ namespace BulkCrapUninstaller
         private static void ProcessShutdown()
         {
             if (!IsRestarting && !_mutex.SafeWaitHandle.IsClosed)
-                _mutex.ReleaseMutex();
+                ReleaseInstanceLock(); // not owned when a test instance runs next to the real one
             _mutex.Dispose();
             // If running as portable, delete any leftovers from the system
             if (!IsRestarting && !Program.IsInstalled && !Program.EnableDebug)
@@ -122,7 +122,7 @@ namespace BulkCrapUninstaller
             {
                 IsRestarting = true;
 
-                _mutex.ReleaseMutex();
+                ReleaseInstanceLock();
                 Application.Restart();
             }
             catch (Exception ex)
