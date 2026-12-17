@@ -65,7 +65,7 @@ namespace BulkCrapUninstaller
                         catch (AbandonedMutexException) { createdNew = true; }
                     }
                     Environment.SetEnvironmentVariable(Ouro.Handoff.EnvVar, null);
-                    if (!createdNew)
+                    if (!createdNew && Environment.GetEnvironmentVariable("OURO_TEST") == null) // scripted tests may run next to a normal instance
                     {
                         _mutex.Dispose();
                         HandleBeingSecondInstance();

@@ -10005,10 +10005,18 @@ namespace BrightIdeasSoftware
                 return;
             }
 
-            object rowObject = ((OLVListItem)e.Item).RowObject;
-
             // Calculate where the subitem should be drawn
             Rectangle r = e.Bounds;
+
+            // OUROuninstaller: the list asks for every cell of a row, even ones scrolled out of view or outside the
+            // area being repainted. Skipping them makes a full repaint about twice as fast.
+            if (r.Left >= ClientSize.Width || r.Right <= 0 || !e.Graphics.IsVisible(r))
+            {
+                e.DrawDefault = false;
+                return;
+            }
+
+            object rowObject = ((OLVListItem)e.Item).RowObject;
 
             // Get the special renderer for this column. If there isn't one, use the default draw mechanism.
             OLVColumn column = GetColumn(e.ColumnIndex);
@@ -10030,10 +10038,25 @@ namespace BrightIdeasSoftware
             // Finally, give the renderer a chance to draw something
             e.DrawDefault = !renderer.RenderSubItem(e, g, r, rowObject);
 
+            if (!e.DrawDefault && CellGridColor != Color.Empty)
+            {
+                // Grid lines drawn per cell; native grid lines make the list repaint everything on each scroll
+                using var pen = new Pen(CellGridColor);
+                g.DrawLine(pen, r.Left, r.Bottom - 1, r.Right - 1, r.Bottom - 1);
+                g.DrawLine(pen, r.Right - 1, r.Top, r.Right - 1, r.Bottom - 1);
+            }
+
             if (!e.DrawDefault)
                 buffer.Render();
             buffer.Dispose();
         }
+
+        /// <summary>
+        /// OUROuninstaller: when set, cell borders are drawn in this color by the owner draw code
+        /// (use instead of <see cref="ListView.GridLines"/>, which forces a full repaint on every scroll).
+        /// </summary>
+        [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public Color CellGridColor { get; set; } = Color.Empty;
 
         #endregion
 

@@ -27,6 +27,8 @@ namespace BulkCrapUninstaller.Ouro
         public static readonly Color HeaderHot = Color.FromArgb(0x38, 0x38, 0x3E);
         public static readonly Color HeaderPressed = Color.FromArgb(0x44, 0x44, 0x4B);
         public static readonly Color HeaderLine = Color.FromArgb(0x3C, 0x3C, 0x44);
+        public static readonly Color InputBack = Color.FromArgb(0x2B, 0x2B, 0x2B);
+        public static readonly Color GridLine = Color.FromArgb(0x36, 0x36, 0x3B);
         public static readonly Color Gold = Color.FromArgb(0xE8, 0xB3, 0x3A);
 
         private static readonly HashSet<Form> NoPop = new();
@@ -92,6 +94,21 @@ namespace BulkCrapUninstaller.Ouro
                 case TabControl tc:
                     TabAnimator.Attach(tc);
                     break;
+                case TextBoxBase tb when Dark:
+                    // Disabled and read-only text boxes stay light grey unless a colour is set explicitly
+                    tb.BackColor = InputBack;
+                    break;
+                case Button btn when Dark && Once(btn):
+                    // Disabled standard buttons paint light grey in dark mode; flat ones use the dark colours
+                    void SyncButton()
+                    {
+                        btn.FlatStyle = btn.Enabled ? FlatStyle.Standard : FlatStyle.Flat;
+                        btn.FlatAppearance.BorderColor = HeaderLine;
+                    }
+                    btn.EnabledChanged += (s, e) => SyncButton();
+                    SyncButton();
+                    if (btn.Image != null) btn.Image = LightIcon(btn.Image);
+                    break;
                 case ButtonBase b when Dark && b.Image != null:
                     b.Image = LightIcon(b.Image);
                     break;
@@ -105,6 +122,12 @@ namespace BulkCrapUninstaller.Ouro
         {
             if (!Once(olv)) return;
             SmoothScroll.Attach(olv);
+            if (olv.GridLines && olv.OwnerDraw)
+            {
+                // Native grid lines repaint the whole list on every scroll step; draw them per cell instead
+                olv.GridLines = false;
+                olv.CellGridColor = Dark ? GridLine : Color.FromArgb(0xF0, 0xF0, 0xF0);
+            }
             if (!Dark) return;
             // Native dark headers draw grey-on-grey; let OLV owner-draw them with readable colours
             var style = new HeaderFormatStyle();

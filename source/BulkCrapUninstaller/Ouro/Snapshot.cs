@@ -93,7 +93,7 @@ namespace BulkCrapUninstaller.Ouro
         }
 
         /// <summary>GDI leaves alpha at 0; the snapshot is a solid window, so force it to 255.</summary>
-        private static unsafe void MakeOpaque(Bitmap b)
+        internal static unsafe void MakeOpaque(Bitmap b)
         {
             var data = b.LockBits(new Rectangle(0, 0, b.Width, b.Height), ImageLockMode.ReadWrite, PixelFormat.Format32bppArgb);
             try
