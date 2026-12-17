@@ -80,6 +80,11 @@ namespace UninstallTools.Factory
                     if (SerializeIcons && cacheEntry.Icon != null)
                         cacheEntry.Entry.IconBitmap = DeserializeIcon(cacheEntry.Icon);
 
+                    // Saves the slow MSI component scan on every start; files removed since then are dropped
+                    var executables = cacheEntry.SortedExecutables?.Where(File.Exists).ToArray();
+                    if (executables?.Length > 0)
+                        cacheEntry.Entry.SortedExecutables = executables;
+
                     Cache.Add(group.Key, cacheEntry.Entry);
                 }
             }
@@ -95,7 +100,8 @@ namespace UninstallTools.Factory
         {
             SerializationTools.SerializeToXml(Filename, Cache.Select(x => new CacheEntry(
                 x.Value,
-                SerializeIcons && x.Value.IconBitmap != null ? SerializeIcon(x.Value.IconBitmap) : null))
+                SerializeIcons && x.Value.IconBitmap != null ? SerializeIcon(x.Value.IconBitmap) : null)
+            { SortedExecutables = x.Value.SortedExecutables })
                 .ToList());
         }
 
@@ -113,6 +119,9 @@ namespace UninstallTools.Factory
 
             public ApplicationUninstallerEntry Entry { get; set; }
             public byte[] Icon { get; set; }
+
+            /// <summary>ApplicationUninstallerEntry.SortedExecutables is internal, so the XML serializer skips it there.</summary>
+            public string[] SortedExecutables { get; set; }
         }
 
         public void Delete()

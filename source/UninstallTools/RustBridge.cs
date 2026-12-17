@@ -29,6 +29,7 @@ namespace UninstallTools
         [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)] private static extern IntPtr bcu_steam_json();
         [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)] private static extern IntPtr bcu_store_json();
         [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)] private static extern IntPtr bcu_junk_json(byte[] target, byte[] all);
+        [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)] private static extern IntPtr bcu_msi_files_json();
         [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)] private static extern void bcu_free(IntPtr s);
 
         public static bool Available { get; } = Probe();
@@ -61,6 +62,50 @@ namespace UninstallTools
             catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
             {
                 Trace.WriteLine("[Rust] call failed, using C# code: " + ex.Message);
+                return null;
+            }
+        }
+
+        private static System.Threading.Tasks.Task<Dictionary<Guid, string[]>> _earlyMsiProductFiles;
+
+        /// <summary>Starts reading the MSI component files before the first scan needs them.</summary>
+        public static void WarmUp()
+        {
+            if (Available)
+                _earlyMsiProductFiles = System.Threading.Tasks.Task.Run(MsiProductFiles);
+        }
+
+        /// <summary>The warmed-up result the first time (used only once, so later scans see fresh data), else a new read.</summary>
+        public static System.Threading.Tasks.Task<Dictionary<Guid, string[]>> TakeMsiProductFiles()
+        {
+            return System.Threading.Interlocked.Exchange(ref _earlyMsiProductFiles, null)
+                   ?? System.Threading.Tasks.Task.Run(MsiProductFiles);
+        }
+
+        /// <summary>
+        /// Component file paths of every MSI product, keyed by product code, read straight from the registry.
+        /// Only paths that exist. Null when Rust is unavailable: use MsiTools.GetInstalledComponentPaths then.
+        /// </summary>
+        public static Dictionary<Guid, string[]> MsiProductFiles()
+        {
+            var sw = Stopwatch.StartNew();
+            try
+            {
+                var json = Call(bcu_msi_files_json);
+                if (string.IsNullOrEmpty(json)) return null;
+                var result = new Dictionary<Guid, string[]>();
+                foreach (var x in JsonSerializer.Deserialize<Dictionary<string, string[]>>(json) ?? new())
+                {
+                    if (Guid.TryParse(x.Key, out var guid) && x.Value != null)
+                        result[guid] = x.Value;
+                }
+                Trace.WriteLine($"[Performance] Rust MSI component files of {result.Count} products in {sw.ElapsedMilliseconds}ms");
+                return result;
+            }
+            catch (Exception ex)
+            {
+                // Runs in a background task that every MSI entry waits on: never let it fault
+                Trace.WriteLine("[Rust] MSI file list failed, using C# code: " + ex.Message);
                 return null;
             }
         }

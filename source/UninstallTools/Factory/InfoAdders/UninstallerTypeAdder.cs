@@ -88,15 +88,8 @@ namespace UninstallTools.Factory.InfoAdders
                     }
 
                     // Detect NSIS Nullsoft.NSIS. Slow, but there's no other way than to scan the file
-                    using (var reader = new StreamReader(ps.FileName!, Encoding.ASCII))
-                    {
-                        string line;
-                        while ((line = reader.ReadLine()) != null)
-                        {
-                            if (line.Contains("Nullsoft", StringComparison.Ordinal))
-                                return UninstallerType.Nsis;
-                        }
-                    }
+                    if (FileContainsBytes(ps.FileName!, NsisMarker))
+                        return UninstallerType.Nsis;
 
                     /* Unused/unnecessary
                     if (result.Contains("InstallShield"))
@@ -112,6 +105,29 @@ namespace UninstallTools.Factory.InfoAdders
                 catch (SecurityException) { }
             }
             return UninstallerType.Unknown;
+        }
+
+        private static readonly byte[] NsisMarker = Encoding.ASCII.GetBytes("Nullsoft");
+
+        /// <summary>
+        /// Raw byte search. Same result as reading the file as ASCII lines and looking for the text, several times faster.
+        /// </summary>
+        internal static bool FileContainsBytes(string path, byte[] needle)
+        {
+            using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 1, FileOptions.SequentialScan);
+            var buffer = new byte[64 * 1024];
+            var kept = 0;
+            int read;
+            while ((read = stream.Read(buffer, kept, buffer.Length - kept)) > 0)
+            {
+                var length = kept + read;
+                if (buffer.AsSpan(0, length).IndexOf(needle) >= 0)
+                    return true;
+                // Keep the tail so a match split between two reads is still found
+                kept = Math.Min(needle.Length - 1, length);
+                Buffer.BlockCopy(buffer, length - kept, buffer, 0, kept);
+            }
+            return false;
         }
     }
 }

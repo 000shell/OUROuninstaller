@@ -63,6 +63,7 @@ namespace UninstallTools.Factory
             var workSpreader = new ThreadedWorkSpreader<ApplicationUninstallerEntry, object>(MaxThreadsPerDrive,
                 WorkLogic, list => null, entry => entry.DisplayName ?? entry.RatingId ?? string.Empty);
 
+            var sw = Stopwatch.StartNew();
             var cDrive = new DirectoryInfo(Environment.SystemDirectory).Root;
             var dividedItems = SplitByPhysicalDrives(entries, entry =>
             {
@@ -81,13 +82,22 @@ namespace UninstallTools.Factory
                 return cDrive;
             });
 
+            Trace.WriteLine($"[Performance] Split by drives: {sw.ElapsedMilliseconds}ms");
+            sw.Restart();
             workSpreader.Start(dividedItems, progressCallback);
             workSpreader.Join();
+            Trace.WriteLine($"[Performance] Info adders on {entries.Count} entries: {sw.ElapsedMilliseconds}ms");
         }
 
-        private static IList<IList<TData>> SplitByPhysicalDrives<TData>(IList<TData> itemsToScan, Func<TData, DirectoryInfo> locationGetter)
+        // Logical drive root to physical disk. WMI takes ~250 ms on the first call, so it is read once per run.
+        // A drive plugged in later only lands in the leftover group, which changes parallelism, not results.
+        private static readonly Lazy<List<KeyValuePair<string, string>>> DriveMap = new(GetDriveMap);
+
+        internal static void WarmUp() => System.Threading.Tasks.Task.Run(() => DriveMap.Value);
+
+        /// <summary>Null when WMI fails.</summary>
+        private static List<KeyValuePair<string, string>> GetDriveMap()
         {
-            var output = new List<IList<TData>>();
             try
             {
                 using (var searcherDtp = new ManagementObjectSearcher("root\\CIMV2", "SELECT * FROM Win32_DiskDriveToDiskPartition"))
@@ -105,29 +115,48 @@ namespace UninstallTools.Factory
                         LogicalDrive = queryObj["Dependent"] as string
                     });
 
-                    var correlatedDriveList = ltp.Join(dtp, arg => arg.Partition, arg => arg.Partition, (x, y) => new
-                    {
-                        LogicalName = x.LogicalDrive.Split(new[] { '"' }, StringSplitOptions.RemoveEmptyEntries).LastOrDefault()?.Append(@"\"),
-                        y.Drive
-                    }).Where(x => !string.IsNullOrEmpty(x.LogicalName)).GroupBy(x => x.Drive);
-
-                    var inputList = itemsToScan.Select(x => new { locationGetter(x).Root.Name, x }).ToList();
-                    foreach (var logicalDriveGroup in correlatedDriveList)
-                    {
-                        var filteredByPhysicalDrive = inputList.Where(x =>
-                            logicalDriveGroup.Any(y =>
-                                y.LogicalName.Equals(x.Name, StringComparison.OrdinalIgnoreCase))).ToList();
-
-                        inputList.RemoveAll(filteredByPhysicalDrive);
-                        output.Add(filteredByPhysicalDrive.Select(x => x.x).ToList());
-                    }
-                    // Bundle leftovers as a single drive
-                    output.Add(inputList.Select(x => x.x).ToList());
+                    return ltp.Join(dtp, arg => arg.Partition, arg => arg.Partition, (x, y) => new KeyValuePair<string, string>(
+                        x.LogicalDrive.Split(new[] { '"' }, StringSplitOptions.RemoveEmptyEntries).LastOrDefault()?.Append(@"\"),
+                        y.Drive)).Where(x => !string.IsNullOrEmpty(x.Key)).ToList();
                 }
+            }
+            catch (Exception ex)
+            {
+                // Any failure only costs parallelism; Lazy would otherwise rethrow it on every scan
+                Trace.WriteLine(@"Failed to get logical disk to physical drive relationships - " + ex);
+                return null;
+            }
+        }
+
+        private static IList<IList<TData>> SplitByPhysicalDrives<TData>(IList<TData> itemsToScan, Func<TData, DirectoryInfo> locationGetter)
+        {
+            var output = new List<IList<TData>>();
+            var driveMap = DriveMap.Value;
+            if (driveMap == null)
+            {
+                output.Add(itemsToScan);
+                return output;
+            }
+            try
+            {
+                var correlatedDriveList = driveMap.Select(x => new { LogicalName = x.Key, Drive = x.Value }).GroupBy(x => x.Drive);
+
+                var inputList = itemsToScan.Select(x => new { locationGetter(x).Root.Name, x }).ToList();
+                foreach (var logicalDriveGroup in correlatedDriveList)
+                {
+                    var filteredByPhysicalDrive = inputList.Where(x =>
+                        logicalDriveGroup.Any(y =>
+                            y.LogicalName.Equals(x.Name, StringComparison.OrdinalIgnoreCase))).ToList();
+
+                    inputList.RemoveAll(filteredByPhysicalDrive);
+                    output.Add(filteredByPhysicalDrive.Select(x => x.x).ToList());
+                }
+                // Bundle leftovers as a single drive
+                output.Add(inputList.Select(x => x.x).ToList());
             }
             catch (SystemException ex)
             {
-                Trace.WriteLine(@"Failed to get logical disk to physical drive relationships - " + ex);
+                Trace.WriteLine(@"Failed to split entries by physical drive - " + ex);
                 output.Clear();
                 output.Add(itemsToScan);
             }

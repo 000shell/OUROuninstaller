@@ -33,6 +33,12 @@ pub extern "C" fn bcu_store_json() -> *mut c_char {
     json_call(|| serde_json::to_string(&bcu_core::store::store_entries()).unwrap_or_default())
 }
 
+/// Component files of every MSI product: {"<product code>": [paths]}, existing paths only.
+#[no_mangle]
+pub extern "C" fn bcu_msi_files_json() -> *mut c_char {
+    json_call(|| serde_json::to_string(&bcu_core::msi::product_files()).unwrap_or_default())
+}
+
 /// Leftovers of `target` (one entry as JSON); `all` is the JSON array of every listed app.
 /// Report only: the caller decides what to do with the result.
 ///

@@ -14,6 +14,24 @@ namespace UninstallTools.Factory.InfoAdders
 {
     public class MsiInfoAdder : IMissingInfoAdder
     {
+        /// <summary>
+        /// Component files of every MSI product from the Rust engine, set at the start of each scan.
+        /// A null result means Rust is unavailable and the slower msi.dll lookup is used.
+        /// </summary>
+        internal static System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<Guid, string[]>> ProductFiles;
+
+        /// <summary>Existing component files of the product, or null when it has none registered.</summary>
+        private static System.Collections.Generic.IReadOnlyCollection<string> GetComponentFiles(Guid guid)
+        {
+            var rust = ProductFiles?.GetAwaiter().GetResult();
+            if (rust == null)
+                return MsiTools.GetInstalledComponentPaths(guid)?.Filenames;
+            if (!rust.TryGetValue(guid, out var files))
+                return null;
+            // Rust already dropped missing files, as MsiGetComponentPath does
+            return files.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        }
+
         public void AddMissingInformation(ApplicationUninstallerEntry target)
         {
             //Debug.Assert(target.UninstallerKind != UninstallerType.Msiexec);
@@ -99,11 +117,11 @@ namespace UninstallTools.Factory.InfoAdders
 
             if (string.IsNullOrWhiteSpace(entry.InstallLocation) || entry.SortedExecutables == null)
             {
-                var paths = MsiTools.GetInstalledComponentPaths(guid);
-                if (paths == null) return;
+                var filenames = GetComponentFiles(guid);
+                if (filenames == null) return;
 
                 // Checking .exe paths seems to be pretty reliable
-                var executables = paths.Filenames.Where(x => x.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)).ToArray();
+                var executables = filenames.Where(x => x.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)).ToArray();
                 if (executables.Length > 0)
                 {
                     var addedInstallLocation = false;
@@ -136,7 +154,7 @@ namespace UninstallTools.Factory.InfoAdders
                 // If the exe search failed, pick the folder with the most files in it instead (needed with e.g. Net Framework reference assemblies)
                 if (string.IsNullOrWhiteSpace(entry.InstallLocation))
                 {
-                    var bestGuess = paths.Filenames
+                    var bestGuess = filenames
                                          .Where(Path.HasExtension)
                                          .GroupBy(Path.GetDirectoryName, StringComparer.OrdinalIgnoreCase)
                                          .Where(x => !UninstallToolsGlobalConfig.IsSystemDirectory(x.Key)) // Deal with apps installing executables to the Windows directory

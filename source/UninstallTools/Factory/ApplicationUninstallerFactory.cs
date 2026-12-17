@@ -22,12 +22,24 @@ namespace UninstallTools.Factory
     {
         private static readonly InfoAdderManager InfoAdder = new();
 
+        /// <summary>
+        /// Starts the slow parts of the first scan that do not depend on settings (MSI component files, disk layout).
+        /// Call as early as possible at startup; GetUninstallerEntries picks the results up.
+        /// </summary>
+        public static void WarmUp()
+        {
+            RustBridge.WarmUp();
+            FactoryThreadedHelpers.WarmUp();
+        }
+
         public static IList<ApplicationUninstallerEntry> GetUninstallerEntries(ListGenerationProgress.ListGenerationCallback callback)
         {
             const int totalStepCount = 8;
             var currentStep = 1;
 
             var concurrentFactory = new ConcurrentApplicationFactory(GetMiscUninstallerEntries);
+            var stage = Stopwatch.StartNew();
+            void Mark(string name) { Trace.WriteLine($"[Performance] Stage {name}: {stage.ElapsedMilliseconds}ms"); stage.Restart(); }
 
             try
             {
@@ -40,11 +52,17 @@ namespace UninstallTools.Factory
                     msiProgress.Inner = new ListGenerationProgress(0, -1, string.Format(Localisation.Progress_MSI_sub, ++msiGuidCount));
                     callback(msiProgress);
                 }).ToList();
+                Mark("MSI products");
 
                 // Run some factories in a separate thread -----------------------------------------------------------------
                 concurrentFactory.Start();
-                // Start populating lookups now before they are needed since they can take a few seconds
-                Task.Run(MsiTools.InitLookups);
+                // Startup entries do not depend on the rest of the scan: read them in parallel, attach them at the end
+                var startupTask = Task.Run(GetStartupEntries);
+                // Start populating lookups now before they are needed since they can take a few seconds.
+                // The Rust engine reads the same data from the registry much faster; msi.dll is the fallback.
+                MsiInfoAdder.ProductFiles = RustBridge.TakeMsiProductFiles();
+                if (!RustBridge.Available)
+                    Task.Run(MsiTools.InitLookups);
 
                 // Find stuff mentioned in registry ------------------------------------------------------------------------
                 IList<ApplicationUninstallerEntry> registryResults;
@@ -75,6 +93,7 @@ namespace UninstallTools.Factory
                         installLocAddProgress.Inner = report;
                         callback(installLocAddProgress);
                     });
+                    Mark("registry + install locations");
                 }
                 else
                 {
@@ -106,7 +125,9 @@ namespace UninstallTools.Factory
                 // Join up with the thread ----------------------------------------------------------------------------------
                 var miscProgress = new ListGenerationProgress(currentStep++, totalStepCount, Localisation.Progress_AppStores);
                 callback(miscProgress);
+                Mark("drives");
                 var otherResults = concurrentFactory.GetResults(callback, miscProgress);
+                Mark("wait for app stores");
 
                 // Handle duplicate entries ----------------------------------------------------------------------------------
                 var mergeProgress = new ListGenerationProgress(currentStep++, totalStepCount, Localisation.Progress_Merging);
@@ -129,6 +150,7 @@ namespace UninstallTools.Factory
                     callback(mergeProgress);
                 });
 
+                Mark("merge");
                 // Fill in any missing information -------------------------------------------------------------------------
                 if (UninstallToolsGlobalConfig.UninstallerFactoryCache != null)
                     ApplyCache(mergedResults, UninstallToolsGlobalConfig.UninstallerFactoryCache, InfoAdder);
@@ -141,6 +163,7 @@ namespace UninstallTools.Factory
                     callback(infoAddProgress);
                 });
 
+                Mark("missing information");
                 // Cache missing information to speed up future scans
                 if (UninstallToolsGlobalConfig.UninstallerFactoryCache != null)
                 {
@@ -157,24 +180,11 @@ namespace UninstallTools.Factory
                     }
                 }
 
+                Mark("save cache");
                 // Detect startups and attach them to uninstaller entries ----------------------------------------------------
                 var startupsProgress = new ListGenerationProgress(currentStep, totalStepCount, Localisation.Progress_Startup);
                 callback(startupsProgress);
-                var i = 0;
-                var startupEntries = new List<StartupEntryBase>();
-                foreach (var factory in StartupManager.Factories)
-                {
-                    startupsProgress.Inner = new ListGenerationProgress(i++, StartupManager.Factories.Count, factory.Key);
-                    callback(startupsProgress);
-                    try
-                    {
-                        startupEntries.AddRange(factory.Value());
-                    }
-                    catch (Exception ex)
-                    {
-                        PremadeDialogs.GenericError(ex);
-                    }
-                }
+                var startupEntries = startupTask.GetAwaiter().GetResult();
 
                 startupsProgress.Inner = new ListGenerationProgress(1, 1, Localisation.Progress_Merging);
                 callback(startupsProgress);
@@ -187,12 +197,30 @@ namespace UninstallTools.Factory
                     PremadeDialogs.GenericError(ex);
                 }
 
+                Mark("startup entries");
                 return mergedResults;
             }
             finally
             {
                 concurrentFactory.Dispose();
             }
+        }
+
+        private static List<StartupEntryBase> GetStartupEntries()
+        {
+            var startupEntries = new List<StartupEntryBase>();
+            foreach (var factory in StartupManager.Factories)
+            {
+                try
+                {
+                    startupEntries.AddRange(factory.Value());
+                }
+                catch (Exception ex)
+                {
+                    PremadeDialogs.GenericError(ex);
+                }
+            }
+            return startupEntries;
         }
 
         /// <summary>
@@ -207,8 +235,12 @@ namespace UninstallTools.Factory
             {
                 progressCallback?.Invoke(new ListGenerationProgress(progress++, newResults.Count, null));
 
-                var matchedEntry = baseEntries.Select(x => new { x, score = ApplicationEntryTools.AreEntriesRelated(x, entry) })
+                // Scoring only reads the entries, so it runs in parallel; AsOrdered + the stable sort below
+                // still pick the first entry with the highest score, as before
+                var matchedEntry = baseEntries.AsParallel().AsOrdered()
+                    .Select(x => new { x, score = ApplicationEntryTools.AreEntriesRelated(x, entry) })
                     .Where(x => x.score >= 1)
+                    .ToList()
                     .OrderByDescending(x => x.score)
                     .Select(x => x.x)
                     .FirstOrDefault();

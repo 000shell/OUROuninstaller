@@ -1,4 +1,4 @@
-﻿/*
+/*
     Copyright (c) 2017 Marcin Szeniak (https://github.com/Klocman/)
     Apache License Version 2.0
 */
@@ -32,6 +32,7 @@ namespace BulkCrapUninstaller.Functions.ApplicationList
         readonly SettingBinder<Settings> _settings = Settings.Default.SettingBinder;
         private IEnumerable<ApplicationUninstallerEntry> _allUninstallers;
         private bool _firstRefresh = true;
+        private System.Threading.Tasks.Task<IList<ApplicationUninstallerEntry>> _prefetch;
         private bool _listRefreshIsRunning;
 
         internal UninstallerListViewUpdater(MainWindow reference)
@@ -153,6 +154,15 @@ namespace BulkCrapUninstaller.Functions.ApplicationList
                 .Aggregate((size1, size2) => size1 + size2);
         }
 
+        /// <summary>
+        /// Starts the first scan in the background while the main window is still being built and animated in.
+        /// Call after the settings were sent to UninstallToolsGlobalConfig (SendUpdates); the first InitiateListRefresh picks up the result.
+        /// </summary>
+        public void StartPrefetch()
+        {
+            _prefetch = System.Threading.Tasks.Task.Run(() => ApplicationUninstallerFactory.GetUninstallerEntries(_ => { }));
+        }
+
         public void InitiateListRefresh()
         {
             if (ListRefreshIsRunning || CheckIsAppDisposed())
@@ -193,6 +203,7 @@ namespace BulkCrapUninstaller.Functions.ApplicationList
                 _listView.ListView.SmallImageList = _iconGetter.IconList;
                 oldList?.Dispose();
 
+                var fill = System.Diagnostics.Stopwatch.StartNew();
                 _listView.ListView.SetObjects(AllUninstallers);
 
                 try
@@ -206,6 +217,7 @@ namespace BulkCrapUninstaller.Functions.ApplicationList
                 }
 
                 _reference.LockApplication(false);
+                System.Diagnostics.Trace.WriteLine($"[Performance] Stage fill list: {fill.ElapsedMilliseconds}ms, list ready {(DateTime.Now - System.Diagnostics.Process.GetCurrentProcess().StartTime).TotalMilliseconds:F0}ms after process start");
 
                 // Run events
                 ListRefreshIsRunning = false;
@@ -228,7 +240,8 @@ namespace BulkCrapUninstaller.Functions.ApplicationList
         {
             dialogInterface.SetSubProgressVisible(true);
             var progressMax = 0;
-            var uninstallerEntries = ApplicationUninstallerFactory.GetUninstallerEntries(x =>
+            var prefetch = System.Threading.Interlocked.Exchange(ref _prefetch, null);
+            var uninstallerEntries = prefetch != null ? prefetch.GetAwaiter().GetResult() : ApplicationUninstallerFactory.GetUninstallerEntries(x =>
             {
                 progressMax = x.TotalCount + 1;
                 dialogInterface.SetMaximum(progressMax);
@@ -263,7 +276,9 @@ namespace BulkCrapUninstaller.Functions.ApplicationList
             dialogInterface.SetSubProgress(1, Localisable.Progress_Finishing_Icons);
             try
             {
+                var sw = System.Diagnostics.Stopwatch.StartNew();
                 _iconGetter.UpdateIconList(AllUninstallers);
+                System.Diagnostics.Trace.WriteLine($"[Performance] Stage icons: {sw.ElapsedMilliseconds}ms");
             }
             catch (Exception ex)
             {
