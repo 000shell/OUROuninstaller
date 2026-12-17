@@ -94,40 +94,110 @@ namespace BulkCrapUninstaller.Ouro
                 case TabControl tc:
                     TabAnimator.Attach(tc);
                     break;
-                case TextBoxBase tb when Dark:
+                case TextBoxBase tb when Dark && Once(tb):
                     // Disabled and read-only text boxes stay light grey unless a colour is set explicitly
                     tb.BackColor = InputBack;
+                    ThinBorder(tb);
                     break;
+                case SplitContainer sc when Dark && sc.BorderStyle == BorderStyle.Fixed3D && Once(sc):
+                    // 3D borders come out thick and white in dark mode: thin line instead
+                    sc.BorderStyle = BorderStyle.None;
+                    LineBorder(sc.Panel1);
+                    LineBorder(sc.Panel2);
+                    break;
+                case Panel p when Dark && p is not SplitterPanel && p.BorderStyle == BorderStyle.Fixed3D && Once(p):
+                    p.BorderStyle = BorderStyle.None;
+                    LineBorder(p);
+                    break;
+                case GroupBox gb when Dark && Once(gb):
+                    // Disabled group boxes draw a white frame in dark mode; draw the frame and title over it
+                    gb.Paint += (s, e) => DrawGroupBox(gb, e.Graphics);
+                    gb.EnabledChanged += (s, e) => gb.Invalidate();
+                    gb.Invalidate();
+                    goto default;
                 case Button btn when Dark && Once(btn):
-                    // Disabled standard buttons paint light grey in dark mode; flat ones use the dark colours
-                    var origBack = btn.BackColor;
-                    var origFore = btn.ForeColor;
-                    void SyncButton()
-                    {
-                        if (btn.Enabled)
-                        {
-                            btn.FlatStyle = FlatStyle.Standard;
-                            btn.BackColor = origBack;
-                            btn.ForeColor = origFore;
-                            return;
-                        }
-                        // Explicit colours: the default back colour of a flat button is light even in dark mode
-                        btn.FlatStyle = FlatStyle.Flat;
-                        btn.FlatAppearance.BorderColor = HeaderLine;
-                        btn.BackColor = InputBack;
-                        btn.ForeColor = TextDim;
-                    }
-                    btn.EnabledChanged += (s, e) => SyncButton();
-                    SyncButton();
                     if (btn.Image != null) btn.Image = LightIcon(btn.Image);
+                    DarkButton.Attach(btn);
                     break;
                 case ButtonBase b when Dark && b.Image != null:
                     b.Image = LightIcon(b.Image);
+                    break;
+                default:
                     break;
             }
             if (c.ContextMenuStrip != null) ThemeToolStrip(c.ContextMenuStrip);
             foreach (Control child in c.Controls) Walk(child);
             if (Once(c)) c.ControlAdded += (s, e) => Walk(e.Control);
+        }
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern IntPtr SendMessage(IntPtr h, int msg, IntPtr w, IntPtr l);
+
+        /// <summary>
+        /// The native 3D border of a text box is thick and white in dark mode (disabled ones most of all): drop it and
+        /// draw a 1 px line around the box on its parent instead, keeping the same size.
+        /// </summary>
+        private static void ThinBorder(TextBoxBase tb)
+        {
+            if (tb.BorderStyle == BorderStyle.None || tb.Parent == null) return;
+            var bounds = tb.Bounds;
+            if (tb is TextBox t) t.AutoSize = false;
+            tb.BorderStyle = BorderStyle.None;
+            tb.Bounds = Rectangle.Inflate(bounds, -1, -1);
+            void Margins() => SendMessage(tb.Handle, 0xD3 /*EM_SETMARGINS*/, (IntPtr)3, (IntPtr)((3 << 16) | 3));
+            if (tb.IsHandleCreated) Margins();
+            tb.HandleCreated += (s, e) => Margins();
+            var parent = tb.Parent;
+            parent.Paint += (s, e) =>
+            {
+                if (!tb.Visible) return;
+                var r = Rectangle.Inflate(tb.Bounds, 1, 1);
+                using var pen = new Pen(tb.Focused ? Gold : HeaderLine);
+                e.Graphics.DrawRectangle(pen, r.X, r.Y, r.Width - 1, r.Height - 1);
+            };
+            void Redraw(object s, EventArgs e) => parent.Invalidate(Rectangle.Inflate(tb.Bounds, 2, 2));
+            tb.GotFocus += Redraw;
+            tb.LostFocus += Redraw;
+            tb.LocationChanged += Redraw;
+            tb.SizeChanged += Redraw;
+            tb.VisibleChanged += Redraw;
+        }
+
+        private static void LineBorder(Control c)
+        {
+            c.Paint += (s, e) =>
+            {
+                using var pen = new Pen(HeaderLine);
+                e.Graphics.DrawRectangle(pen, 0, 0, c.Width - 1, c.Height - 1);
+            };
+            c.Resize += (s, e) => c.Invalidate();
+            c.Invalidate();
+        }
+
+        private static void DrawGroupBox(GroupBox gb, Graphics g)
+        {
+            using (var back = new SolidBrush(gb.BackColor)) g.FillRectangle(back, gb.ClientRectangle);
+            var text = (gb.Text ?? "").Replace("&&", "&");
+            var ts = string.IsNullOrEmpty(text) ? Size.Empty
+                : TextRenderer.MeasureText(g, text, gb.Font, Size.Empty, TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
+            var top = gb.Font.Height / 2;
+            using (var pen = new Pen(HeaderLine))
+            {
+                var r = new Rectangle(0, top, gb.Width - 1, gb.Height - top - 1);
+                if (ts.Width == 0) g.DrawRectangle(pen, r);
+                else
+                {
+                    // Frame with a gap for the title
+                    g.DrawLine(pen, r.Left, r.Top, r.Left + 6, r.Top);
+                    g.DrawLine(pen, r.Left + 10 + ts.Width, r.Top, r.Right, r.Top);
+                    g.DrawLine(pen, r.Right, r.Top, r.Right, r.Bottom);
+                    g.DrawLine(pen, r.Right, r.Bottom, r.Left, r.Bottom);
+                    g.DrawLine(pen, r.Left, r.Bottom, r.Left, r.Top);
+                }
+            }
+            if (ts.Width > 0)
+                TextRenderer.DrawText(g, text, gb.Font, new Point(8, 0), gb.Enabled ? Text : TextDim,
+                    TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
         }
 
         private static void ThemeList(ObjectListView olv)
