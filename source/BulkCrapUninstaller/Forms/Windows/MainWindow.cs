@@ -89,7 +89,7 @@ namespace BulkCrapUninstaller.Forms
 
             // Finish up setting controls and window, suspend after settings have loaded
             SuspendLayout();
-            ToolStripManager.Renderer = new ToolStripProfessionalRenderer(new StandardSystemColorTable())
+            ToolStripManager.Renderer = new Ouro.OuroToolRenderer(new StandardSystemColorTable())
             {
                 RoundedEdges = true
             };

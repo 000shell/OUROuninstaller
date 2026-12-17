@@ -70,7 +70,7 @@ namespace BulkCrapUninstaller.Forms
 
             Icon = Resources.Icon_Logo;
 
-            toolStrip1.Renderer = new ToolStripProfessionalRenderer(new StandardSystemColorTable());
+            toolStrip1.Renderer = new Ouro.OuroToolRenderer(new StandardSystemColorTable());
 
             var windowHandle = Handle;
             // Shutdown blocking not available below Windows Vista

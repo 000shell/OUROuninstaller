@@ -13,14 +13,14 @@ namespace BulkCrapUninstaller.Ouro
 {
     internal static class DarkButton
     {
-        private static readonly Color Body = Color.FromArgb(0x2D, 0x2D, 0x31);
-        private static readonly Color BodyHot = Color.FromArgb(0x3A, 0x3A, 0x40);
-        private static readonly Color BodyDown = Color.FromArgb(0x47, 0x47, 0x4E);
-        private static readonly Color BodyDisabled = Color.FromArgb(0x26, 0x26, 0x28);
-        private static readonly Color Border = Color.FromArgb(0x4A, 0x4A, 0x52);
-        private static readonly Color BorderDisabled = Color.FromArgb(0x35, 0x35, 0x3A);
+        internal static readonly Color Body = Color.FromArgb(0x2D, 0x2D, 0x31);
+        internal static readonly Color BodyHot = Color.FromArgb(0x3A, 0x3A, 0x40);
+        internal static readonly Color BodyDown = Color.FromArgb(0x47, 0x47, 0x4E);
+        internal static readonly Color BodyDisabled = Color.FromArgb(0x26, 0x26, 0x28);
+        internal static readonly Color Border = Color.FromArgb(0x4A, 0x4A, 0x52);
+        internal static readonly Color BorderDisabled = Color.FromArgb(0x35, 0x35, 0x3A);
 
-        public static void Attach(Button b)
+        public static void Attach(ButtonBase b)
         {
             bool hot = false, down = false;
             b.MouseEnter += (s, e) => { hot = true; b.Invalidate(); };
@@ -30,19 +30,23 @@ namespace BulkCrapUninstaller.Ouro
             b.GotFocus += (s, e) => b.Invalidate();
             b.LostFocus += (s, e) => b.Invalidate();
             b.EnabledChanged += (s, e) => b.Invalidate();
+            if (b is CheckBox cb) cb.CheckedChanged += (s, e) => b.Invalidate();
+            if (b is RadioButton rb) rb.CheckedChanged += (s, e) => b.Invalidate();
             // Runs after the native drawing and covers all of it
             b.Paint += (s, e) => Draw(b, e.Graphics, hot, down);
             b.Invalidate();
         }
 
-        private static void Draw(Button b, Graphics g, bool hot, bool down)
+        private static void Draw(ButtonBase b, Graphics g, bool hot, bool down)
         {
             var r = b.ClientRectangle;
             if (r.Width < 4 || r.Height < 4) return;
             using (var back = new SolidBrush(b.Parent?.BackColor ?? Color.Black)) g.FillRectangle(back, r);
 
-            var body = !b.Enabled ? BodyDisabled : down ? BodyDown : hot ? BodyHot : Body;
-            var border = !b.Enabled ? BorderDisabled : b.Focused ? OuroUi.Gold : Border;
+            // Toggle buttons (check boxes / radio buttons with Appearance = Button) look pressed while on
+            var on = b is CheckBox { Checked: true } || b is RadioButton { Checked: true };
+            var body = !b.Enabled ? BodyDisabled : down || on ? BodyDown : hot ? BodyHot : Body;
+            var border = !b.Enabled ? BorderDisabled : b.Focused || on ? OuroUi.Gold : Border;
 
             g.SmoothingMode = SmoothingMode.AntiAlias;
             var rr = new RectangleF(r.X + 0.5f, r.Y + 0.5f, r.Width - 2f, r.Height - 2f);
@@ -78,13 +82,13 @@ namespace BulkCrapUninstaller.Ouro
                 | TextFormatFlags.EndEllipsis);
         }
 
-        private static void DrawImage(Graphics g, Button b, Image img, Point at)
+        private static void DrawImage(Graphics g, ButtonBase b, Image img, Point at)
         {
             if (b.Enabled) g.DrawImage(img, at.X, at.Y, img.Width, img.Height);
             else ControlPaint.DrawImageDisabled(g, img, at.X, at.Y, b.Parent?.BackColor ?? Color.Black);
         }
 
-        private static GraphicsPath Rounded(RectangleF r, float radius)
+        internal static GraphicsPath Rounded(RectangleF r, float radius)
         {
             var d = radius * 2;
             var p = new GraphicsPath();

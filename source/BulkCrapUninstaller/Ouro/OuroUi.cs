@@ -119,6 +119,10 @@ namespace BulkCrapUninstaller.Ouro
                     if (btn.Image != null) btn.Image = LightIcon(btn.Image);
                     DarkButton.Attach(btn);
                     break;
+                case CheckBox or RadioButton when Dark && Once(c):
+                    if (((ButtonBase)c).Image != null) ((ButtonBase)c).Image = LightIcon(((ButtonBase)c).Image);
+                    DarkCheck.Attach((ButtonBase)c);
+                    break;
                 case ButtonBase b when Dark && b.Image != null:
                     b.Image = LightIcon(b.Image);
                     break;
@@ -232,6 +236,9 @@ namespace BulkCrapUninstaller.Ouro
         {
             ThemeItems(ts.Items);
             if (!Once(ts)) return;
+            if (Dark && ts.Renderer is ToolStripProfessionalRenderer pro and not OuroToolRenderer)
+                ts.Renderer = new OuroToolRenderer(pro.ColorTable) { RoundedEdges = pro.RoundedEdges };
+            else if (Dark) System.Diagnostics.Trace.WriteLine($"[OURO] toolstrip {ts.Name} keeps {ts.Renderer.GetType().Name}");
             ts.ItemAdded += (s, e) => ThemeItem(e.Item);
             if (ts is ToolStripDropDown dd) AnimateDropDown(dd);
         }
