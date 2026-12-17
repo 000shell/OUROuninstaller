@@ -58,7 +58,6 @@ namespace BulkCrapUninstaller
         /// <summary>
         /// Don't use settings
         /// </summary>
-        public static Uri ConnectionString { get; } = Debugger.IsAttached ? new Uri(@"http://localhost:7721") : new Uri(@"http://bugsklocman.ddns.net:7721");
 
         public static string InstalledRegistryKeyName
         {
@@ -278,14 +277,17 @@ namespace BulkCrapUninstaller
             }
         }
 
-        public static HttpClient HomeServerClient
+        /// <summary>
+        /// OUROuninstaller has no home server: crash reports, usage statistics and ratings are never sent.
+        /// Every request fails the same way as when the server is offline, which all callers already handle.
+        /// </summary>
+        public static HttpClient HomeServerClient => new(new NoServer()) { BaseAddress = new Uri("http://localhost/") };
+
+        private sealed class NoServer : HttpMessageHandler
         {
-            get
-            {
-                var cl = new HttpClient();
-                cl.BaseAddress = ConnectionString;
-                return cl;
-            }
+            protected override System.Threading.Tasks.Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,
+                System.Threading.CancellationToken cancellationToken) =>
+                throw new HttpRequestException("OUROuninstaller has no home server");
         }
     }
 }

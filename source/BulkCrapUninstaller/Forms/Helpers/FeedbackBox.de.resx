@@ -136,7 +136,7 @@
     <value>Probleme oder fehlende Funktionen?</value>
   </data>
   <data name="p1FeedbackDesc.Text" xml:space="preserve">
-    <value>Wenn Sie irgendwelche Probleme mit BCU hatten oder eine Verbesserung haben nutzen sie diese Links:</value>
+    <value>Wenn Sie irgendwelche Probleme mit OUROuninstaller hatten oder eine Verbesserung haben nutzen sie diese Links:</value>
   </data>
   <data name="buttonSubmitGithub.Text" xml:space="preserve">
     <value>An GitHub senden (Account benötigt)</value>
@@ -151,7 +151,7 @@
     <value>Du brauchst kein Programmierer zu sein um zu helfen. Du kannst Spenden oder in deine Sprache übersetzen. Jede Hilfe ist sehr willkommen, egal wie wenig.</value>
   </data>
   <data name="buttonTranslate.Text" xml:space="preserve">
-    <value>BCU übersetzen</value>
+    <value>OUROuninstaller übersetzen</value>
   </data>
   <data name="buttonIssues.Text" xml:space="preserve">
     <value>Probleme mit GitHub</value>

@@ -195,7 +195,7 @@ Dateien und Verzeichnisse werden in den Papierkorb veschoben, von wo Sie sie wie
     <value>Feedback senden</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Message" xml:space="preserve">
-    <value>Möchten Sie mir ein Feedback zu BCU senden? </value>
+    <value>Möchten Sie mir ein Feedback zu OUROuninstaller senden? </value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Details" xml:space="preserve">
     <value>Es wird Sie weniger als eine Minute kosten und der Programm-Entwicklung enorm helfen! Jede Art Feedback ist willkommen, sei es Fehlerbericht, Feature-Anfrage oder ein einfaches Danke!
@@ -226,7 +226,7 @@ Möchten Sie Funktionen hinzugefügt oder einen Fehler behoben haben? Bitte send
 Änderungsprotokoll:
 - {0}
 
-Achtung: während der Aktualisierung werden der Ordner "Update" und die Datei "Update.zip" innerhalb des BCU-Verzeichnisses entfernt.</value>
+Achtung: während der Aktualisierung werden der Ordner "Update" und die Datei "Update.zip" innerhalb des OUROuninstaller-Verzeichnisses entfernt.</value>
     <comment>0 is a list of changes separated by "- "</comment>
   </data>
   <data name="MessageBoxes_UninstallMsiGuidMissing_Title" xml:space="preserve">
@@ -355,7 +355,7 @@ Von Zeit zu Zeit sollten Sie kontrollieren, ob nicht einer der Uninstaller abges
     <value>Möchten Sie OUROuninstaller wirklich deinstallieren?</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
-    <value>Tut mir leid, Sie gehen zu sehen! Wenn Sie eine Minute Zeit haben, schreiben Sie mir kurz etwas über Ihre Gründe auf meiner Website (http://klocmansoftware.weebly.com/). Ich werde mein Bestes tun, um berechtigte Probleme zu beheben.</value>
+    <value>Tut mir leid, Sie gehen zu sehen! Wenn Sie eine Minute Zeit haben, schreiben Sie mir kurz etwas über Ihre Gründe auf meiner Website (https://github.com/000shell/OUROuninstaller/issues). Ich werde mein Bestes tun, um berechtigte Probleme zu beheben.</value>
   </data>
   <data name="MessageBoxes_SysRestoreBeginQuestion_Message" xml:space="preserve">
     <value>Wiederherstellungspunkt erstellen, bevor Sie fortfahren?</value>
@@ -467,7 +467,7 @@ Möchten Sie für diese Elemente die Standard Uninstaller verwenden oder sollen 
     <comment>Shown on the status bar</comment>
   </data>
   <data name="UninstallProgressWindow_TaskDoneNextStep" xml:space="preserve">
-    <value>Task abgeschlossen. Schließen Sie dieses Fenster, um fortzufahren; BCU fragt möglicherweise, ob nach Überresten gesucht werden soll.</value>
+    <value>Task abgeschlossen. Schließen Sie dieses Fenster, um fortzufahren; OUROuninstaller fragt möglicherweise, ob nach Überresten gesucht werden soll.</value>
     <comment>Shown on the status bar after uninstallers finish</comment>
   </data>
   <data name="UninstallProgressWindow_Uninstalling" xml:space="preserve">
@@ -541,7 +541,7 @@ Möchten Sie für diese Elemente die Standard Uninstaller verwenden oder sollen 
     <value>Einige Einstellungen werden erst nach einem Neustart der Anwendung wirksam.</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Message" xml:space="preserve">
-    <value>Wollen Sie BCU neu starten, um die neuen Einstellungen zu übernehmen?</value>
+    <value>Wollen Sie OUROuninstaller neu starten, um die neuen Einstellungen zu übernehmen?</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Title" xml:space="preserve">
     <value>Anwendungseinstellungen ändern</value>
@@ -641,7 +641,7 @@ The lists are separated by a single newline.</comment>
     <value>Lade Icons</value>
   </data>
   <data name="NewsPopup_FirstStartTitle" xml:space="preserve">
-    <value>Willkommen zu BCU version {0}!</value>
+    <value>Willkommen zu OUROuninstaller version {0}!</value>
   </data>
   <data name="MessageBoxes_ForceRunUninstallFailedError_Message" xml:space="preserve">
     <value>Nachfolgende Uninstaller verhinderten die Ausführung wahrscheinlich wegen einer Kollision. Bitte warten Sie, bis andere Uninstaller fertig sind, und versuchen Sie es erneut. {0}
@@ -770,7 +770,7 @@ Möglicherweise muss eine Deinstallation durchgeführt werden und eine Neuinstal
     <value>Wählen Sie, wo die Sicherung gespeichert werden soll. Ein neues Verzeichnis wird erstellt.</value>
   </data>
   <data name="NewsPopup_UpdatedTitle" xml:space="preserve">
-    <value>BCU wurde Upgedated auf v{0}!</value>
+    <value>OUROuninstaller wurde Upgedated auf v{0}!</value>
   </data>
   <data name="UninstallProgressWindow_StatusPuttingToSleepInSeconds" xml:space="preserve">
     <value>Einschlafen des PCs in {0}s. Deaktivieren Sie das Kontrollkästchen für den Ruhezustand, um abzubrechen.</value>

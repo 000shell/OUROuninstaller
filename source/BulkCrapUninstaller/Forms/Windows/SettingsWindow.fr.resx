@@ -157,7 +157,7 @@ d'une tâche silencieuse</value>
   <data name="label7.Text" xml:space="preserve">
     <value>Vous pouvez spécifier des commandes qui se lanceront avant et après la désinstallation. Une ligne égale une commande et sera exécutée comme en utilisant le dialogue "Exécuter...".
 
-BCU attendra la fin de la commande courante avant d'exécuter la suivante.</value>
+OUROuninstaller attendra la fin de la commande courante avant d'exécuter la suivante.</value>
   </data>
   <data name="groupBoxExternal.Text" xml:space="preserve">
     <value>Applications externes</value>
@@ -181,7 +181,7 @@ BCU attendra la fin de la commande courante avant d'exécuter la suivante.</valu
     <value>Dossiers</value>
   </data>
   <data name="labelProgramFolders.Text" xml:space="preserve">
-    <value>Vous pouvez spécifier des dossiers personnalisés dans lesquels vous installez vos applications (par ex. D:\Applications). Ces dossiers seront utilisés par BCU pour chercher des vestiges de désinstallation, des applications non enregistrées et quelques autres choses. Bien que ce ne soit pas nécessaire, une liste de ces dossiers fera mieux fonctionner BCU.
+    <value>Vous pouvez spécifier des dossiers personnalisés dans lesquels vous installez vos applications (par ex. D:\Applications). Ces dossiers seront utilisés par OUROuninstaller pour chercher des vestiges de désinstallation, des applications non enregistrées et quelques autres choses. Bien que ce ne soit pas nécessaire, une liste de ces dossiers fera mieux fonctionner OUROuninstaller.
 
 Les dossiers Windows par défaut sont toujours scannés, vous n'avez pas besoin de les inclure dans la liste.
 

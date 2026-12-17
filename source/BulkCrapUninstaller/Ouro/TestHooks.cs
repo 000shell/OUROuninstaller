@@ -64,12 +64,55 @@ namespace BulkCrapUninstaller.Ouro
                             break;
                         case "click":
                             if (Forbidden.Any(f => arg.Contains(f, StringComparison.OrdinalIgnoreCase))) { Log("refused " + arg); break; }
-                            var item = AllItems(FindMenu(main).Items).FirstOrDefault(i => Clean(i.Text) == arg);
+                            // Menus and toolbars of the window on top, then of the main window
+                            var item = new[] { Current(main), main }.Distinct().SelectMany(fm => FindAll<ToolStrip>(fm))
+                                .SelectMany(ts => AllItems(ts.Items)).FirstOrDefault(i => i.Name == arg || Clean(i.Text) == arg);
                             Log("click " + arg + (item == null ? " (not found)" : ""));
                             // Modal dialogs run their own loop; keep the script going inside it
                             timer.Start();
                             item?.PerformClick();
                             return;
+                        case "button":
+                            {
+                                if (Forbidden.Any(f => arg.Contains(f, StringComparison.OrdinalIgnoreCase))) { Log("refused " + arg); break; }
+                                var btn = FindAll<Button>(Current(main)).FirstOrDefault(x => x.Visible && (x.Name == arg || Clean(x.Text) == arg));
+                                Log("button " + arg + (btn == null ? " (not found)" : ""));
+                                timer.Start();
+                                btn?.PerformClick();
+                                return;
+                            }
+                        case "select":
+                            {
+                                var ml = FindAll<ListView>(main).Where(l => l.Visible).OrderByDescending(l => l.Width * l.Height).First();
+                                ml.Focus();
+                                ml.SelectedIndices.Clear();
+                                ml.SelectedIndices.Add(int.Parse(arg));
+                                break;
+                            }
+                        case "context":
+                            {
+                                var ml = FindAll<ListView>(main).Where(l => l.Visible).OrderByDescending(l => l.Width * l.Height).First();
+                                ml.ContextMenuStrip?.Show(ml, new System.Drawing.Point(ml.Width / 3, ml.Height / 3));
+                                next = 400;
+                                break;
+                            }
+                        case "tabshots":
+                            {
+                                // Every page of every tab control in the window on top, one shot each
+                                var form = Current(main);
+                                var k = 0;
+                                foreach (var tcx in FindAll<TabControl>(form).Where(x => x.Visible).ToList())
+                                    for (var i = 0; i < tcx.TabCount; i++)
+                                    {
+                                        tcx.SelectedIndex = i;
+                                        for (var j = 0; j < 20; j++) { Application.DoEvents(); System.Threading.Thread.Sleep(15); }
+                                        using var bmp = Snapshot.Capture(form.Handle, true);
+                                        var file = Path.Combine(dir, $"{arg}-tab{k++}.png");
+                                        bmp?.Save(file, ImageFormat.Png);
+                                        Log($"shot {file} [{form.Text} / {tcx.TabPages[i].Text}]");
+                                    }
+                                break;
+                            }
                         case "key":
                             SendKeys.Send("{" + arg.ToUpperInvariant() + "}");
                             break;
@@ -111,7 +154,8 @@ namespace BulkCrapUninstaller.Ouro
 
         /// <summary>Topmost open window of the app (dialogs open on top of the main window).</summary>
         private static Form Current(Form main) =>
-            Application.OpenForms.Cast<Form>().LastOrDefault(f => f.Visible && f is not LayeredOverlay && f.Modal) ?? main;
+            Application.OpenForms.Cast<Form>().LastOrDefault(f => f.Visible && f != main && f is not LayeredOverlay
+                && f.GetType().Name is not ("GlassPanelForm" or "ListLegendWindow" or "LoadingDialog" or "OverlaySplashScreen")) ?? main;
 
         private static string Clean(string s) => (s ?? "").Replace("&", "").Replace("...", "").Trim();
 
@@ -141,7 +185,8 @@ namespace BulkCrapUninstaller.Ouro
             var n = 0;
             EnumThreadWindows(GetCurrentThreadId(), (h, l) =>
             {
-                if (!Native.IsWindowVisible(h) || Control.FromHandle(h) is LayeredOverlay) return true;
+                var ctl = Control.FromHandle(h);
+                if (!Native.IsWindowVisible(h) || ctl is LayeredOverlay || ctl?.GetType().Name is "GlassPanelForm" or "ListLegendWindow") return true;
                 var cls = new StringBuilder(128);
                 GetClassName(h, cls, 128);
                 var text = new StringBuilder(128);

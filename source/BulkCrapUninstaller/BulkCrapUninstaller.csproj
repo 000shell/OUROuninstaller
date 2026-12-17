@@ -27,8 +27,8 @@
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 			<Visible>False</Visible>
 		</Content>
-		<Content Include="..\..\doc\BCU_manual.html">
-			<Link>BCU_manual.html</Link>
+		<Content Include="..\..\doc\manual.html">
+			<Link>manual.html</Link>
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 			<Visible>False</Visible>
 		</Content>

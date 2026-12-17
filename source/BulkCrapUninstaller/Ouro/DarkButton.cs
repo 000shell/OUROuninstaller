@@ -77,9 +77,12 @@ namespace BulkCrapUninstaller.Ouro
                     TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
                 return;
             }
+            // Wrap only when the button is tall enough for two lines; otherwise one line with the native padding
+            var twoLines = content.Height >= b.Font.Height * 2;
+            if (!twoLines) content = Rectangle.Inflate(r, -3, 0);
             TextRenderer.DrawText(g, text, b.Font, content, b.Enabled ? OuroUi.Text : OuroUi.TextDim,
-                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.WordBreak
-                | TextFormatFlags.EndEllipsis);
+                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis
+                | (twoLines ? TextFormatFlags.WordBreak : TextFormatFlags.SingleLine));
         }
 
         private static void DrawImage(Graphics g, ButtonBase b, Image img, Point at)

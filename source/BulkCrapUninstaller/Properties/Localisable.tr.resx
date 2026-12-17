@@ -189,7 +189,7 @@
     <value>Geri bildirim gönder</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Message" xml:space="preserve">
-    <value>BCU ile ilgili geri bildirim göndermek ister misiniz?</value>
+    <value>OUROuninstaller ile ilgili geri bildirim göndermek ister misiniz?</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Details" xml:space="preserve">
     <value>Bu sizi bir dakikadan daha az sürecek ama gelişime büyük ölçüde yardımcı olacak! Tüm geri bildirimler takdir edilir, bir hata raporu, özellik talebi veya basit bir teşekkür! Daha sonra üst menü çubuğundan gönderebilirsiniz (Yardım-&gt; Geri bildirim gönder).</value>
@@ -217,7 +217,7 @@ Değişiklikler:
 
 - {0}
 
-Uyarı: Güncelleme sırasında "Update" klasörü ve BCU dizininin içindeki "Update.zip" dosyası kaldırılacaktır.
+Uyarı: Güncelleme sırasında "Update" klasörü ve OUROuninstaller dizininin içindeki "Update.zip" dosyası kaldırılacaktır.
 </value>
     <comment>0 is a list of changes separated by "- "</comment>
   </data>
@@ -345,7 +345,7 @@ Uyarı: Güncelleme sırasında "Update" klasörü ve BCU dizininin içindeki "U
     <value>OUROuninstaller'ı kaldırmak istediğinizden emin misiniz?</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
-    <value>Ayrıldığın için üzgünüm! Bir iki dakikanız varsa, lütfen web sitemde BCU'yu kaldırdığınıza dair bir söz bırakın (http://klocmansoftware.weebly.com/). Herhangi bir meşru sorunu çözmek için elimden geleni yapacağım.</value>
+    <value>Ayrıldığın için üzgünüm! Bir iki dakikanız varsa, lütfen web sitemde OUROuninstaller'yu kaldırdığınıza dair bir söz bırakın (https://github.com/000shell/OUROuninstaller/issues). Herhangi bir meşru sorunu çözmek için elimden geleni yapacağım.</value>
   </data>
   <data name="MessageBoxes_SysRestoreBeginQuestion_Message" xml:space="preserve">
     <value>Devam etmeden önce bir geri yükleme noktası oluşturmak ister misiniz?</value>
@@ -526,7 +526,7 @@ Bu öğeler için "yüksek" kaldırıcıları mı kullanmak istiyorsunuz yoksa g
     <value>Bazı ayarlar uygulama yeniden başlatılıncaya kadar geçerli olmaz.</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Message" xml:space="preserve">
-    <value>Yeni ayarları uygulamak için BCU'yu yeniden başlatmak istiyor musunuz?</value>
+    <value>Yeni ayarları uygulamak için OUROuninstaller'yu yeniden başlatmak istiyor musunuz?</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Title" xml:space="preserve">
     <value>Uygulama ayarlarını değiştir</value>
@@ -752,10 +752,10 @@ Ayarlarda çarpışma algılamayı devre dışı bırakmayı deneyebilirsiniz, a
     <value>Yedeklemeyi nereye kaydedeceğinizi seçin. Yeni bir dizin oluşturulacak.</value>
   </data>
   <data name="NewsPopup_UpdatedTitle" xml:space="preserve">
-    <value>BCU, v {0} olarak güncellendi!</value>
+    <value>OUROuninstaller, v {0} olarak güncellendi!</value>
   </data>
   <data name="NewsPopup_FirstStartTitle" xml:space="preserve">
-    <value>BCU {0} sürümüne hoş geldiniz!</value>
+    <value>OUROuninstaller {0} sürümüne hoş geldiniz!</value>
   </data>
   <data name="UninstallProgressWindow_StatusPuttingToSleepInSeconds" xml:space="preserve">
     <value>Bilgisayarı {0} saniye içinde uyku moduna geçirir. İptal etmek için uyku onay kutusunun işaretini kaldırın.</value>

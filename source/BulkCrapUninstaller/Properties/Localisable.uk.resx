@@ -195,7 +195,7 @@
     <value>Надіслати відгук</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Message" xml:space="preserve">
-    <value>Бажаєте надіслати відгук щодо BCU?</value>
+    <value>Бажаєте надіслати відгук щодо OUROuninstaller?</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Details" xml:space="preserve">
     <value>Це займе менше хвилини, але значно допоможе розробці! Будь-який відгук цінний — чи то повідомлення про помилку, запит нової функції, чи просто подяка!
@@ -228,7 +228,7 @@
 Зміни:
 - {0}
 
-Увага: під час оновлення тека "Update" та файл "Update.zip" всередині каталогу BCU будуть видалені.</value>
+Увага: під час оновлення тека "Update" та файл "Update.zip" всередині каталогу OUROuninstaller будуть видалені.</value>
     <comment>0 is a list of changes separated by "- "</comment>
   </data>
   <data name="MessageBoxes_UninstallMsiGuidMissing_Title" xml:space="preserve">
@@ -355,7 +355,7 @@
     <value>Ви впевнені, що хочете видалити OUROuninstaller?</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
-    <value>Шкода, що Ви йдете! Якщо у Вас є хвилина-дві, будь ласка, напишіть кілька слів про причину видалення BCU на моєму сайті (http://klocmansoftware.weebly.com/). Я зроблю все можливе, щоб виправити будь-які реальні проблеми.</value>
+    <value>Шкода, що Ви йдете! Якщо у Вас є хвилина-дві, будь ласка, напишіть кілька слів про причину видалення OUROuninstaller на моєму сайті (https://github.com/000shell/OUROuninstaller/issues). Я зроблю все можливе, щоб виправити будь-які реальні проблеми.</value>
   </data>
   <data name="MessageBoxes_SysRestoreBeginQuestion_Message" xml:space="preserve">
     <value>Бажаєте створити точку відновлення перед продовженням?</value>
@@ -537,7 +537,7 @@
     <value>Деякі налаштування не набудуть чинності, доки програму не буде перезапущено.</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Message" xml:space="preserve">
-    <value>Бажаєте перезапустити BCU, щоб застосувати нові налаштування?</value>
+    <value>Бажаєте перезапустити OUROuninstaller, щоб застосувати нові налаштування?</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Title" xml:space="preserve">
     <value>Зміна налаштувань програми</value>
@@ -763,10 +763,10 @@ The lists are separated by a single newline.</comment>
     <value>Виберіть, де зберегти резервну копію. Буде створено нову теку.</value>
   </data>
   <data name="NewsPopup_UpdatedTitle" xml:space="preserve">
-    <value>BCU оновлено до v{0}!</value>
+    <value>OUROuninstaller оновлено до v{0}!</value>
   </data>
   <data name="NewsPopup_FirstStartTitle" xml:space="preserve">
-    <value>Ласкаво просимо до BCU версії {0}!</value>
+    <value>Ласкаво просимо до OUROuninstaller версії {0}!</value>
   </data>
   <data name="UninstallProgressWindow_StatusPuttingToSleepInSeconds" xml:space="preserve">
     <value>Перехід комп'ютера в режим сну через {0}с. Зніміть прапорець сну, щоб скасувати. </value>

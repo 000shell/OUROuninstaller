@@ -89,10 +89,36 @@ namespace BulkCrapUninstaller.Ouro
                     ThemeList(olv);
                     break;
                 case ListView lv:
-                    if (Once(lv)) SmoothScroll.Attach(lv);
+                    if (!Once(lv)) break;
+                    SmoothScroll.Attach(lv);
+                    if (Dark)
+                    {
+                        DarkHeader(lv);
+                        lv.GridLines = false; // native grid lines stay white
+                        ThinBorder(lv, () => lv.BorderStyle, v => lv.BorderStyle = v);
+                    }
                     break;
                 case TabControl tc:
                     TabAnimator.Attach(tc);
+                    break;
+                case DataGridView dgv when Dark && Once(dgv):
+                    ThemeGrid(dgv);
+                    break;
+                case ListBox lb when Dark && Once(lb):
+                    ThinBorder(lb, () => lb.BorderStyle, v => lb.BorderStyle = v);
+                    break;
+                case UpDownBase ud when Dark && Once(ud):
+                    ThinBorder(ud, () => ud.BorderStyle, v => ud.BorderStyle = v);
+                    break;
+                case TreeView tv when Dark && Once(tv):
+                    ThinBorder(tv, () => tv.BorderStyle, v => tv.BorderStyle = v);
+                    break;
+                case LinkLabel ll when Dark:
+                    // Default link blue is hard to read on dark grey
+                    ll.LinkColor = Color.FromArgb(0x6C, 0xB4, 0xFF);
+                    ll.ActiveLinkColor = Gold;
+                    ll.VisitedLinkColor = Color.FromArgb(0xB4, 0x9C, 0xFF);
+                    ll.DisabledLinkColor = TextDim;
                     break;
                 case TextBoxBase tb when Dark && Once(tb):
                     // Disabled and read-only text boxes stay light grey unless a colour is set explicitly
@@ -144,13 +170,23 @@ namespace BulkCrapUninstaller.Ouro
         private static void ThinBorder(TextBoxBase tb)
         {
             if (tb.BorderStyle == BorderStyle.None || tb.Parent == null) return;
-            var bounds = tb.Bounds;
             if (tb is TextBox t) t.AutoSize = false;
-            tb.BorderStyle = BorderStyle.None;
-            tb.Bounds = Rectangle.Inflate(bounds, -1, -1);
+            ThinBorder(tb, () => tb.BorderStyle, v => tb.BorderStyle = v);
             void Margins() => SendMessage(tb.Handle, 0xD3 /*EM_SETMARGINS*/, (IntPtr)3, (IntPtr)((3 << 16) | 3));
             if (tb.IsHandleCreated) Margins();
             tb.HandleCreated += (s, e) => Margins();
+        }
+
+        /// <summary>
+        /// Native 3D / single borders are thick or white in dark mode: remove the border and draw a 1 px line around
+        /// the control on its parent (docked controls keep their place and simply have no line).
+        /// </summary>
+        private static void ThinBorder(Control tb, Func<BorderStyle> get, Action<BorderStyle> set)
+        {
+            if (get() == BorderStyle.None || tb.Parent == null) return;
+            var bounds = tb.Bounds;
+            set(BorderStyle.None);
+            if (tb.Dock == DockStyle.None) tb.Bounds = Rectangle.Inflate(bounds, -1, -1);
             var parent = tb.Parent;
             parent.Paint += (s, e) =>
             {
@@ -165,6 +201,53 @@ namespace BulkCrapUninstaller.Ouro
             tb.LocationChanged += Redraw;
             tb.SizeChanged += Redraw;
             tb.VisibleChanged += Redraw;
+        }
+
+        [System.Runtime.InteropServices.DllImport("uxtheme.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+        private static extern int SetWindowTheme(IntPtr hwnd, string app, string idList);
+
+        /// <summary>Plain list views keep a white native header in dark mode; the dark items-view theme fixes it.</summary>
+        private static void DarkHeader(ListView lv)
+        {
+            void Apply()
+            {
+                var header = SendMessage(lv.Handle, 0x101F /*LVM_GETHEADER*/, IntPtr.Zero, IntPtr.Zero);
+                if (header != IntPtr.Zero) SetWindowTheme(header, "DarkMode_ItemsView", null);
+                SetWindowTheme(lv.Handle, "DarkMode_ItemsView", null);
+                lv.BackColor = Color.FromArgb(0x1F, 0x1F, 0x1F);
+                lv.ForeColor = Text;
+            }
+            if (lv.IsHandleCreated) Apply();
+            lv.HandleCreated += (s, e) => Apply();
+        }
+
+        /// <summary>DataGridView ignores dark mode for headers (white) and uses light cell colours.</summary>
+        private static void ThemeGrid(DataGridView g)
+        {
+            var cell = Color.FromArgb(0x1F, 0x1F, 0x1F);
+            var alt = Color.FromArgb(0x26, 0x26, 0x28);
+            var select = Color.FromArgb(0x3A, 0x3A, 0x40);
+            g.EnableHeadersVisualStyles = false;
+            g.BackgroundColor = cell;
+            g.GridColor = HeaderLine;
+            g.BorderStyle = BorderStyle.None;
+            foreach (var hs in new[] { g.ColumnHeadersDefaultCellStyle, g.RowHeadersDefaultCellStyle })
+            {
+                hs.BackColor = HeaderBack;
+                hs.ForeColor = Text;
+                hs.SelectionBackColor = HeaderHot;
+                hs.SelectionForeColor = Text;
+            }
+            g.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            g.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            g.DefaultCellStyle.BackColor = cell;
+            g.DefaultCellStyle.ForeColor = Text;
+            g.DefaultCellStyle.SelectionBackColor = select;
+            g.DefaultCellStyle.SelectionForeColor = Color.White;
+            g.AlternatingRowsDefaultCellStyle.BackColor = alt;
+            g.AlternatingRowsDefaultCellStyle.ForeColor = Text;
+            g.AlternatingRowsDefaultCellStyle.SelectionBackColor = select;
+            g.AlternatingRowsDefaultCellStyle.SelectionForeColor = Color.White;
         }
 
         private static void LineBorder(Control c)
@@ -215,6 +298,8 @@ namespace BulkCrapUninstaller.Ouro
                 olv.CellGridColor = Dark ? GridLine : Color.FromArgb(0xF0, 0xF0, 0xF0);
             }
             if (!Dark) return;
+            // Native grid lines stay white in dark mode
+            if (olv.GridLines) olv.GridLines = false;
             // Native dark headers draw grey-on-grey; let OLV owner-draw them with readable colours
             var style = new HeaderFormatStyle();
             style.SetBackColor(HeaderBack);

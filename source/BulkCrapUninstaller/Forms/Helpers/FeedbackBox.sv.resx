@@ -136,7 +136,7 @@
     <value>Några problem eller saknade funktioner?</value>
   </data>
   <data name="p1FeedbackDesc.Text" xml:space="preserve">
-    <value>Om du hade några problem med BCU, eller om du vill föreslå en ny funktion, vänligen se dessa länkar:</value>
+    <value>Om du hade några problem med OUROuninstaller, eller om du vill föreslå en ny funktion, vänligen se dessa länkar:</value>
   </data>
   <data name="buttonSubmitGithub.Text" xml:space="preserve">
     <value>Skicka in på GitHub (konto krävs)</value>
@@ -148,10 +148,10 @@
     <value>Vill du hjälpa till?</value>
   </data>
   <data name="p1HelpDesc.Text" xml:space="preserve">
-    <value>Du behöver inte vara en programmerare för att hjälpa till! Du kan donera för att påskynda uppdateringarna, eller översätta BCU till ditt modersmål. All hjälp uppskattas mycket, oavsett hur liten!</value>
+    <value>Du behöver inte vara en programmerare för att hjälpa till! Du kan donera för att påskynda uppdateringarna, eller översätta OUROuninstaller till ditt modersmål. All hjälp uppskattas mycket, oavsett hur liten!</value>
   </data>
   <data name="buttonTranslate.Text" xml:space="preserve">
-    <value>Översätt BCU</value>
+    <value>Översätt OUROuninstaller</value>
   </data>
   <data name="buttonIssues.Text" xml:space="preserve">
     <value>Ärenden på GitHub</value>

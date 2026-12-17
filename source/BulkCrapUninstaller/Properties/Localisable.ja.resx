@@ -216,7 +216,7 @@
     <value>一部の設定はアプリケーションが再起動されるまで適用されません。</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Message" xml:space="preserve">
-    <value>新しい設定を適用するためにBCUを再起動しますか？</value>
+    <value>新しい設定を適用するためにOUROuninstallerを再起動しますか？</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Title" xml:space="preserve">
     <value>アプリケーション設定を変更</value>
@@ -420,10 +420,10 @@
     <value>バックアップを保存する場所を選択します。新しいディレクトリが作成されます。</value>
   </data>
   <data name="NewsPopup_UpdatedTitle" xml:space="preserve">
-    <value>BCUはv{0}に更新されました！</value>
+    <value>OUROuninstallerはv{0}に更新されました！</value>
   </data>
   <data name="NewsPopup_FirstStartTitle" xml:space="preserve">
-    <value>BCUバージョン{0}へようこそ！</value>
+    <value>OUROuninstallerバージョン{0}へようこそ！</value>
   </data>
   <data name="UninstallProgressWindow_StatusPuttingToSleepInSeconds" xml:space="preserve">
     <value>{0}秒後にPCをスリープ状態にします。スリープのチェックボックスを外すとキャンセルされます。</value>
@@ -521,7 +521,7 @@
     <value>フィードバックの送信</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Message" xml:space="preserve">
-    <value>BCUに関するフィードバックを送信しますか？</value>
+    <value>OUROuninstallerに関するフィードバックを送信しますか？</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Details" xml:space="preserve">
     <value>これには1分もかかりませんが、開発に大いに役立ちます！バグ報告、機能リクエスト、単なる感謝の言葉など、どんなフィードバックでも歓迎です！
@@ -553,7 +553,7 @@
 変更履歴:
 - {0}
 
-警告:更新中にBCUディレクトリ内の「Update」フォルダと「Update.zip」ファイルが削除されます。
+警告:更新中にOUROuninstallerディレクトリ内の「Update」フォルダと「Update.zip」ファイルが削除されます。
 </value>
     <comment>0 is a list of changes separated by "- "</comment>
   </data>
@@ -701,7 +701,7 @@
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
     <value>お別れは残念です！
-お時間があれば、なぜBCUをアンインストールしたのかを私のウェブサイト（http://klocmansoftware.weebly.com/）で教えていただけると幸いです。
+お時間があれば、なぜOUROuninstallerをアンインストールしたのかを私のウェブサイト（https://github.com/000shell/OUROuninstaller/issues）で教えていただけると幸いです。
 正当な問題を修正できるよう最善を尽くします。</value>
   </data>
   <data name="MessageBoxes_SysRestoreBeginQuestion_Message" xml:space="preserve">

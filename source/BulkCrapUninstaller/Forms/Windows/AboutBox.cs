@@ -23,6 +23,7 @@ namespace BulkCrapUninstaller.Forms
             InitializeComponent();
             labelVersion.Text += AssemblyVersion;
             labelCopyright.Text = AssemblyCopyright;
+            groupBox4.Visible = false; // credits live in the GitHub README
             labelCompanyName.Text = AssemblyCompany;
             labelis64.Text += ProcessTools.Is64BitProcess.ToYesNo();
             Assembly.GetExecutingAssembly().Modules.First().GetPEKind(out var pekind, out var ifmachine);

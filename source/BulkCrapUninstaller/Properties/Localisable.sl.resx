@@ -195,7 +195,7 @@ Datoteke in imeniki bodo premaknjeni v Koš. Od tam jih lahko obnovite.</value>
     <value>Pošlji povratne informacije</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Message" xml:space="preserve">
-    <value>Ali želite poslati povratne informacije v zvezi z BCU?</value>
+    <value>Ali želite poslati povratne informacije v zvezi z OUROuninstaller?</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Details" xml:space="preserve">
     <value>To bo trajalo manj kot minuto vendar bo izjemno pomagalo razvijalcem! Vse povratne informacije so zelo zaželene in cenjene bodisi, da gre za poročilo o hrošču, zahtevo nove funkcije ali za preprosto zahvalo!
@@ -226,7 +226,7 @@ Kasneje jih lahko pošljete iz glavne menijske vrstice (Pomoč-&gt;Pošlji povra
 Dnevnik sprememb:
 - {0}
 
-Opozorilo: Med posodabljanjem bo odstranjena mapa "Update" in datoteka "Update.zip", v imeniku BCU.</value>
+Opozorilo: Med posodabljanjem bo odstranjena mapa "Update" in datoteka "Update.zip", v imeniku OUROuninstaller.</value>
     <comment>0 is a list of changes separated by "- "</comment>
   </data>
   <data name="MessageBoxes_UninstallMsiGuidMissing_Title" xml:space="preserve">
@@ -353,7 +353,7 @@ Opozorilo: Med posodabljanjem bo odstranjena mapa "Update" in datoteka "Update.z
     <value>Ali res želite odstraniti OUROuninstaller?</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
-    <value>Glejte. Žal mi je, da greste! Če imate vsaj minuto časa,  na moji spletni strani (http://klocmansoftware.weebly.com/) napišite kakšno besedo o tem zakaj ste odstranili BCU. Po svojih najboljših močeh se bom potrudil popraviti vse legitimne težave.</value>
+    <value>Glejte. Žal mi je, da greste! Če imate vsaj minuto časa,  na moji spletni strani (https://github.com/000shell/OUROuninstaller/issues) napišite kakšno besedo o tem zakaj ste odstranili OUROuninstaller. Po svojih najboljših močeh se bom potrudil popraviti vse legitimne težave.</value>
   </data>
   <data name="MessageBoxes_SysRestoreBeginQuestion_Message" xml:space="preserve">
     <value>Ali želite pred nadaljevanjem, ustvariti obnovitveno točko?</value>
@@ -536,7 +536,7 @@ Ali želite za te vnose uporabiti "glasne" odstranjevalce, ali morajo ti biti od
     <value>Nekatere nastavitve ne bodo uveljavljene, dokler aplikacija ne bo ponovno zagnana.</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Message" xml:space="preserve">
-    <value>Ali želite ponovno zagnati BCU, za uporabo novih nastavitev?</value>
+    <value>Ali želite ponovno zagnati OUROuninstaller, za uporabo novih nastavitev?</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Title" xml:space="preserve">
     <value>Spremeni nastavitve aplikacije</value>
@@ -762,9 +762,9 @@ Lahko poskusite onemogočiti zaznavanje sporov v Nastavitvah, toda to ni priporo
     <value>Izberite, kje želite shraniti varnostno kopijo. Ustvarjen bo nov imenik.</value>
   </data>
   <data name="NewsPopup_UpdatedTitle" xml:space="preserve">
-    <value>BCU je bil posodobljen v  različico {0}!</value>
+    <value>OUROuninstaller je bil posodobljen v  različico {0}!</value>
   </data>
   <data name="NewsPopup_FirstStartTitle" xml:space="preserve">
-    <value>Dobrodošli pri delu z BCU različice {0}!</value>
+    <value>Dobrodošli pri delu z OUROuninstaller različice {0}!</value>
   </data>
 </root>

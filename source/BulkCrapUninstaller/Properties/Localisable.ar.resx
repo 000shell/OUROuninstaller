@@ -195,7 +195,7 @@
     <value>إرسال ملاحظات</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Message" xml:space="preserve">
-    <value>هل ترغب في إرسال ملاحظات بخصوص BCU؟</value>
+    <value>هل ترغب في إرسال ملاحظات بخصوص OUROuninstaller؟</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Details" xml:space="preserve">
     <value>لن يستغرق هذا منك أكثر من دقيقة، لكنه سيساعد عملية التطوير كثيرًا! نُقدّر أي ملاحظة، سواء كانت تقريرًا عن خلل، أو طلب ميزة جديدة، أو حتى مجرد كلمة شكر!
@@ -228,7 +228,7 @@
 سجل التغييرات:
 - {0}
 
-تحذير: أثناء التحديث، سيتم حذف المجلد "Update" والملف "Update.zip" الموجودين داخل مجلد BCU.</value>
+تحذير: أثناء التحديث، سيتم حذف المجلد "Update" والملف "Update.zip" الموجودين داخل مجلد OUROuninstaller.</value>
     <comment>0 is a list of changes separated by "- "</comment>
   </data>
   <data name="MessageBoxes_UninstallMsiGuidMissing_Title" xml:space="preserve">
@@ -355,7 +355,7 @@
     <value>هل أنت متأكد أنك تريد إلغاء تثبيت OUROuninstaller؟</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
-    <value>يؤسفني أن أراك ترحل! إذا كان لديك دقيقة أو دقيقتان، أرجو أن تترك كلمة عن سبب إلغائك تثبيت BCU على موقعي (http://klocmansoftware.weebly.com/). سأبذل قصارى جهدي لحل أي مشكلة حقيقية.</value>
+    <value>يؤسفني أن أراك ترحل! إذا كان لديك دقيقة أو دقيقتان، أرجو أن تترك كلمة عن سبب إلغائك تثبيت OUROuninstaller على موقعي (https://github.com/000shell/OUROuninstaller/issues). سأبذل قصارى جهدي لحل أي مشكلة حقيقية.</value>
   </data>
   <data name="MessageBoxes_SysRestoreBeginQuestion_Message" xml:space="preserve">
     <value>هل تريد إنشاء نقطة استعادة قبل المتابعة؟</value>
@@ -467,7 +467,7 @@
     <comment>Shown on the status bar</comment>
   </data>
   <data name="UninstallProgressWindow_TaskDoneNextStep" xml:space="preserve">
-    <value>اكتملت المهمة. أغلق هذه النافذة للمتابعة؛ قد يطلب منك BCU البحث عن الملفات المتبقية.</value>
+    <value>اكتملت المهمة. أغلق هذه النافذة للمتابعة؛ قد يطلب منك OUROuninstaller البحث عن الملفات المتبقية.</value>
     <comment>Shown on the status bar after uninstallers finish</comment>
   </data>
   <data name="UninstallProgressWindow_Uninstalling" xml:space="preserve">
@@ -541,7 +541,7 @@
     <value>بعض الإعدادات لن تُطبَّق إلا بعد إعادة تشغيل التطبيق.</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Message" xml:space="preserve">
-    <value>هل تريد إعادة تشغيل BCU لتطبيق الإعدادات الجديدة؟</value>
+    <value>هل تريد إعادة تشغيل OUROuninstaller لتطبيق الإعدادات الجديدة؟</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Title" xml:space="preserve">
     <value>تغيير إعدادات التطبيق</value>
@@ -767,10 +767,10 @@ The lists are separated by a single newline.</comment>
     <value>حدد مكان حفظ النسخة الاحتياطية. سيتم إنشاء مجلد جديد.</value>
   </data>
   <data name="NewsPopup_UpdatedTitle" xml:space="preserve">
-    <value>تم تحديث BCU إلى الإصدار {0}!</value>
+    <value>تم تحديث OUROuninstaller إلى الإصدار {0}!</value>
   </data>
   <data name="NewsPopup_FirstStartTitle" xml:space="preserve">
-    <value>مرحبًا بك في BCU الإصدار {0}!</value>
+    <value>مرحبًا بك في OUROuninstaller الإصدار {0}!</value>
   </data>
   <data name="UninstallProgressWindow_StatusPuttingToSleepInSeconds" xml:space="preserve">
     <value>سيتم تعليق الحاسوب خلال {0} ثانية. قم بإلغاء تحديد مربع الإسبات لإلغاء ذلك.</value>

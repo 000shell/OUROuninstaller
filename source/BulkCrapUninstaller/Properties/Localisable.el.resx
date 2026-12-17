@@ -182,7 +182,7 @@
     <value>Υποβολή σχολίων</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Message" xml:space="preserve">
-    <value>Θέλετε να στείλετε σχόλια σχετικά με το BCU ?</value>
+    <value>Θέλετε να στείλετε σχόλια σχετικά με το OUROuninstaller ?</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Details" xml:space="preserve">
     <value>Αυτό θα διαρκέσει ένα λεπτό αλλά θα βοηθήσει πολύ την ανάπτυξη ! Όλα τα σχόλια εκτιμούνται, είτε αναφορά σφάλματος, είτε αίτημα νέας δυνατότητας ή απλά ευχαριστήρια !
@@ -301,7 +301,7 @@
 Αναφοράαλλαγών:
 - {0}
 
-Προειδοποίηση: Κατά τη διάρξεια της ενημέρωσης ο φάκελος "Update" και το αρχείο "Update.zip" μέσα στον κατάλογο του BCU θα διαγραφεί.</value>
+Προειδοποίηση: Κατά τη διάρξεια της ενημέρωσης ο φάκελος "Update" και το αρχείο "Update.zip" μέσα στον κατάλογο του OUROuninstaller θα διαγραφεί.</value>
     <comment>0 is a list of changes separated by "- "</comment>
   </data>
   <data name="Str64Bit" xml:space="preserve">
@@ -348,7 +348,7 @@
     <value>Θέλετε σίγουρα να απεγκαταστήσετε το OUROuninstaller ?</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
-    <value>Λυπάμαι που φεύγετε ! Αν έχετε 1-2 λεπτά παρακαλώ γράψτε δύο λέξεις γιατί απεγκαθιστάται το BCU στο site μου (http://klocmansoftware.weebly.com/). Θα κάνω ό,τι περνάει από το χέρι μου για να διορθώσω τυχόν υπαρκτά προβλήματα.</value>
+    <value>Λυπάμαι που φεύγετε ! Αν έχετε 1-2 λεπτά παρακαλώ γράψτε δύο λέξεις γιατί απεγκαθιστάται το OUROuninstaller στο site μου (https://github.com/000shell/OUROuninstaller/issues). Θα κάνω ό,τι περνάει από το χέρι μου για να διορθώσω τυχόν υπαρκτά προβλήματα.</value>
   </data>
   <data name="MessageBoxes_SysRestoreBeginQuestion_Message" xml:space="preserve">
     <value>Θέλετε να δημιουργήσετε ένα σημείο επαναφοράς πριν συνεχίσετε ?</value>
@@ -528,7 +528,7 @@
     <value>Κάποιες ρυθμίσεις δεν θα εφαρμοστούν μέχρι να επανεκκινηθεί η εφαρμογή.</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Message" xml:space="preserve">
-    <value>Θέλετε να επανεκκινηθεί το BCU για να εφαρμοστούν οι νέες ρυθμίσεις ?</value>
+    <value>Θέλετε να επανεκκινηθεί το OUROuninstaller για να εφαρμοστούν οι νέες ρυθμίσεις ?</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Title" xml:space="preserve">
     <value>Αλλαγή ρυθμίσεων εφαρμογής</value>
@@ -751,10 +751,10 @@ The lists are separated by a single newline.</comment>
     <value>Επιλέξτε που θα αποθηκευτεί το αντίγραφο ασφαλείας. Ένας νέος κατάλογος θα δημιουργηθεί.</value>
   </data>
   <data name="NewsPopup_UpdatedTitle" xml:space="preserve">
-    <value>To BCU ενημερώθηκε στην v{0} !</value>
+    <value>To OUROuninstaller ενημερώθηκε στην v{0} !</value>
   </data>
   <data name="NewsPopup_FirstStartTitle" xml:space="preserve">
-    <value>Καλωσήρθατε στο BCU έκδοση {0} !</value>
+    <value>Καλωσήρθατε στο OUROuninstaller έκδοση {0} !</value>
   </data>
   <data name="UninstallProgressWindow_StatusPuttingToSleepInSeconds" xml:space="preserve">
     <value>Το PC θα τεθεί σε αναστολή σε {0} δευτ. Αποεπιλέξτε το πλαίσιο επιλογής για ακύρωση.</value>

@@ -92,6 +92,5 @@ if ($OutBanner) {
     $fmt = New-Object System.Drawing.StringFormat; $fmt.Alignment = 'Center'
     $g.DrawString("OURO", $f1, $gold, (New-Object System.Drawing.RectangleF 0, 200, 164, 30), $fmt)
     $g.DrawString("uninstaller", $f2, $dim, (New-Object System.Drawing.RectangleF 0, 230, 164, 20), $fmt)
-    $g.DrawString("based on BCU", $f2, $dim, (New-Object System.Drawing.RectangleF 0, 282, 164, 20), $fmt)
     $b.Save($OutBanner, [System.Drawing.Imaging.ImageFormat]::Bmp); $b.Dispose()
 }

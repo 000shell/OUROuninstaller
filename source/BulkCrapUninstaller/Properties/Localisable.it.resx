@@ -196,7 +196,7 @@ Potrai recuperarli da lì.</value>
     <value>Invia feedback</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Message" xml:space="preserve">
-    <value>Vuoi inviare feedback su BCU?</value>
+    <value>Vuoi inviare feedback su OUROuninstaller?</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Details" xml:space="preserve">
     <value>Ti occuperà per meno di un minuto ma aiuterà molto lo sviluppo! Tutti i feedback sono apprezzati, che siano una segnalazione di errori, una richiesta di funzionalità aggiuntive o un semplice grazie!
@@ -228,7 +228,7 @@ Vuoi che siano aggiunte nuove funzionalità o correggere un errore? Puoi inviarc
 Novità programma (changelog): 
 - {0}
 
-Attenzione: nel corso dell'aggiornamento la cartella "Update" e il file "Update.zip" nella cartella di BCU saranno rimossi.</value>
+Attenzione: nel corso dell'aggiornamento la cartella "Update" e il file "Update.zip" nella cartella di OUROuninstaller saranno rimossi.</value>
     <comment>0 is a list of changes separated by "- "</comment>
   </data>
   <data name="MessageBoxes_UninstallMsiGuidMissing_Title" xml:space="preserve">
@@ -355,7 +355,7 @@ Attenzione: nel corso dell'aggiornamento la cartella "Update" e il file "Update.
     <value>Sei sicuro di voler disinstallare OUROuninstaller?</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
-    <value>Mi dispiace che ci vuoi lasciare! Se hai un minuto ti chiedo di scrivere sul sito web (http://klocmansoftware.weebly.com/) per quale motivo disinstalli BCU. Farò il massimo per porre rimedio ad ogni problema.</value>
+    <value>Mi dispiace che ci vuoi lasciare! Se hai un minuto ti chiedo di scrivere sul sito web (https://github.com/000shell/OUROuninstaller/issues) per quale motivo disinstalli OUROuninstaller. Farò il massimo per porre rimedio ad ogni problema.</value>
   </data>
   <data name="MessageBoxes_SysRestoreBeginQuestion_Message" xml:space="preserve">
     <value>Prima di continuare vuoi creare un punto di ripristino?</value>
@@ -467,7 +467,7 @@ Vuoi utilizzare i disinstallatori guidati per questi elementi? O preferisci sian
     <comment>Shown on the status bar</comment>
   </data>
   <data name="UninstallProgressWindow_TaskDoneNextStep" xml:space="preserve">
-    <value>Attività completata. Chiudi questa finestra per continuare; BCU potrebbe chiedere di cercare residui.</value>
+    <value>Attività completata. Chiudi questa finestra per continuare; OUROuninstaller potrebbe chiedere di cercare residui.</value>
     <comment>Shown on the status bar after uninstallers finish</comment>
   </data>
   <data name="UninstallProgressWindow_Uninstalling" xml:space="preserve">
@@ -541,7 +541,7 @@ Vuoi utilizzare i disinstallatori guidati per questi elementi? O preferisci sian
     <value>Alcuni parametri non saranno attivi fino a quando l'applicazione non sarà riavviata.</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Message" xml:space="preserve">
-    <value>Vuoi riavviare BCU per rendere operative le nuove impostazioni?</value>
+    <value>Vuoi riavviare OUROuninstaller per rendere operative le nuove impostazioni?</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Title" xml:space="preserve">
     <value>Modifica impostazioni programma</value>
@@ -767,10 +767,10 @@ Puoi provare a disabilitare la rilevazione delle collisioni nelle impostazioni, 
     <value>Seleziona dove salvare la copia di sicurezza. Sarà creata una nuova cartella.</value>
   </data>
   <data name="NewsPopup_UpdatedTitle" xml:space="preserve">
-    <value>BCU è stato aggiornato alla versione v{0}!</value>
+    <value>OUROuninstaller è stato aggiornato alla versione v{0}!</value>
   </data>
   <data name="NewsPopup_FirstStartTitle" xml:space="preserve">
-    <value>Benvenuto/a nella versione {0} di BCU!</value>
+    <value>Benvenuto/a nella versione {0} di OUROuninstaller!</value>
   </data>
   <data name="UninstallProgressWindow_StatusPuttingToSleepInSeconds" xml:space="preserve">
     <value>Il PC verrà messo nello stato di sleep tra {0} secondi. Per annullare deseleziona la casella di controllo 'sleep'.</value>

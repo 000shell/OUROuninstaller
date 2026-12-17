@@ -118,8 +118,8 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="label1.Text" xml:space="preserve">
-    <value>Кэширование может значительно сократить время поиска, но, если приложение изменено, BCU может не заметить изменений. (например, размер)
-ПРИМЕЧАНИЕ: Для вступления в силу этих параметров может потребоваться перезапуск BCU.</value>
+    <value>Кэширование может значительно сократить время поиска, но, если приложение изменено, OUROuninstaller может не заметить изменений. (например, размер)
+ПРИМЕЧАНИЕ: Для вступления в силу этих параметров может потребоваться перезапуск OUROuninstaller.</value>
   </data>
   <data name="checkBoxCerts.Text" xml:space="preserve">
     <value>Кэш результатов сканирования сертификатов приложений</value>

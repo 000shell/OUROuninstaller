@@ -273,7 +273,7 @@ The lists are separated by a single newline.</comment>
     <value>Otra tarea de desinstalación está ejecutándose. Por favor espere a que finalice e inténtelo nuevamente.</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Message" xml:space="preserve">
-    <value>¿Desea reiniciar BCU para aplicar los nuevos cambios?</value>
+    <value>¿Desea reiniciar OUROuninstaller para aplicar los nuevos cambios?</value>
   </data>
   <data name="MainWindow_Statusbar_ProcessingUninstallers" xml:space="preserve">
     <value>Procesando desinstaladores ({0})</value>
@@ -314,7 +314,7 @@ The lists are separated by a single newline.</comment>
     <comment>Shown on the status bar</comment>
   </data>
   <data name="UninstallProgressWindow_TaskDoneNextStep" xml:space="preserve">
-    <value>Tarea finalizada. Cierre esta ventana para continuar; BCU puede preguntar si desea buscar restos.</value>
+    <value>Tarea finalizada. Cierre esta ventana para continuar; OUROuninstaller puede preguntar si desea buscar restos.</value>
     <comment>Shown on the status bar after uninstallers finish</comment>
   </data>
   <data name="UninstallProgressWindow_Uninstalling" xml:space="preserve">
@@ -361,7 +361,7 @@ The lists are separated by a single newline.</comment>
     <value>Asegúrese de que el cable de red está enchufado. Si está utilizando Wi-Fi asegúrese de que tiene buena la señal.</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Message" xml:space="preserve">
-    <value>¿Le gustaría enviar comentarios acerca de BCU?</value>
+    <value>¿Le gustaría enviar comentarios acerca de OUROuninstaller?</value>
   </data>
   <data name="MessageBoxes_NoUninstallersSelectedInfo_Title" xml:space="preserve">
     <value>Ejecutar desinstaladores</value>
@@ -527,7 +527,7 @@ Advertencia: Durante la actualización serán eliminados la carpeta "Update" y e
     <value>No hay que buscar</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
-    <value>¡Siento que nos deje! Si tiene un minuto, por favor, indique en mi sitio Web (http://klocmansoftware.weebly.com/) por qué desinstaló BCU. Haré mi mejor esfuerzo para solucionar cualquier problema legítimo.</value>
+    <value>¡Siento que nos deje! Si tiene un minuto, por favor, indique en mi sitio Web (https://github.com/000shell/OUROuninstaller/issues) por qué desinstaló OUROuninstaller. Haré mi mejor esfuerzo para solucionar cualquier problema legítimo.</value>
   </data>
   <data name="MessageBoxes_SysRestoreBeginQuestion_Details" xml:space="preserve">
     <value>Si no está seguro de que las aplicaciones que está desinstalando son importantes o necesarias para la estabilidad del sistema, se recomienda crear un punto de restauración.
@@ -766,10 +766,10 @@ Para modificar esta entrada tiene que desactivar la protección de desinstalaci�
     <value>Seleccione dónde guardar la copia de seguridad. Se creará un nuevo directorio.</value>
   </data>
   <data name="NewsPopup_UpdatedTitle" xml:space="preserve">
-    <value>¡BCU se ha actualizado a v{0}!</value>
+    <value>¡OUROuninstaller se ha actualizado a v{0}!</value>
   </data>
   <data name="NewsPopup_FirstStartTitle" xml:space="preserve">
-    <value>¡Bienvenido a BCU, versión {0}!</value>
+    <value>¡Bienvenido a OUROuninstaller, versión {0}!</value>
   </data>
   <data name="UninstallProgressWindow_StatusPuttingToSleepInSeconds" xml:space="preserve">
     <value>Poniendo la PC en reposo en {0}s.

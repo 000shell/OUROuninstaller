@@ -195,7 +195,7 @@ Fichiers et dossiers seront déplacés dans la corbeille, vous pouvez les restau
     <value>Soumettre un retour</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Message" xml:space="preserve">
-    <value>Voudriez-vous envoyer un retour concernant BCU ?</value>
+    <value>Voudriez-vous envoyer un retour concernant OUROuninstaller ?</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Details" xml:space="preserve">
     <value>Cela prendra moins d'une minute mais aidera grandement le développement  ! Tout retour est apprécié, que ce soit un rapport de bogue, une demande de fonction ou un simple merci !
@@ -226,7 +226,7 @@ Vous voulez ajouter une fonctionnalité ou corriger une bogue ? Merci de m'envoy
 Journal de changement :
 - {0}
 
-Attention : pendant la mise à jour le dossier "Update" et le fichier "Update.zip" dans le dossier de BCU seront supprimés.</value>
+Attention : pendant la mise à jour le dossier "Update" et le fichier "Update.zip" dans le dossier de OUROuninstaller seront supprimés.</value>
     <comment>0 is a list of changes separated by "- "</comment>
   </data>
   <data name="MessageBoxes_UninstallMsiGuidMissing_Title" xml:space="preserve">
@@ -353,7 +353,7 @@ Attention : pendant la mise à jour le dossier "Update" et le fichier "Update.zi
     <value>Êtes-vous sur de vouloir désinstaller OUROuninstaller ?</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
-    <value>Je suis désolé de vous voir partir ! Si vous avez une minute ou deux merci de laisser un mot sur mon site web (http://klocmansoftware.weebly.com/)  pour dire pourquoi vous désinstallez BCU. Je ferai de mon mieux pour réparer tout problème légitime.</value>
+    <value>Je suis désolé de vous voir partir ! Si vous avez une minute ou deux merci de laisser un mot sur mon site web (https://github.com/000shell/OUROuninstaller/issues)  pour dire pourquoi vous désinstallez OUROuninstaller. Je ferai de mon mieux pour réparer tout problème légitime.</value>
   </data>
   <data name="MessageBoxes_SysRestoreBeginQuestion_Message" xml:space="preserve">
     <value>Voulez-vous créer un point de restauration avant de continuer ?</value>
@@ -465,7 +465,7 @@ Voulez-vous utiliser les désinstalleurs "causants" pour ces éléments, ou doiv
     <comment>Shown on the status bar</comment>
   </data>
   <data name="UninstallProgressWindow_TaskDoneNextStep" xml:space="preserve">
-    <value>Tâche terminée. Fermez cette fenêtre pour continuer ; BCU peut vous proposer de rechercher les résidus.</value>
+    <value>Tâche terminée. Fermez cette fenêtre pour continuer ; OUROuninstaller peut vous proposer de rechercher les résidus.</value>
     <comment>Shown on the status bar after uninstallers finish</comment>
   </data>
   <data name="UninstallProgressWindow_Uninstalling" xml:space="preserve">
@@ -539,7 +539,7 @@ Voulez-vous utiliser les désinstalleurs "causants" pour ces éléments, ou doiv
     <value>Certains paramètres ne prendront pas effet jusqu'à ce que l'application soit relancée.</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Message" xml:space="preserve">
-    <value>Voulez-vous redémarrer BCU à appliquer les nouveaux réglages ?</value>
+    <value>Voulez-vous redémarrer OUROuninstaller à appliquer les nouveaux réglages ?</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Title" xml:space="preserve">
     <value>Modifier les réglages de l'application</value>
@@ -765,10 +765,10 @@ Vous pouver tenter de désactiver la prévention de collision dans les réglages
     <value>Sélectionner où enregistrer la sauvegarde. Un nouveau dossier sera créé.</value>
   </data>
   <data name="NewsPopup_UpdatedTitle" xml:space="preserve">
-    <value>BCU a été mis à jour en v{0} !</value>
+    <value>OUROuninstaller a été mis à jour en v{0} !</value>
   </data>
   <data name="NewsPopup_FirstStartTitle" xml:space="preserve">
-    <value>Bienvenue à BCU version {0} !</value>
+    <value>Bienvenue à OUROuninstaller version {0} !</value>
   </data>
   <data name="UninstallProgressWindow_StatusPuttingToSleepInSeconds" xml:space="preserve">
     <value>Mise en veille du PC dans {0}s. Décocher la case veille pour annuler.</value>

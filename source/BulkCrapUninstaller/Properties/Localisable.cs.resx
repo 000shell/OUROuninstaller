@@ -195,7 +195,7 @@ Soubory a adresáře budou přesunuty do koše, můžete je obnovit tam.</value>
     <value>Odeslat zpětnou vazbu</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Message" xml:space="preserve">
-    <value>Chcete poslat zpětnou vazbu týkající se BCU?</value>
+    <value>Chcete poslat zpětnou vazbu týkající se OUROuninstaller?</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Details" xml:space="preserve">
     <value>Bude vám trvat méně než minutu, ale muže nám to pomoc při vývoji programu! Všechny názory a připomínky jsou vítány!
@@ -226,7 +226,7 @@ Ty čekají na nové funkce nebo zlepšit chybu? Dejte mi vědět, přes menu "N
 changelog:
 - {0}
 
-Upozornění: Během aktualizace bude odstraněna složka "Update" a soubor "Update.zip" uvnitř adresáře BCU.</value>
+Upozornění: Během aktualizace bude odstraněna složka "Update" a soubor "Update.zip" uvnitř adresáře OUROuninstaller.</value>
     <comment>0 is a list of changes separated by "- "</comment>
   </data>
   <data name="MessageBoxes_UninstallMsiGuidMissing_Title" xml:space="preserve">
@@ -353,7 +353,7 @@ Upozornění: Během aktualizace bude odstraněna složka "Update" a soubor "Upd
     <value>Jste si jisti, že chcete odinstalovat OUROuninstaller?</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
-    <value>Je mi líto, že odcházíte! Pokud máte minutu nebo dvě, prosím napište slovo o tom, proč jste odinstalovali BCU na mých webových stránkách (http://klocmansoftware.weebly.com/). Budu se snažit opravit legitimní problémy.</value>
+    <value>Je mi líto, že odcházíte! Pokud máte minutu nebo dvě, prosím napište slovo o tom, proč jste odinstalovali OUROuninstaller na mých webových stránkách (https://github.com/000shell/OUROuninstaller/issues). Budu se snažit opravit legitimní problémy.</value>
   </data>
   <data name="MessageBoxes_SysRestoreBeginQuestion_Message" xml:space="preserve">
     <value>Chcete vytvořit bod obnovení před instalací?</value>
@@ -535,7 +535,7 @@ Ponechat je v úloze a použijte "hlasité" odinstalace nebo zcela odstranit z �
     <value>Některá nastavení se projeví až po restartu aplikace.</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Message" xml:space="preserve">
-    <value>Chcete restartovat BCU pro použít nového nastavení?</value>
+    <value>Chcete restartovat OUROuninstaller pro použít nového nastavení?</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Title" xml:space="preserve">
     <value>Změna nastavení aplikace</value>

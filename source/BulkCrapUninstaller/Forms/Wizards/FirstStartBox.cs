@@ -25,6 +25,8 @@ namespace BulkCrapUninstaller.Forms
         public FirstStartBox(bool canExit)
         {
             InitializeComponent();
+            label2.Text = "OURO\r\nuninstaller";
+            label2.ForeColor = System.Drawing.Color.FromArgb(0xD4, 0xA8, 0x3A);
 
             if (DesignMode) return;
 

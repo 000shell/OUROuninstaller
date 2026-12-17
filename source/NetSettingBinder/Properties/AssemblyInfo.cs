@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTitle("NetSettingBinder")]
 [assembly: AssemblyDescription("A tool for binding controls, variables and typed event handlers to custom Settings classes.")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("Marcin Szeniak")]
+[assembly: AssemblyCompany("mzeera")]
 [assembly: AssemblyProduct("NetSettingBinder")]
 [assembly: AssemblyCopyright("Copyright ©  2016")]
 [assembly: AssemblyTrademark("")]

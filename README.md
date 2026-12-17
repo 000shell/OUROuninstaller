@@ -4,8 +4,8 @@ OUROuninstaller is a program uninstaller for Windows. It is a fork of
 [Bulk Crap Uninstaller (BCU)](https://github.com/Klocman/Bulk-Crap-Uninstaller) by Marcin Szeniak,
 with a fixed dark theme, smooth animations and a Rust engine for the fast parts.
 
-All uninstalling, leftover cleaning and detection features come from BCU. Read BCU's original
-readme in [doc/BCU-README.md](doc/BCU-README.md) and its manual in [doc/](doc/).
+All uninstalling, leftover cleaning and detection features come from BCU. The manual is in
+[doc/manual.html](doc/manual.html).
 
 ## What is different from BCU
 
@@ -17,7 +17,10 @@ readme in [doc/BCU-README.md](doc/BCU-README.md) and its manual in [doc/](doc/).
 - **Smooth scrolling**: the mouse wheel scrolls the app list pixel by pixel instead of jumping.
 - **Rust engine** (`engine/`): registry, Steam and Windows Store scanning and the leftover
   scanners run in Rust (`bcu_ffi.dll`). If the DLL is missing, the original C# code runs instead.
-- New name and gold coin icon. The update check and usage statistics of BCU are removed.
+- **More dark controls**: rounded dark buttons, check boxes and radio buttons, dark tabs, grids and
+  borders in every window.
+- New name and gold coin icon. Nothing is sent to BCU's servers: no usage statistics, crash reports
+  or ratings. The update check reads this repository's releases.
 
 Set `OURO_NO_ANIM=1` to turn the animations off.
 

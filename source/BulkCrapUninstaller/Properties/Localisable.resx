@@ -195,7 +195,7 @@ Files and directories will be moved to the recycle bin, you can restore them fro
     <value>Submit feedback</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Message" xml:space="preserve">
-    <value>Would you like to send feedback concerning BCU?</value>
+    <value>Would you like to send feedback concerning OUROuninstaller?</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Details" xml:space="preserve">
     <value>This will take you less than a minute but help the development greatly! All feedback is appreciated, be it a bug report, feature request or a simple thanks!
@@ -228,7 +228,7 @@ Want some functionality added or a bug fixed? Please send me your feedback using
 Changelog:
 - {0}
 
-Warning: During update the folder "Update" and the file "Update.zip" inside of the BCU directory will be removed.</value>
+Warning: During update the folder "Update" and the file "Update.zip" inside of the OUROuninstaller directory will be removed.</value>
     <comment>0 is a list of changes separated by "- "</comment>
   </data>
   <data name="MessageBoxes_UninstallMsiGuidMissing_Title" xml:space="preserve">
@@ -355,7 +355,7 @@ Warning: During update the folder "Update" and the file "Update.zip" inside of t
     <value>Are you sure you want to uninstall OUROuninstaller?</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
-    <value>I'm sorry to see you leave! If you have a minute or two please drop a word on why you uninstalled BCU on my website (http://klocmansoftware.weebly.com/). I'll do my best to fix any legitimate problems.</value>
+    <value>I'm sorry to see you leave! If you have a minute or two please drop a word on why you uninstalled OUROuninstaller on my website (https://github.com/000shell/OUROuninstaller/issues). I'll do my best to fix any legitimate problems.</value>
   </data>
   <data name="MessageBoxes_SysRestoreBeginQuestion_Message" xml:space="preserve">
     <value>Do you want to create a restore point before continuing?</value>
@@ -467,7 +467,7 @@ Do you want to use "loud" uninstallers for those items, or should they be remove
     <comment>Shown on the status bar</comment>
   </data>
   <data name="UninstallProgressWindow_TaskDoneNextStep" xml:space="preserve">
-    <value>Task finished. Close this window to continue; BCU may ask to scan for leftovers.</value>
+    <value>Task finished. Close this window to continue; OUROuninstaller may ask to scan for leftovers.</value>
     <comment>Shown on the status bar after uninstallers finish</comment>
   </data>
   <data name="UninstallProgressWindow_Uninstalling" xml:space="preserve">
@@ -541,7 +541,7 @@ Do you want to use "loud" uninstallers for those items, or should they be remove
     <value>Some settings will not take effect until the application is restarted.</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Message" xml:space="preserve">
-    <value>Do you want to restart BCU to apply new settings?</value>
+    <value>Do you want to restart OUROuninstaller to apply new settings?</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Title" xml:space="preserve">
     <value>Change application settings</value>
@@ -767,10 +767,10 @@ You can try disabling collision detection in the settings, but it is not recomme
     <value>Select where to save the backup. A new directory will be created.</value>
   </data>
   <data name="NewsPopup_UpdatedTitle" xml:space="preserve">
-    <value>BCU has been updated to v{0}!</value>
+    <value>OUROuninstaller has been updated to v{0}!</value>
   </data>
   <data name="NewsPopup_FirstStartTitle" xml:space="preserve">
-    <value>Welcome to BCU version {0}!</value>
+    <value>Welcome to OUROuninstaller version {0}!</value>
   </data>
   <data name="UninstallProgressWindow_StatusPuttingToSleepInSeconds" xml:space="preserve">
     <value>Putting PC to sleep in {0}s. Uncheck the sleep checkbox to cancel.</value>

@@ -136,7 +136,7 @@
     <value>Нашли ошибку или нужна функция?</value>
   </data>
   <data name="p1FeedbackDesc.Text" xml:space="preserve">
-    <value>Если у Вас возникли проблемы с BCU или Вы хотите предложить новую функцию, посетите эти ссылки:</value>
+    <value>Если у Вас возникли проблемы с OUROuninstaller или Вы хотите предложить новую функцию, посетите эти ссылки:</value>
   </data>
   <data name="buttonSubmitGithub.Text" xml:space="preserve">
     <value>Отзыв на GitHub (нужна учетная запись)</value>
@@ -148,10 +148,10 @@
     <value>Хотите помочь?</value>
   </data>
   <data name="p1HelpDesc.Text" xml:space="preserve">
-    <value>Вам не обязательно быть программистом, чтобы помочь! Вы можете сделать пожертвование для ускорения выхода обновлений или перевести BCU на ваш родной язык. Любая помощь приветствуется, независимо от её размера!</value>
+    <value>Вам не обязательно быть программистом, чтобы помочь! Вы можете сделать пожертвование для ускорения выхода обновлений или перевести OUROuninstaller на ваш родной язык. Любая помощь приветствуется, независимо от её размера!</value>
   </data>
   <data name="buttonTranslate.Text" xml:space="preserve">
-    <value>Перевести BCU</value>
+    <value>Перевести OUROuninstaller</value>
   </data>
   <data name="buttonIssues.Text" xml:space="preserve">
     <value>Проблемы на GitHub</value>

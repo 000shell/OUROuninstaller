@@ -15,6 +15,8 @@ namespace BulkCrapUninstaller.Forms
         private NewsPopup()
         {
             InitializeComponent();
+            linkLabel7.Visible = false; // donations
+            label3.Visible = false; // donation appeal
 
             if (DesignMode) return;
 

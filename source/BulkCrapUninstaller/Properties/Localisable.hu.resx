@@ -195,7 +195,7 @@ A fájlok és mappák a Lomtárba kerülnek, ahonnan visszaállíthatja azokat.<
     <value>Visszajelzés küldése</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Message" xml:space="preserve">
-    <value>Szeretne visszajelzést küldeni a BCU-val kapcsolatban?</value>
+    <value>Szeretne visszajelzést küldeni a OUROuninstaller-val kapcsolatban?</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Details" xml:space="preserve">
     <value>Ez kevesebb mint egy percet vesz csak igénybe, de nagyban segítheti a fejlesztéseinket! Minden visszajelzést nagyra értékelünk, legyen az hibajelzés, új igény, vagy egyszerűen csak köszönetnyilvánítás!
@@ -228,7 +228,7 @@ Szeretné a funkciók bővítését, vagy hibával találkozott? Kérjük, hogy 
 Módosítások:
 - {0}
 
-Figyelem: A frissítés közben a BCU könyvtárában levő "Update" mappa, és az "Update.zip" fájl törlésre kerül.</value>
+Figyelem: A frissítés közben a OUROuninstaller könyvtárában levő "Update" mappa, és az "Update.zip" fájl törlésre kerül.</value>
     <comment>0 is a list of changes separated by "- "</comment>
   </data>
   <data name="MessageBoxes_UninstallMsiGuidMissing_Title" xml:space="preserve">
@@ -355,7 +355,7 @@ Figyelem: A frissítés közben a BCU könyvtárában levő "Update" mappa, és 
     <value>Biztos benne, hogy szeretné eltávolítani a OUROuninstaller-t?</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
-    <value>Sajnáljuk, hogy nem tetszett önnek a program! Ha van egy-két perce írjon pár szót a webhelyünkön (http://klocmansoftware.weebly.com/), hogy miért távolította el a BCU-t. Mindent megteszünk, hogy kijavítsuk a valós problémákat.</value>
+    <value>Sajnáljuk, hogy nem tetszett önnek a program! Ha van egy-két perce írjon pár szót a webhelyünkön (https://github.com/000shell/OUROuninstaller/issues), hogy miért távolította el a OUROuninstaller-t. Mindent megteszünk, hogy kijavítsuk a valós problémákat.</value>
   </data>
   <data name="MessageBoxes_SysRestoreBeginQuestion_Message" xml:space="preserve">
     <value>Szeretne létrehozni egy visszaállítási pontot a folytatás előtt?</value>
@@ -537,7 +537,7 @@ Szeretne normál eltávolítást ezekhez az elemekhez, vagy inkább eltávolítj
     <value>Néhány beállítása nem lép életbe, amíg nem indítja újra a programot.</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Message" xml:space="preserve">
-    <value>Szeretné újraindítani a BCU-t, az új beállítások érvényesítéséhez?</value>
+    <value>Szeretné újraindítani a OUROuninstaller-t, az új beállítások érvényesítéséhez?</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Title" xml:space="preserve">
     <value>Programbeállítások módosítása</value>
@@ -727,10 +727,10 @@ A beállításoknál megpróbálhatja letiltani az összeütközések észlelés
     <value>Ikonok betöltése</value>
   </data>
   <data name="NewsPopup_UpdatedTitle" xml:space="preserve">
-    <value>A BCU a(z) {0} verzióra frissült!</value>
+    <value>A OUROuninstaller a(z) {0} verzióra frissült!</value>
   </data>
   <data name="NewsPopup_FirstStartTitle" xml:space="preserve">
-    <value>Üdvözli a BCU {0} verziója!</value>
+    <value>Üdvözli a OUROuninstaller {0} verziója!</value>
   </data>
   <data name="UninstallProgressWindow_StatusPuttingToSleepInSeconds" xml:space="preserve">
     <value>Alvó módba lépés {0} mp múlva. Kattintson az alvó mód beállítás jelölőnégyzetébe a visszavonáshoz.</value>

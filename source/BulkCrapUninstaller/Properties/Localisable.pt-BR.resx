@@ -195,7 +195,7 @@ Arquivos e diretórios serão movidos para a lixeira, você pode restaurá-los a
     <value>Enviar comentário</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Message" xml:space="preserve">
-    <value>Gostaria de enviar comentários sobre o BCU?</value>
+    <value>Gostaria de enviar comentários sobre o OUROuninstaller?</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Details" xml:space="preserve">
     <value>Isso vai levar menos de um minuto mas irá ajudar o desenvolvimento imensamente! Todo feedback é apreciado, seja um bug report, solicitação de recursos ou apenas um obrigado!
@@ -227,7 +227,7 @@ Quer algum recurso ou bug arrumado? Envie por favor seu feedback usando o menu "
 Changelog:
 - {0}
 
-Atenção: Durante a atualização a pasta "Update" e o arquivo "Update.zip" dentro da pasta do BCU serão removidos.</value>
+Atenção: Durante a atualização a pasta "Update" e o arquivo "Update.zip" dentro da pasta do OUROuninstaller serão removidos.</value>
     <comment>0 is a list of changes separated by "- "</comment>
   </data>
   <data name="MessageBoxes_UninstallMsiGuidMissing_Title" xml:space="preserve">
@@ -354,7 +354,7 @@ Atenção: Durante a atualização a pasta "Update" e o arquivo "Update.zip" den
     <value>Tem certeza que deseja desinstalar o OUROuninstaller?</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
-    <value>Lamento em vê-lo partir! Se tiver um minuto ou dois, por favor, deixe um comentário sobre o motivo de ter desinstalado o BCU no meu site (http://klocmansoftware.weebly.com/). Farei o meu melhor para corrigir qualquer problema legítimo.</value>
+    <value>Lamento em vê-lo partir! Se tiver um minuto ou dois, por favor, deixe um comentário sobre o motivo de ter desinstalado o OUROuninstaller no meu site (https://github.com/000shell/OUROuninstaller/issues). Farei o meu melhor para corrigir qualquer problema legítimo.</value>
   </data>
   <data name="MessageBoxes_SysRestoreBeginQuestion_Message" xml:space="preserve">
     <value>Você quer criar um ponto de restauração antes de continuar?</value>
@@ -535,7 +535,7 @@ Você quer usar desinstaladores "em primeiro plano" para esses itens, ou prefere
     <value>Algumas configurações só surtirão efeito após a reiniciação da aplicação.</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Message" xml:space="preserve">
-    <value>Deseja reiniciar o BCU para aplicar as novas configurações?</value>
+    <value>Deseja reiniciar o OUROuninstaller para aplicar as novas configurações?</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Title" xml:space="preserve">
     <value>Alterar configurações do aplicativo</value>
@@ -761,10 +761,10 @@ Você pode tentar desabilitar a detecção de conflitos nas configurações, mas
     <value>Selecione onde salvar o backup. Um novo diretório será criado.</value>
   </data>
   <data name="NewsPopup_UpdatedTitle" xml:space="preserve">
-    <value>O BCU foi atualizado para v{0}!</value>
+    <value>O OUROuninstaller foi atualizado para v{0}!</value>
   </data>
   <data name="NewsPopup_FirstStartTitle" xml:space="preserve">
-    <value>Bem-vindo ao BCU versão {0}!</value>
+    <value>Bem-vindo ao OUROuninstaller versão {0}!</value>
   </data>
   <data name="UninstallProgressWindow_StatusPuttingToSleepInSeconds" xml:space="preserve">
     <value>Colocando o PC em modo de descanso em {0} segundos. Desmarque a caixa de seleção de descanso para cancelar.</value>

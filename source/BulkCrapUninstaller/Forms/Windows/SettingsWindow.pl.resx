@@ -159,7 +159,7 @@
   <data name="label7.Text" xml:space="preserve">
     <value>Możesz określić komendy które zostaną wykonane przed i po dezinstalacji. Jedna linia zawiera jedną komendę, która zostanie wykonana tak jak przez okno "Uruchom...".
 
-BCU będzie czekać aż uruchomiona komenda zakończy pracę przed uruchomieniem następnej.</value>
+OUROuninstaller będzie czekać aż uruchomiona komenda zakończy pracę przed uruchomieniem następnej.</value>
   </data>
   <data name="groupBoxExternal.Text" xml:space="preserve">
     <value>Zewnętrzne aplikacje</value>
@@ -180,7 +180,7 @@ BCU będzie czekać aż uruchomiona komenda zakończy pracę przed uruchomieniem
     <value>Ustawienia OUROuninstaller</value>
   </data>
   <data name="labelProgramFolders.Text" xml:space="preserve">
-    <value>Możesz określić niestandardowe foldery instalacji aplikacji (np D: \ Aplikacje). Lista ta będzie wykorzystywana przez BCU do wyszukiwania resztek po dezinstalacji, niezarejestrowanych aplikacji, i kilku innych rzeczy. O ile nie jest ona konieczna, lista tych folderach usprawni działanie BCU.
+    <value>Możesz określić niestandardowe foldery instalacji aplikacji (np D: \ Aplikacje). Lista ta będzie wykorzystywana przez OUROuninstaller do wyszukiwania resztek po dezinstalacji, niezarejestrowanych aplikacji, i kilku innych rzeczy. O ile nie jest ona konieczna, lista tych folderach usprawni działanie OUROuninstaller.
 
 Domyślne foldery systemu Windows są zawsze zawarte przeszukiwane, nie musisz ich dodawać.
 

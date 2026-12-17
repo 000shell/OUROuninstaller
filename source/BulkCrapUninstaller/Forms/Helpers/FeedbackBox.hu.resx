@@ -133,7 +133,7 @@
     <value>Szeretne segíteni nekünk?</value>
   </data>
   <data name="p1HelpDesc.Text" xml:space="preserve">
-    <value>Nem kell programozónak lennie, hogy segítsen! Hozzájárulhat a frissítések felgyorsításához, vagy lefordíthatja a BCU-t a saját nyelvére. Bármilyen kicsi segítséget is szívesen veszünk!</value>
+    <value>Nem kell programozónak lennie, hogy segítsen! Hozzájárulhat a frissítések felgyorsításához, vagy lefordíthatja a OUROuninstaller-t a saját nyelvére. Bármilyen kicsi segítséget is szívesen veszünk!</value>
   </data>
   <data name="buttonSendFeedback2.Text" xml:space="preserve">
     <value>Visszajelzés</value>
@@ -151,7 +151,7 @@
     <value>Visszajelzés</value>
   </data>
   <data name="buttonTranslate.Text" xml:space="preserve">
-    <value>BCU lefordítása</value>
+    <value>OUROuninstaller lefordítása</value>
   </data>
   <data name="buttonIssues.Text" xml:space="preserve">
     <value>GitHub kérdés</value>

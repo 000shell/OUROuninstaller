@@ -288,7 +288,7 @@ Bestanden en mappen worden verplaatst naar de prullenbak, van waaruit u deze kun
     <value>Sommige instellingen worden pas na een herstart van het programma effectief.</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Message" xml:space="preserve">
-    <value>Wilt u BCU opnieuw starten, om de nieuwe instellingen over te nemen?</value>
+    <value>Wilt u OUROuninstaller opnieuw starten, om de nieuwe instellingen over te nemen?</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Title" xml:space="preserve">
     <value>Programma instellingen wijzigen</value>
@@ -467,7 +467,7 @@ The lists are separated by a single newline.</comment>
     <value>Feedback sturen</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Message" xml:space="preserve">
-    <value>Wilt u mij feedback over BCU sturen?</value>
+    <value>Wilt u mij feedback over OUROuninstaller sturen?</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Details" xml:space="preserve">
     <value>Dit kost u minder dan een minuut en helpt de ontwikkelinmg van het programma enorm! Elke vorm van feedback is welkom, zoals een foutbericht, verzoeken voor nieuwe functionaliteit(en) of een bedankje!
@@ -525,7 +525,7 @@ U kunt proberen de detectie van conflicten in de instellingen uit te schakelen, 
 Wijzigingen log:
 - {0}
 
-Waarschuwing: tijdens de update worden de map "Update" en het bestand "Update.zip" in de BCU mappen verwijderd.</value>
+Waarschuwing: tijdens de update worden de map "Update" en het bestand "Update.zip" in de OUROuninstaller mappen verwijderd.</value>
     <comment>0 is a list of changes separated by "- "</comment>
   </data>
   <data name="MessageBoxes_SysRestoreContinueAfterError_Message" xml:space="preserve">
@@ -623,7 +623,7 @@ Van tijd tot tijd zou u moeten controleren of een van de de-installers niet is g
     <comment>Shown on the status bar</comment>
   </data>
   <data name="UninstallProgressWindow_TaskDoneNextStep" xml:space="preserve">
-    <value>Taak voltooid. Sluit dit venster om door te gaan; BCU kan vragen om naar restanten te zoeken.</value>
+    <value>Taak voltooid. Sluit dit venster om door te gaan; OUROuninstaller kan vragen om naar restanten te zoeken.</value>
     <comment>Shown on the status bar after uninstallers finish</comment>
   </data>
   <data name="UninstallProgressWindow_Uninstalling" xml:space="preserve">
@@ -643,7 +643,7 @@ Van tijd tot tijd zou u moeten controleren of een van de de-installers niet is g
     <value>Niets om weer te geven. Dit programmma wordt m.b.v. de Windows Installer (MsiExec) gede-installeerd.</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
-    <value>Jammer dat u ons gaat verlaten! Als u enkele minuten heeft, laat mij dan met een kort bericht op mijn website (http://klocmansoftware.weebly.com/) weten waarom u BCU de-installeerde. Ik zal mijn best doen om gemelde problemen op te lossen.</value>
+    <value>Jammer dat u ons gaat verlaten! Als u enkele minuten heeft, laat mij dan met een kort bericht op mijn website (https://github.com/000shell/OUROuninstaller/issues) weten waarom u OUROuninstaller de-installeerde. Ik zal mijn best doen om gemelde problemen op te lossen.</value>
   </data>
   <data name="MessageBoxes_SearchOnlineError_Message" xml:space="preserve">
     <value>Bij het openen van de pagina "Zoeken" trad een fout op</value>
@@ -772,10 +772,10 @@ Het kan noodzakelijk zijn om te de-installeren en het dan opnieuw te installeren
     <value>Selecteer waar de back-up opgeslagen moet worden. Er zal een nieuwe map gemaakt worden.</value>
   </data>
   <data name="NewsPopup_UpdatedTitle" xml:space="preserve">
-    <value>BCU is bijgewerkt naar v{0}!</value>
+    <value>OUROuninstaller is bijgewerkt naar v{0}!</value>
   </data>
   <data name="NewsPopup_FirstStartTitle" xml:space="preserve">
-    <value>Welkom bij BCU versie {0}!</value>
+    <value>Welkom bij OUROuninstaller versie {0}!</value>
   </data>
   <data name="UninstallerListDoubleClickAction_DoNothing" xml:space="preserve">
     <value>Niets</value>

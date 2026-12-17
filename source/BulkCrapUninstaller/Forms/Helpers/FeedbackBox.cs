@@ -32,6 +32,10 @@ namespace BulkCrapUninstaller.Forms
         private FeedbackBox()
         {
             InitializeComponent();
+            buttonDonate.Visible = false;
+            buttonTwitter.Visible = false;
+            buttonRate.Visible = false;
+            p1HelpDesc.Visible = false; // asked for donations in every language
 
             if (DesignMode) return;
 

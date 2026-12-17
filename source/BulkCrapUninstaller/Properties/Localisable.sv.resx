@@ -195,7 +195,7 @@ Filer och kataloger kommer att flyttas till papperskorgen, du kan återställa d
     <value>Skicka feedback</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Message" xml:space="preserve">
-    <value>Vill du skicka feedback angående BCU?</value>
+    <value>Vill du skicka feedback angående OUROuninstaller?</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Details" xml:space="preserve">
     <value>Detta tar mindre än en minut och hjälper utvecklingen enormt! All feedback uppskattas, vare sig det är en buggrapport, en funktionsförfrågan eller ett enkelt tack!
@@ -226,7 +226,7 @@ Vill du ha någon funktionalitet tillagd eller en bugg fixad? Skicka gärna din 
 Ändringslogg:
 - {0}
 
-Varning: Under uppdateringen kommer mappen "Update" och filen "Update.zip" inuti BCU-mappen att tas bort.</value>
+Varning: Under uppdateringen kommer mappen "Update" och filen "Update.zip" inuti OUROuninstaller-mappen att tas bort.</value>
     <comment>0 is a list of changes separated by "- "</comment>
   </data>
   <data name="MessageBoxes_UninstallMsiGuidMissing_Title" xml:space="preserve">
@@ -353,7 +353,7 @@ Varning: Under uppdateringen kommer mappen "Update" och filen "Update.zip" inuti
     <value>Är du säker på att du vill avinstallera OUROuninstaller?</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
-    <value>Tråkigt att du lämnar! Om du har en minut eller två, vänligen lämna några ord om varför du avinstallerade BCU på min webbplats (http://klocmansoftware.weebly.com/). Jag kommer att göra mitt bästa för att åtgärda eventuella legitima problem.</value>
+    <value>Tråkigt att du lämnar! Om du har en minut eller två, vänligen lämna några ord om varför du avinstallerade OUROuninstaller på min webbplats (https://github.com/000shell/OUROuninstaller/issues). Jag kommer att göra mitt bästa för att åtgärda eventuella legitima problem.</value>
   </data>
   <data name="MessageBoxes_SysRestoreBeginQuestion_Message" xml:space="preserve">
     <value>Vill du skapa en återställningspunkt innan du fortsätter?</value>
@@ -534,7 +534,7 @@ Vill du använda synliga avinstallationsprogram för dessa objekt, eller ska de 
     <value>Vissa inställningar kommer inte att träda i kraft förrän appen har startats om.</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Message" xml:space="preserve">
-    <value>Vill du starta om BCU för att tillämpa nya inställningar?</value>
+    <value>Vill du starta om OUROuninstaller för att tillämpa nya inställningar?</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Title" xml:space="preserve">
     <value>Ändra appinställningar</value>
@@ -760,10 +760,10 @@ Du kan försöka inaktivera kollisionsdetektering i inställningarna, men det re
     <value>Välj var säkerhetskopian ska sparas. En ny mapp kommer att skapas.</value>
   </data>
   <data name="NewsPopup_UpdatedTitle" xml:space="preserve">
-    <value>BCU har uppdaterats till v{0}!</value>
+    <value>OUROuninstaller har uppdaterats till v{0}!</value>
   </data>
   <data name="NewsPopup_FirstStartTitle" xml:space="preserve">
-    <value>Välkommen till BCU version {0}!</value>
+    <value>Välkommen till OUROuninstaller version {0}!</value>
   </data>
   <data name="UninstallProgressWindow_StatusPuttingToSleepInSeconds" xml:space="preserve">
     <value>Ställer datorn i viloläge om {0}s. Avmarkera kryssrutan för viloläge för att avbryta.</value>

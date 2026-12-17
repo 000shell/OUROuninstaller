@@ -28,7 +28,7 @@ namespace BulkCrapUninstaller.Forms
 
             Icon = Resources.Icon_Logo;
 
-            _titleBeginning = Text;
+            _titleBeginning = Text.TrimEnd() + " - "; // some translations lack the trailing space
         }
 
         private InfoType CurrentlyVisiblePage

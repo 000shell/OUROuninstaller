@@ -199,7 +199,7 @@
     <value>Trình gỡ cài đặt bị hỏng hoặc bị mất</value>
   </data>
   <data name="pCorViewInvalid.Text" xml:space="preserve">
-    <value>Trong một số trường hợp, các trình gỡ cài đặt có thể bị hỏng, khiến chúng không thể gỡ cài đặt theo cách thông thường. BCU có thể gỡ bỏ các mục này một cách dễ dàng bằng tùy chọn "Gỡ cài đặt thủ công".</value>
+    <value>Trong một số trường hợp, các trình gỡ cài đặt có thể bị hỏng, khiến chúng không thể gỡ cài đặt theo cách thông thường. OUROuninstaller có thể gỡ bỏ các mục này một cách dễ dàng bằng tùy chọn "Gỡ cài đặt thủ công".</value>
   </data>
   <data name="checkBoxInvalidTest.Text" xml:space="preserve">
     <value>Đánh dấu các trình gỡ cài đặt không hợp lệ</value>

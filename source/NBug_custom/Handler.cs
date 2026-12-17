@@ -174,7 +174,7 @@ namespace NBug
             {
                 MessageBox.Show("It seems like some of the OUROuninstaller files are missing or inaccessible. " +
                                 "Please make sure you have all of the OUROuninstaller files in the same directory and " +
-                                "that your antivirus or other software is not preventing BCU from running.\n\n" +
+                                "that your antivirus or other software is not preventing OUROuninstaller from running.\n\n" +
                                 "Could not access file: " + filename,
                     "Missing or inaccessible OUROuninstaller files", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 // Do not let NBug handle this, it only clogs up the error reports

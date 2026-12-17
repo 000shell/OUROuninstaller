@@ -136,7 +136,7 @@
     <value>Có trục trặc hay là thiếu tính năng?</value>
   </data>
   <data name="p1FeedbackDesc.Text" xml:space="preserve">
-    <value>Nếu bạn gặp phải bất kỳ sự cố nào với BCU hoặc muốn đề xuất tính năng mới, vui lòng truy cập các liên kết này:</value>
+    <value>Nếu bạn gặp phải bất kỳ sự cố nào với OUROuninstaller hoặc muốn đề xuất tính năng mới, vui lòng truy cập các liên kết này:</value>
   </data>
   <data name="buttonSubmitGithub.Text" xml:space="preserve">
     <value>Gửi lên GitHub (Cần có tài khoản)</value>
@@ -148,7 +148,7 @@
     <value>Bạn có muốn góp chút công không?</value>
   </data>
   <data name="p1HelpDesc.Text" xml:space="preserve">
-    <value>Bạn không cần phải là một lập trình viên thì mới có thể giúp đỡ! Bạn có thể quyên góp (donate) để tiến độ cập nhật nhanh hơn, hoặc dịch BCU sang ngôn ngữ mẹ đẻ của mình. Mọi sự giúp đỡ đều rất đáng trân quý, bất kể lớn nhỏ!</value>
+    <value>Bạn không cần phải là một lập trình viên thì mới có thể giúp đỡ! Bạn có thể quyên góp (donate) để tiến độ cập nhật nhanh hơn, hoặc dịch OUROuninstaller sang ngôn ngữ mẹ đẻ của mình. Mọi sự giúp đỡ đều rất đáng trân quý, bất kể lớn nhỏ!</value>
   </data>
   <data name="buttonTranslate.Text" xml:space="preserve">
     <value>Đóng góp dịch thuật</value>

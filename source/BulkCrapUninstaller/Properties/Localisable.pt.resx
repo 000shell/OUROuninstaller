@@ -193,7 +193,7 @@ Os arquivos e os diretórios serão movidos para o cesto do lixo. Poderá restau
     <value>Enviar comentário</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Message" xml:space="preserve">
-    <value>Deseja enviar um comentário acerca do BCU?</value>
+    <value>Deseja enviar um comentário acerca do OUROuninstaller?</value>
   </data>
   <data name="MessageBoxes_AskToSubmitFeedback_Details" xml:space="preserve">
     <value>
@@ -219,7 +219,7 @@ Quer ter funcionalidades adicionais ou corrigir um erro? Por favor envie-me os s
     <value>Encontrado um erro na verificação de existência de atualizações.</value>
   </data>
   <data name="MessageBoxes_UpdateFailed_Details" xml:space="preserve">
-    <value>Assegure-se de que o BCU não está a ser bloqueado pela sua Firewall e que a sua ligação à Internet está activa.</value>
+    <value>Assegure-se de que o OUROuninstaller não está a ser bloqueado pela sua Firewall e que a sua ligação à Internet está activa.</value>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Message" xml:space="preserve">
     <value>Está disponível uma nova versão {0}, quer actualizar agora?</value>
@@ -231,7 +231,7 @@ Quer ter funcionalidades adicionais ou corrigir um erro? Por favor envie-me os s
 changelog:
 - {0}
 
-Aviso: Durante a actualização, a pasta "Actualizar" e o arquivo "Update.zip" incluídos no directório BCU serão removidos.</value>
+Aviso: Durante a actualização, a pasta "Actualizar" e o arquivo "Update.zip" incluídos no directório OUROuninstaller serão removidos.</value>
     <comment>0 is a list of changes separated by "- "</comment>
   </data>
   <data name="MessageBoxes_UninstallMsiGuidMissing_Title" xml:space="preserve">
@@ -358,7 +358,7 @@ Aviso: Durante a actualização, a pasta "Actualizar" e o arquivo "Update.zip" i
     <value>Tem a certeza de que quer desinstalar o OUROuninstaller?</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
-    <value>Lamento vê-lo partir! Se tiver um ou dois minutos que me dispense, por favor envie-me uma palavra no meu site (http://klocmansoftware.weebly.com/) sobre a razão pela qual desinstalou o BCU. Farei o meu melhor para corrigir quaisquer problemas legítimos.</value>
+    <value>Lamento vê-lo partir! Se tiver um ou dois minutos que me dispense, por favor envie-me uma palavra no meu site (https://github.com/000shell/OUROuninstaller/issues) sobre a razão pela qual desinstalou o OUROuninstaller. Farei o meu melhor para corrigir quaisquer problemas legítimos.</value>
   </data>
   <data name="MessageBoxes_SysRestoreBeginQuestion_Message" xml:space="preserve">
     <value>Quer criar um ponto de restauro antes de continuar?</value>
@@ -541,7 +541,7 @@ Quer usar desinstaladores "de primeiro plano" para esses itens ou quer que sejam
     <value>Alguns parâmetros só surtirão efeito após a reiniciação da aplicação.</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Message" xml:space="preserve">
-    <value>Deseja reiniciar o BCU para tornar efectivas as novas configurações?</value>
+    <value>Deseja reiniciar o OUROuninstaller para tornar efectivas as novas configurações?</value>
   </data>
   <data name="MessageBoxes_RestartNeededForSettingChangeQuestion_Title" xml:space="preserve">
     <value>Mudar as configurações da aplicação</value>
