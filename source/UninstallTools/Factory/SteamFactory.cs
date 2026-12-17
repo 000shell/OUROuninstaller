@@ -46,6 +46,9 @@ namespace UninstallTools.Factory
             ListGenerationProgress.ListGenerationCallback progressCallback)
         {
             var results = new List<ApplicationUninstallerEntry>();
+            var rustResults = RustBridge.SteamEntries();
+            if (rustResults != null) return rustResults;
+
             if (!GetSteamInfo(out var steamLocation)) return results;
 
             var output = FactoryTools.StartHelperAndReadOutput(SteamHelperPath, "l /i");

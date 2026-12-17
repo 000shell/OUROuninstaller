@@ -53,6 +53,9 @@ namespace UninstallTools.Factory
 
         public IList<ApplicationUninstallerEntry> GetUninstallerEntries(ListGenerationProgress.ListGenerationCallback progressCallback)
         {
+            var rustResults = RustBridge.RegistryEntries();
+            if (rustResults != null) return rustResults;
+
             var uninstallerRegistryKeys = new List<KeyValuePair<RegistryKey, bool>>();
 
             progressCallback(new ListGenerationProgress(0, -1, Localisation.Progress_Registry_Gathering));

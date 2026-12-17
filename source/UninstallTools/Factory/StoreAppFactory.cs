@@ -39,6 +39,9 @@ namespace UninstallTools.Factory
             ListGenerationProgress.ListGenerationCallback progressCallback)
         {
             var results = new List<ApplicationUninstallerEntry>();
+            var rustResults = RustBridge.StoreEntries();
+            if (rustResults != null) return rustResults;
+
             if (!IsHelperAvailable()) return results;
 
             var output = FactoryTools.StartHelperAndReadOutput(HelperPath, "/query");

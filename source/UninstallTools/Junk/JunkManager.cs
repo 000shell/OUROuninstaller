@@ -125,13 +125,21 @@ namespace UninstallTools.Junk
                 .Cast<IJunkCreator>()
                 .ToList();
 
+            var results = new List<IJunkResult>();
+            var targetEntries = targets as IList<ApplicationUninstallerEntry> ?? targets.ToList();
+
+            // Rust port of most scanners (bcu_ffi.dll); the scanners it covers are skipped below
+            var rustResults = RustBridge.FindJunk(targetEntries, allUninstallers, scanners);
+            if (rustResults != null)
+            {
+                results.AddRange(rustResults);
+                scanners = scanners.Where(s => !RustBridge.Replaces(s)).ToList();
+            }
+
             foreach (var junkCreator in scanners)
             {
                 junkCreator.Setup(allUninstallers);
             }
-
-            var results = new List<IJunkResult>();
-            var targetEntries = targets as IList<ApplicationUninstallerEntry> ?? targets.ToList();
             var progress = 0;
             foreach (var junkCreator in scanners)
             {
