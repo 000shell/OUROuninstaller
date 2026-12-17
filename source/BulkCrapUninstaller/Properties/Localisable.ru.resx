@@ -136,7 +136,7 @@
     <value>Нет элементов, соответствующих критериям поиска.</value>
   </data>
   <data name="StrExportHeader" xml:space="preserve">
-    <value>BCUninstaller экспорт
+    <value>OUROuninstaller экспорт
 Издатель | Версия | Дата | Размер | Реестр | Тип деинсталлятора | Команда удаления | Команда тихого удаления | Комментарии</value>
   </data>
   <data name="StrIsPortable" xml:space="preserve">
@@ -214,7 +214,7 @@
     <value>Ошибка при проверке наличия обновлений</value>
   </data>
   <data name="MessageBoxes_UpdateFailed_Details" xml:space="preserve">
-    <value>Убедитесь, что BCUninstaller не заблокирован в вашем файрволе и что Вы подключены к интернету.
+    <value>Убедитесь, что OUROuninstaller не заблокирован в вашем файрволе и что Вы подключены к интернету.
 
 </value>
   </data>
@@ -223,7 +223,7 @@
     <comment>0 is version number</comment>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Details" xml:space="preserve">
-    <value>BCUninstaller загрузит обновление и применит его после перезагрузки программы. Имейте в виду, Вы можете потерять свои настройки в процессе обновления.
+    <value>OUROuninstaller загрузит обновление и применит его после перезагрузки программы. Имейте в виду, Вы можете потерять свои настройки в процессе обновления.
 
 Изменения:
 - {0}
@@ -302,7 +302,7 @@
     <value>Если ошибка повторяется, попробуйте сохранить в другой каталог, например — на рабочем столе.</value>
   </data>
   <data name="MessageBoxes_GetSystemRestoreDescription" xml:space="preserve">
-    <value>BCUninstaller удаляет {0} программ(ы).</value>
+    <value>OUROuninstaller удаляет {0} программ(ы).</value>
     <comment>0 is the uninstaller count</comment>
   </data>
   <data name="MessageBoxes_Title_Rename_uninstaller" xml:space="preserve">
@@ -349,10 +349,10 @@
     <value>Нечего искать</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Title" xml:space="preserve">
-    <value>Удалить BCUninstaller</value>
+    <value>Удалить OUROuninstaller</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Message" xml:space="preserve">
-    <value>Вы уверены, что хотите удалить BCUninstaller?</value>
+    <value>Вы уверены, что хотите удалить OUROuninstaller?</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
     <value>Мне жаль видеть, что вы уходите! Если у Вас есть минута или две, пожалуйста, напишите на моём сайте несколько слов о том, почему был удалён BCU (http://klocmansoftware.weebly.com/). Я сделаю всё возможное, чтобы исправить любые существенные проблемы.</value>
@@ -448,7 +448,7 @@
     <value>Восстановление настроек по умолчанию</value>
   </data>
   <data name="MessageBoxes_ResetSettingsConfirmation_Details" xml:space="preserve">
-    <value>Все ваши настройки будут потеряны навсегда. BCUninstaller придётся перезапустить, чтобы выполнить это действие.</value>
+    <value>Все ваши настройки будут потеряны навсегда. OUROuninstaller придётся перезапустить, чтобы выполнить это действие.</value>
   </data>
   <data name="MessageBoxes_Title_Open_Uninstall_List" xml:space="preserve">
     <value>Открыть список деинсталляции</value>

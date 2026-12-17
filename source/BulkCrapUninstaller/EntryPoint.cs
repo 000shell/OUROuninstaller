@@ -26,7 +26,7 @@ namespace BulkCrapUninstaller
     {
         public static bool IsRestarting { get; internal set; }
 
-        private const string MUTEX_NAME = @"Global\BCU-singleinstance";
+        private const string MUTEX_NAME = @"Global\OURO-singleinstance";
         private static Mutex _mutex;
 
         [STAThread]
@@ -58,6 +58,13 @@ namespace BulkCrapUninstaller
                     });
 
                     _mutex = new Mutex(true, MUTEX_NAME, out var createdNew);
+                    // Started by a theme switch: the old instance releases the lock and fades out after we appear
+                    if (!createdNew && Ouro.Handoff.IsIncoming)
+                    {
+                        try { createdNew = _mutex.WaitOne(15000); }
+                        catch (AbandonedMutexException) { createdNew = true; }
+                    }
+                    Environment.SetEnvironmentVariable(Ouro.Handoff.EnvVar, null);
                     if (!createdNew)
                     {
                         _mutex.Dispose();
@@ -66,6 +73,7 @@ namespace BulkCrapUninstaller
                     }
 
                     SetupDependancies();
+                    Ouro.OuroUi.Init();
 
                     if(Properties.Settings.Default.WindowDpiAware)
                         Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
@@ -93,6 +101,19 @@ namespace BulkCrapUninstaller
             // If running as portable, delete any leftovers from the system
             if (!IsRestarting && !Program.IsInstalled && !Program.EnableDebug)
                 Program.StartLogCleaner();
+        }
+
+        /// <summary>Lets a new instance start while this one is still fading out (theme switch).</summary>
+        internal static void ReleaseInstanceLock()
+        {
+            try { _mutex.ReleaseMutex(); }
+            catch (ApplicationException) { }
+        }
+
+        internal static void ReacquireInstanceLock()
+        {
+            try { _mutex.WaitOne(0); }
+            catch (AbandonedMutexException) { }
         }
 
         public static void Restart()
@@ -144,7 +165,7 @@ namespace BulkCrapUninstaller
                 }
                 else
                 {
-                    CustomMessageBox.ShowDialog(null, new CmbBasicSettings("BCUninstaller is already running", "BCUninstaller is already running", "You can start only one instance of BCUninstaller. Close previous instances and try again. If you don't see the BCUninstaller window or it's not responding, try closing it with Task Manager.", DrawingTools.ExtractAssociatedIcon(location), "OK"));
+                    CustomMessageBox.ShowDialog(null, new CmbBasicSettings("OUROuninstaller is already running", "OUROuninstaller is already running", "You can start only one instance of OUROuninstaller. Close previous instances and try again. If you don't see the OUROuninstaller window or it's not responding, try closing it with Task Manager.", DrawingTools.ExtractAssociatedIcon(location), "OK"));
                 }
             }
             catch (Exception ex)

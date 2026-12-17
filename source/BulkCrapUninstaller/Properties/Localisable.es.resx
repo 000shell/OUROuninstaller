@@ -153,10 +153,10 @@ Detalles del error:
     <value>Buscar actualizaciones</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Title" xml:space="preserve">
-    <value>Desinstalar BCUninstaller</value>
+    <value>Desinstalar OUROuninstaller</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Message" xml:space="preserve">
-    <value>¿Está seguro que desea desinstalar BCUninstaller?</value>
+    <value>¿Está seguro que desea desinstalar OUROuninstaller?</value>
   </data>
   <data name="MessageBoxes_SysRestoreBeginQuestion_Message" xml:space="preserve">
     <value>¿Le gustaría crear un punto de restauración antes de continuar?</value>
@@ -178,7 +178,7 @@ Detalles del error:
     <value>No hay entradas que coincidan con sus criterios de búsqueda.</value>
   </data>
   <data name="StrExportHeader" xml:space="preserve">
-    <value>Exportación BCUninstaller
+    <value>Exportación OUROuninstaller
 Editor | Versión | Fecha | Tamaño | Registro | Tipo de desinstalación | Cadena de desinstalación | Cadena de desinstalación silenciosa | Comentarios</value>
   </data>
   <data name="SysRestoreGenericError" xml:space="preserve">
@@ -388,14 +388,14 @@ Puede enviarlo más tarde desde la barra de menú superior (Ayuda-&gt;Enviar com
     <value>Encontrado un error al buscar actualizaciones</value>
   </data>
   <data name="MessageBoxes_UpdateFailed_Details" xml:space="preserve">
-    <value>Asegúrese de que BCUninstaller no está bloqueado por su cortafuegos y que tiene una conexión a Internet.</value>
+    <value>Asegúrese de que OUROuninstaller no está bloqueado por su cortafuegos y que tiene una conexión a Internet.</value>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Message" xml:space="preserve">
     <value>Nueva versión {0} disponible, ¿desea actualizar ahora?</value>
     <comment>0 is version number</comment>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Details" xml:space="preserve">
-    <value>BCUninstaller descargará automáticamente la actualización y la aplicará después de un reinicio. Tenga en cuenta que es posible que pierda su configuración en el proceso.
+    <value>OUROuninstaller descargará automáticamente la actualización y la aplicará después de un reinicio. Tenga en cuenta que es posible que pierda su configuración en el proceso.
 
 Lista de cambios:
 - {0}
@@ -480,7 +480,7 @@ Advertencia: Durante la actualización serán eliminados la carpeta "Update" y e
     <value>Si el error persiste, intente guardar en un directorio diferente, por ejemplo en el escritorio.</value>
   </data>
   <data name="MessageBoxes_GetSystemRestoreDescription" xml:space="preserve">
-    <value>BCUninstaller está desinstalando {0} aplicaciones</value>
+    <value>OUROuninstaller está desinstalando {0} aplicaciones</value>
     <comment>0 is the uninstaller count</comment>
   </data>
   <data name="MessageBoxes_Title_Rename_uninstaller" xml:space="preserve">
@@ -630,7 +630,7 @@ Para modificar esta entrada tiene que desactivar la protección de desinstalaci�
     <comment>0 is names of non-quiet uninstallers</comment>
   </data>
   <data name="MessageBoxes_ResetSettingsConfirmation_Details" xml:space="preserve">
-    <value>Todos los ajustes se perderán de forma permanente. BCUninstaller tendrá que reiniciarse para completar esta acción.</value>
+    <value>Todos los ajustes se perderán de forma permanente. OUROuninstaller tendrá que reiniciarse para completar esta acción.</value>
   </data>
   <data name="MessageBoxes_SysRestoreContinueAfterError_Details" xml:space="preserve">
     <value>El punto de restauración NO FUE CREADO, ¡usted no podrá restaurar los cambios! ¿Desea continuar con la desinstalación de todos modos?</value>

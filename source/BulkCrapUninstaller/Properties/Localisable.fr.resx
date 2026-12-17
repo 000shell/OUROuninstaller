@@ -136,7 +136,7 @@
     <value>Il n'y a pas d'entrée correspondant à votre critère de recherche.</value>
   </data>
   <data name="StrExportHeader" xml:space="preserve">
-    <value>Export BCUninstaller 
+    <value>Export OUROuninstaller 
 Éditeur | Version | Date | Taille | Registre | Type de désinstalleur | Chaîne de désinstallation | Chaîne de désinstallation silencieuse | Commentaires</value>
   </data>
   <data name="StrIsPortable" xml:space="preserve">
@@ -214,14 +214,14 @@ Vous voulez ajouter une fonctionnalité ou corriger une bogue ? Merci de m'envoy
     <value>Erreur rencontrée en vérifiant les mises à jour</value>
   </data>
   <data name="MessageBoxes_UpdateFailed_Details" xml:space="preserve">
-    <value>Vérifiez que BCUninstaller n'est pas bloqué dans votre pare-feu et que vous avez une connection internet fonctionnelle.</value>
+    <value>Vérifiez que OUROuninstaller n'est pas bloqué dans votre pare-feu et que vous avez une connection internet fonctionnelle.</value>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Message" xml:space="preserve">
     <value>Nouvelle version {0} disponible, voulez-vous mettre à jour maintenant ?</value>
     <comment>0 is version number</comment>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Details" xml:space="preserve">
-    <value>BCUninstaller téléchargera automatiquement la mise à jour et l'appliquera après un redémarrage. Merci de noter que vous pouvez perdre vos réglages dans l'opération. 
+    <value>OUROuninstaller téléchargera automatiquement la mise à jour et l'appliquera après un redémarrage. Merci de noter que vous pouvez perdre vos réglages dans l'opération. 
 
 Journal de changement :
 - {0}
@@ -300,7 +300,7 @@ Attention : pendant la mise à jour le dossier "Update" et le fichier "Update.zi
     <value>Si l'erreur persiste essayez de sauvegarder dans un dossier différent, par exemple sur le bureau.</value>
   </data>
   <data name="MessageBoxes_GetSystemRestoreDescription" xml:space="preserve">
-    <value>BCUninstaller désinstalle {0} application(s)</value>
+    <value>OUROuninstaller désinstalle {0} application(s)</value>
     <comment>0 is the uninstaller count</comment>
   </data>
   <data name="MessageBoxes_Title_Rename_uninstaller" xml:space="preserve">
@@ -347,10 +347,10 @@ Attention : pendant la mise à jour le dossier "Update" et le fichier "Update.zi
     <value>Rien à rechercher</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Title" xml:space="preserve">
-    <value>Désinstaller BCUninstaller</value>
+    <value>Désinstaller OUROuninstaller</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Message" xml:space="preserve">
-    <value>Êtes-vous sur de vouloir désinstaller BCUninstaller ?</value>
+    <value>Êtes-vous sur de vouloir désinstaller OUROuninstaller ?</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
     <value>Je suis désolé de vous voir partir ! Si vous avez une minute ou deux merci de laisser un mot sur mon site web (http://klocmansoftware.weebly.com/)  pour dire pourquoi vous désinstallez BCU. Je ferai de mon mieux pour réparer tout problème légitime.</value>
@@ -446,7 +446,7 @@ Voulez-vous utiliser les désinstalleurs "causants" pour ces éléments, ou doiv
     <value>Restaurer les réglages par défaut</value>
   </data>
   <data name="MessageBoxes_ResetSettingsConfirmation_Details" xml:space="preserve">
-    <value>Tous vos réglages seront perdus définitivement. BCUninstaller devra redémarrer pour terminer cette action.</value>
+    <value>Tous vos réglages seront perdus définitivement. OUROuninstaller devra redémarrer pour terminer cette action.</value>
   </data>
   <data name="MessageBoxes_Title_Open_Uninstall_List" xml:space="preserve">
     <value>Ouvrir la liste de désinstallation</value>

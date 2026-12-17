@@ -136,7 +136,7 @@
     <value>Er zijn geen registraties, die met uw zoekbegrip overeenkomen.</value>
   </data>
   <data name="StrExportHeader" xml:space="preserve">
-    <value>BCUninstaller Export
+    <value>OUROuninstaller Export
 Uitgever | Versie | Datum | Grootte | Registry | De-installatie type | De-installatie string | De-installatie string (stil) | Commentaar</value>
   </data>
   <data name="StrIsPortable" xml:space="preserve">
@@ -200,7 +200,7 @@ Bestanden en mappen worden verplaatst naar de prullenbak, van waaruit u deze kun
     <value>Export is mislukt</value>
   </data>
   <data name="MessageBoxes_GetSystemRestoreDescription" xml:space="preserve">
-    <value>BCUninstaller de-installeert {0} programma('s)</value>
+    <value>OUROuninstaller de-installeert {0} programma('s)</value>
     <comment>0 is the uninstaller count</comment>
   </data>
   <data name="MessageBoxes_Title_Rename_uninstaller" xml:space="preserve">
@@ -225,10 +225,10 @@ Bestanden en mappen worden verplaatst naar de prullenbak, van waaruit u deze kun
     <value>Niets om naar te zoeken</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Title" xml:space="preserve">
-    <value>BCUninstaller de-installeren</value>
+    <value>OUROuninstaller de-installeren</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Message" xml:space="preserve">
-    <value>Wilt u BCUninstaller daadwerkelijk de-installeren?</value>
+    <value>Wilt u OUROuninstaller daadwerkelijk de-installeren?</value>
   </data>
   <data name="MessageBoxes_SysRestoreBeginQuestion_Message" xml:space="preserve">
     <value>Wilt u een herstelpunt maken voordat u verder gaat?</value>
@@ -486,7 +486,7 @@ Mist u functionaliteiten of wilt u een oplossing voor een fout? Stuur mij dan uw
     <value>Er werd een fout ontdekt bij het zoeken naar updates!</value>
   </data>
   <data name="MessageBoxes_UpdateFailed_Details" xml:space="preserve">
-    <value>Controleer dat BCUninstaller niet wordt geblokkeerd door uw 'firewall' en dat u een werkende internetverbinding hebt.</value>
+    <value>Controleer dat OUROuninstaller niet wordt geblokkeerd door uw 'firewall' en dat u een werkende internetverbinding hebt.</value>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Message" xml:space="preserve">
     <value>Een nieuwe versie {0} is beschikbaar, wilt u nu upgraden?</value>
@@ -520,7 +520,7 @@ Denk er aan, dat enkele de-installers niet kunnen worden uitgevoerd, voor dat he
 U kunt proberen de detectie van conflicten in de instellingen uit te schakelen, maar dit wordt niet aanbevolen.</value>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Details" xml:space="preserve">
-    <value>BCUninstaller zal automatisch de update downloaden en zal dit na een herstart gebruiken. Houd er rekening mee dat uw instellingen tijdens dit proces verloren kunnen gaan.
+    <value>OUROuninstaller zal automatisch de update downloaden en zal dit na een herstart gebruiken. Houd er rekening mee dat uw instellingen tijdens dit proces verloren kunnen gaan.
 
 Wijzigingen log:
 - {0}
@@ -604,7 +604,7 @@ Van tijd tot tijd zou u moeten controleren of een van de de-installers niet is g
     <value>Standaard instellingen herstellen</value>
   </data>
   <data name="MessageBoxes_ResetSettingsConfirmation_Details" xml:space="preserve">
-    <value>Alle instellingen gaan blijvend verloren. BCUninstaller moet worden herstart om deze bewerking te voltooien. </value>
+    <value>Alle instellingen gaan blijvend verloren. OUROuninstaller moet worden herstart om deze bewerking te voltooien. </value>
   </data>
   <data name="MessageBoxes_Title_Open_Uninstall_List" xml:space="preserve">
     <value>De-installatie lijst openen</value>

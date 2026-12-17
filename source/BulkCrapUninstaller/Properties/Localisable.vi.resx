@@ -136,7 +136,7 @@
     <value>Không có mục nào trùng khớp với tiêu chí tìm kiếm của bạn.</value>
   </data>
   <data name="StrExportHeader" xml:space="preserve">
-    <value>BCUninstaller export
+    <value>OUROuninstaller export
 Publisher | Version | Date | Size | Registry | Uninstaller type | Uninstall string | Quiet uninstall string | Comments</value>
   </data>
   <data name="StrIsPortable" xml:space="preserve">
@@ -214,14 +214,14 @@ Bạn có muốn đề xuất thêm tính năng hoặc báo cáo lỗi không? H
     <value>Đã xảy ra lỗi trong quá trình kiểm tra cập nhật</value>
   </data>
   <data name="MessageBoxes_UpdateFailed_Details" xml:space="preserve">
-    <value>Vui lòng đảm bảo rằng BCUninstaller không bị chặn bởi tường lửa (firewall) và kết nối Internet đang hoạt động ổn định.</value>
+    <value>Vui lòng đảm bảo rằng OUROuninstaller không bị chặn bởi tường lửa (firewall) và kết nối Internet đang hoạt động ổn định.</value>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Message" xml:space="preserve">
     <value>Đã có phiên bản mới {0}, bạn có muốn nâng cấp ngay bây giờ không?</value>
     <comment>0 is version number</comment>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Details" xml:space="preserve">
-    <value>BCUninstaller sẽ tự động tải xuống bản cập nhật và áp dụng sau khi khởi động lại. Lưu ý rằng các thiết lập cài đặt của bạn có thể bị mất trong quá trình này.
+    <value>OUROuninstaller sẽ tự động tải xuống bản cập nhật và áp dụng sau khi khởi động lại. Lưu ý rằng các thiết lập cài đặt của bạn có thể bị mất trong quá trình này.
 
 Nhật ký thay đổi (Changelog):\n- {0}
 
@@ -299,7 +299,7 @@ Cảnh báo: Trong quá trình cập nhật, thư mục "Update" và tệp "Upda
     <value>Nếu lỗi vẫn còn, hãy thử lưu vào một thư mục khác, ví dụ như "Desktop".</value>
   </data>
   <data name="MessageBoxes_GetSystemRestoreDescription" xml:space="preserve">
-    <value>BCUninstaller đang tiến hành gỡ cài đặt {0} ứng dụng</value>
+    <value>OUROuninstaller đang tiến hành gỡ cài đặt {0} ứng dụng</value>
     <comment>0 is the uninstaller count</comment>
   </data>
   <data name="MessageBoxes_Title_Rename_uninstaller" xml:space="preserve">
@@ -346,10 +346,10 @@ Cảnh báo: Trong quá trình cập nhật, thư mục "Update" và tệp "Upda
     <value>Không có nội dung nào để tìm kiếm</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Title" xml:space="preserve">
-    <value>Gỡ cài đặt BCUninstaller</value>
+    <value>Gỡ cài đặt OUROuninstaller</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Message" xml:space="preserve">
-    <value>Bạn có chắc là muốn gỡ cài đặt BCUninstaller không?</value>
+    <value>Bạn có chắc là muốn gỡ cài đặt OUROuninstaller không?</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
     <value>Rất tiếc khi thấy bạn không còn sử dụng phần mềm nữa! Nếu bạn có vài phút rảnh rỗi, vui lòng để lại vài lời góp ý về lý do tại sao bạn gỡ cài đặt BCU trên trang web của tôi (http://klocmansoftware.weebly.com/). Tôi sẽ cố gắng hết sức để khắc phục các sự cố này.</value>
@@ -445,7 +445,7 @@ Bạn có muốn sử dụng trình gỡ cài đặt gốc cho những mục nà
     <value>Khôi phục các thiết đặt gốc</value>
   </data>
   <data name="MessageBoxes_ResetSettingsConfirmation_Details" xml:space="preserve">
-    <value>Tất cả các cài đặt của bạn sẽ bị mất vĩnh viễn. BCUninstaller cần phải khởi động lại để hoàn tất thao tác này.</value>
+    <value>Tất cả các cài đặt của bạn sẽ bị mất vĩnh viễn. OUROuninstaller cần phải khởi động lại để hoàn tất thao tác này.</value>
   </data>
   <data name="MessageBoxes_Title_Open_Uninstall_List" xml:space="preserve">
     <value>Mở danh sách bộ lọc gỡ cài đặt</value>

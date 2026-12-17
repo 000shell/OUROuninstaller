@@ -136,7 +136,7 @@
     <value>Żaden element nie spełnia kryteriów wyszukiwania</value>
   </data>
   <data name="StrExportHeader" xml:space="preserve">
-    <value>Eksport programu BCUninstaller | Wersja | Data | Rozmiar | Rejestr| Typ dezinstalatora | Komenda dezinstalacji | Komenda cichej dezinstalacji | Komentarze</value>
+    <value>Eksport programu OUROuninstaller | Wersja | Data | Rozmiar | Rejestr| Typ dezinstalatora | Komenda dezinstalacji | Komenda cichej dezinstalacji | Komentarze</value>
   </data>
   <data name="StrIsPortable" xml:space="preserve">
     <value>Portable</value>
@@ -213,7 +213,7 @@ Czekasz na nowe funkcje lub poprawę błędów? Daj mi znać poprzez menu "Pomoc
     <value>Podczas wyszukiwania aktualizacji wystąpił błąd. </value>
   </data>
   <data name="MessageBoxes_UpdateFailed_Details" xml:space="preserve">
-    <value>Upewnij się że BCUninstaller nie jest blokowany przez twojego firewalla i że masz sprawne połączenie z internetem.
+    <value>Upewnij się że OUROuninstaller nie jest blokowany przez twojego firewalla i że masz sprawne połączenie z internetem.
 
 </value>
   </data>
@@ -222,7 +222,7 @@ Czekasz na nowe funkcje lub poprawę błędów? Daj mi znać poprzez menu "Pomoc
     <comment>0 is version number</comment>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Details" xml:space="preserve">
-    <value>BCUninstaller automatycznie ściągnie aktualizację  i zainstaluje ją po restarcie programu.
+    <value>OUROuninstaller automatycznie ściągnie aktualizację  i zainstaluje ją po restarcie programu.
 
 Lista zmian:
 - {0}
@@ -301,7 +301,7 @@ Uwaga: Podczas aktualizacji folder "Update" i plik "Update.zip" w folderze BCU z
     <value>Jeśli błąd będzie się powtarzał spróbować zapisać do innego katalogu, na przykład na pulpicie.</value>
   </data>
   <data name="MessageBoxes_GetSystemRestoreDescription" xml:space="preserve">
-    <value>BCUninstaller odinstalowuje {0} aplikacji</value>
+    <value>OUROuninstaller odinstalowuje {0} aplikacji</value>
     <comment>0 is the uninstaller count</comment>
   </data>
   <data name="MessageBoxes_Title_Rename_uninstaller" xml:space="preserve">
@@ -348,10 +348,10 @@ Uwaga: Podczas aktualizacji folder "Update" i plik "Update.zip" w folderze BCU z
     <value>Nie ma nic do wyszukania</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Title" xml:space="preserve">
-    <value>Odinstaluj BCUninstaller</value>
+    <value>Odinstaluj OUROuninstaller</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Message" xml:space="preserve">
-    <value>Czy na pewno chcesz odinstalować BCUninstaller?</value>
+    <value>Czy na pewno chcesz odinstalować OUROuninstaller?</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
     <value>Jeżeli masz chwilę wstąp na stronę programu (http://klocmansoftware.weebly.com/) i napisz co skłoniło cię do odinstalowania BCU.</value>
@@ -447,7 +447,7 @@ Pozostawić je w zadaniu i użyć 'głośnych' dezinstalatorów czy całkowicie 
     <value>Przywróć ustawienia domyślne</value>
   </data>
   <data name="MessageBoxes_ResetSettingsConfirmation_Details" xml:space="preserve">
-    <value>Wszystkie ustawienia zostaną utracone na stałe. BCUninstaller będzie musiał ponownie uruchomić się do przeprowadzenia tej akcji.</value>
+    <value>Wszystkie ustawienia zostaną utracone na stałe. OUROuninstaller będzie musiał ponownie uruchomić się do przeprowadzenia tej akcji.</value>
   </data>
   <data name="MessageBoxes_Title_Open_Uninstall_List" xml:space="preserve">
     <value>Otwórz listę dezinstalatorów</value>

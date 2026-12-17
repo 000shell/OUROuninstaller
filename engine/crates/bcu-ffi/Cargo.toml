@@ -1,0 +1,15 @@
+[package]
+name = "bcu-ffi"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "C ABI for the BCU WinForms app: fast app listing and leftover search from bcu-core/bcu-junk"
+
+[lib]
+name = "bcu_ffi"
+crate-type = ["cdylib"]
+
+[dependencies]
+bcu-core = { path = "../bcu-core" }
+bcu-junk = { path = "../bcu-junk" }
+serde_json = "1"

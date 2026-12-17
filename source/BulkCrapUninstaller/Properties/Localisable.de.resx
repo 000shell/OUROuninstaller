@@ -136,7 +136,7 @@
     <value>Es gibt keine Einträge, die Ihrem Suchbegriff entsprechen.</value>
   </data>
   <data name="StrExportHeader" xml:space="preserve">
-    <value>BCUninstaller Export
+    <value>OUROuninstaller Export
 Herausgeber | Version | Datum | Größe | Registry | Uninstallertyp | Uninstallanweisung | Uninstallanweisung (still) | Kommentar</value>
   </data>
   <data name="StrIsPortable" xml:space="preserve">
@@ -214,14 +214,14 @@ Möchten Sie Funktionen hinzugefügt oder einen Fehler behoben haben? Bitte send
     <value>Fehler beim Suchen nach Updates</value>
   </data>
   <data name="MessageBoxes_UpdateFailed_Details" xml:space="preserve">
-    <value>Stellen Sie sicher, dass BCUninstaller in der Firewall nicht blockiert wird und Sie eine funktionierende Internetverbindung haben.</value>
+    <value>Stellen Sie sicher, dass OUROuninstaller in der Firewall nicht blockiert wird und Sie eine funktionierende Internetverbindung haben.</value>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Message" xml:space="preserve">
     <value>Neue Version {0} ist verfügbar, möchten sie jetzt aktualisieren?</value>
     <comment>0 is version number</comment>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Details" xml:space="preserve">
-    <value>BCUninstaller wird automatisch das Update herunterladen und es nach einem Neustart anwenden. Bitte beachten Sie, dass Sie Ihre Einstellungen in den Prozess verloren gehen können.
+    <value>OUROuninstaller wird automatisch das Update herunterladen und es nach einem Neustart anwenden. Bitte beachten Sie, dass Sie Ihre Einstellungen in den Prozess verloren gehen können.
 
 Änderungsprotokoll:
 - {0}
@@ -302,7 +302,7 @@ Von Zeit zu Zeit sollten Sie kontrollieren, ob nicht einer der Uninstaller abges
     <value>Tritt der Fehler weiter auf, versuchen Sie, in ein anderes Verzeichnis zu sichern, z.B. den Desktop</value>
   </data>
   <data name="MessageBoxes_GetSystemRestoreDescription" xml:space="preserve">
-    <value>BCUninstaller deinstalliert {0} Anwendung(en)</value>
+    <value>OUROuninstaller deinstalliert {0} Anwendung(en)</value>
     <comment>0 is the uninstaller count</comment>
   </data>
   <data name="MessageBoxes_Title_Rename_uninstaller" xml:space="preserve">
@@ -349,10 +349,10 @@ Von Zeit zu Zeit sollten Sie kontrollieren, ob nicht einer der Uninstaller abges
     <value>Nichts zu suchen</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Title" xml:space="preserve">
-    <value>BCUninstaller deinstallieren</value>
+    <value>OUROuninstaller deinstallieren</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Message" xml:space="preserve">
-    <value>Möchten Sie BCUninstaller wirklich deinstallieren?</value>
+    <value>Möchten Sie OUROuninstaller wirklich deinstallieren?</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
     <value>Tut mir leid, Sie gehen zu sehen! Wenn Sie eine Minute Zeit haben, schreiben Sie mir kurz etwas über Ihre Gründe auf meiner Website (http://klocmansoftware.weebly.com/). Ich werde mein Bestes tun, um berechtigte Probleme zu beheben.</value>
@@ -448,7 +448,7 @@ Möchten Sie für diese Elemente die Standard Uninstaller verwenden oder sollen 
     <value>Standardeinstellungen wiederherstellen</value>
   </data>
   <data name="MessageBoxes_ResetSettingsConfirmation_Details" xml:space="preserve">
-    <value>Alle Einstellungen werden dauerhaft gelöscht. BCUninstaller neu starten, um diesen Vorgang zu beenden.</value>
+    <value>Alle Einstellungen werden dauerhaft gelöscht. OUROuninstaller neu starten, um diesen Vorgang zu beenden.</value>
   </data>
   <data name="MessageBoxes_Title_Open_Uninstall_List" xml:space="preserve">
     <value>Deinstallations-Liste öffnen</value>

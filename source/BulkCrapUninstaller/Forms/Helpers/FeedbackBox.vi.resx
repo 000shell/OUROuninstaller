@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="p1welcomeHeading.Text" xml:space="preserve">
-    <value>Cảm ơn bạn đã sử dụng BCUninstaller!</value>
+    <value>Cảm ơn bạn đã sử dụng OUROuninstaller!</value>
   </data>
   <data name="p1welcomeSubheading.Text" xml:space="preserve">
     <value>Bạn đã thấy công cụ mã nguồn mở miễn phí này hữu ích chưa? Nếu có, hãy dành một phút để giúp chúng tôi nhé! Hãy giới thiệu nó với bạn bè của bạn, chia sẻ nó lên mạng xã hội, hay cung cấp phản hồi - mọi đóng góp nhỏ đều có giá trị!</value>

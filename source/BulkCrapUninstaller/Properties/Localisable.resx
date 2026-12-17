@@ -136,7 +136,7 @@
     <value>There are no entries matching your search criteria.</value>
   </data>
   <data name="StrExportHeader" xml:space="preserve">
-    <value>BCUninstaller export
+    <value>OUROuninstaller export
 Publisher | Version | Date | Size | Registry | Uninstaller type | Uninstall string | Quiet uninstall string | Comments</value>
   </data>
   <data name="StrIsPortable" xml:space="preserve">
@@ -214,7 +214,7 @@ Want some functionality added or a bug fixed? Please send me your feedback using
     <value>Encountered an error while checking for updates</value>
   </data>
   <data name="MessageBoxes_UpdateFailed_Details" xml:space="preserve">
-    <value>Make sure that BCUninstaller is not blocked in your firewall and that you have a working internet connection.
+    <value>Make sure that OUROuninstaller is not blocked in your firewall and that you have a working internet connection.
 
 </value>
   </data>
@@ -223,7 +223,7 @@ Want some functionality added or a bug fixed? Please send me your feedback using
     <comment>0 is version number</comment>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Details" xml:space="preserve">
-    <value>BCUninstaller will automatically download the update and apply it after a restart. Please note that you might lose your settings in the process. 
+    <value>OUROuninstaller will automatically download the update and apply it after a restart. Please note that you might lose your settings in the process. 
 
 Changelog:
 - {0}
@@ -302,7 +302,7 @@ Warning: During update the folder "Update" and the file "Update.zip" inside of t
     <value>If the error persists try saving to a different directory, for example to the desktop.</value>
   </data>
   <data name="MessageBoxes_GetSystemRestoreDescription" xml:space="preserve">
-    <value>BCUninstaller is uninstalling {0} application(s)</value>
+    <value>OUROuninstaller is uninstalling {0} application(s)</value>
     <comment>0 is the uninstaller count</comment>
   </data>
   <data name="MessageBoxes_Title_Rename_uninstaller" xml:space="preserve">
@@ -349,10 +349,10 @@ Warning: During update the folder "Update" and the file "Update.zip" inside of t
     <value>Nothing to search for</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Title" xml:space="preserve">
-    <value>Uninstall BCUninstaller</value>
+    <value>Uninstall OUROuninstaller</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Message" xml:space="preserve">
-    <value>Are you sure you want to uninstall BCUninstaller?</value>
+    <value>Are you sure you want to uninstall OUROuninstaller?</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
     <value>I'm sorry to see you leave! If you have a minute or two please drop a word on why you uninstalled BCU on my website (http://klocmansoftware.weebly.com/). I'll do my best to fix any legitimate problems.</value>
@@ -448,7 +448,7 @@ Do you want to use "loud" uninstallers for those items, or should they be remove
     <value>Restore default settings</value>
   </data>
   <data name="MessageBoxes_ResetSettingsConfirmation_Details" xml:space="preserve">
-    <value>All of your settings will be lost permanently. BCUninstaller will have to restart to complete this action.</value>
+    <value>All of your settings will be lost permanently. OUROuninstaller will have to restart to complete this action.</value>
   </data>
   <data name="MessageBoxes_Title_Open_Uninstall_List" xml:space="preserve">
     <value>Open Uninstall List</value>

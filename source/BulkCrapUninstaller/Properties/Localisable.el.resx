@@ -136,7 +136,7 @@
     <value>Δεν υπάρχουν καταχωρήσεις που να ταιριάζουν με το κριτήριο αναζήτησής σας.</value>
   </data>
   <data name="StrExportHeader" xml:space="preserve">
-    <value>Εξαγωγή BCUninstaller
+    <value>Εξαγωγή OUROuninstaller
 Εκδότης | Έκδοση | Ημερομηνία | Μέγεθος | Μητρώο | Τύπος απεγκαταστάτη | Κείμενο απεγκατάστασης | Κείμενο σιωπηρής απεγκατάστασης | Σχόλια</value>
   </data>
   <data name="SysRestoreGenericError" xml:space="preserve">
@@ -202,7 +202,7 @@
     <value>Προέκυψε ένα σφάλμα κατά τον έλεγχο για ενημερώσεις</value>
   </data>
   <data name="MessageBoxes_UpdateFailed_Details" xml:space="preserve">
-    <value>Σιγουρευτείτε ότι το BCUninstaller δεν είναι μπλοκαρισμένο από το τείχος προστασίας σας και ότι είστε συνδεδεμένοι στο internet.</value>
+    <value>Σιγουρευτείτε ότι το OUROuninstaller δεν είναι μπλοκαρισμένο από το τείχος προστασίας σας και ότι είστε συνδεδεμένοι στο internet.</value>
   </data>
   <data name="MessageBoxes_UninstallMsiGuidMissing_Title" xml:space="preserve">
     <value>Απεγκατάσταση με χρήση Msi</value>
@@ -296,7 +296,7 @@
     <comment>0 is version number</comment>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Details" xml:space="preserve">
-    <value>Το BCUninstaller θα κατεβάζει αυτόματα την ενημέρωση και θα την εφαρμόζει μετά από μία επανεκκίνηση. Παρακαλώ σημειώστε ότι μπορεί να χάσετε τις ρυθμίσεις σας κατά την διαδικασία.
+    <value>Το OUROuninstaller θα κατεβάζει αυτόματα την ενημέρωση και θα την εφαρμόζει μετά από μία επανεκκίνηση. Παρακαλώ σημειώστε ότι μπορεί να χάσετε τις ρυθμίσεις σας κατά την διαδικασία.
 
 Αναφοράαλλαγών:
 - {0}
@@ -313,7 +313,7 @@
     <comment>keep space in front</comment>
   </data>
   <data name="MessageBoxes_GetSystemRestoreDescription" xml:space="preserve">
-    <value>Το BCUninstaller απεγκαθιστά {0) εφαρμογή/ες</value>
+    <value>Το OUROuninstaller απεγκαθιστά {0) εφαρμογή/ες</value>
     <comment>0 is the uninstaller count</comment>
   </data>
   <data name="MessageBoxes_InvalidNewEntryName_Details" xml:space="preserve">
@@ -342,10 +342,10 @@
     <value>Τίποτα για αναζήτηση</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Title" xml:space="preserve">
-    <value>Απεγκατάσταση του BCUninstaller</value>
+    <value>Απεγκατάσταση του OUROuninstaller</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Message" xml:space="preserve">
-    <value>Θέλετε σίγουρα να απεγκαταστήσετε το BCUninstaller ?</value>
+    <value>Θέλετε σίγουρα να απεγκαταστήσετε το OUROuninstaller ?</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
     <value>Λυπάμαι που φεύγετε ! Αν έχετε 1-2 λεπτά παρακαλώ γράψτε δύο λέξεις γιατί απεγκαθιστάται το BCU στο site μου (http://klocmansoftware.weebly.com/). Θα κάνω ό,τι περνάει από το χέρι μου για να διορθώσω τυχόν υπαρκτά προβλήματα.</value>
@@ -439,7 +439,7 @@
     <value>Επαναφορά των προεπιλεγμένων ρυθμίσεων</value>
   </data>
   <data name="MessageBoxes_ResetSettingsConfirmation_Details" xml:space="preserve">
-    <value>Όλες οι ρυθμίσεις σας θα χαθούν οριστικά. Το BCUninstaller θα επανεκκινηθεί για να ολοκληρωθεί αυτή η ενέργεια.</value>
+    <value>Όλες οι ρυθμίσεις σας θα χαθούν οριστικά. Το OUROuninstaller θα επανεκκινηθεί για να ολοκληρωθεί αυτή η ενέργεια.</value>
   </data>
   <data name="MessageBoxes_Title_Open_Uninstall_List" xml:space="preserve">
     <value>Άνοιγμα Λίστας Απεγκατάστασης</value>

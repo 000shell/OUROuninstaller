@@ -136,7 +136,7 @@
     <value>Tukaj ni ujemajočih vnosov z vašim iskalnim kriterijem.</value>
   </data>
   <data name="StrExportHeader" xml:space="preserve">
-    <value>BCUninstaller izvoz
+    <value>OUROuninstaller izvoz
 Založnik | Različica | Datum | Velikost | Register | Vrsta odstranjevalca | Odstranjevalni niz | Tiho odstrani | Komentarji</value>
   </data>
   <data name="StrIsPortable" xml:space="preserve">
@@ -214,14 +214,14 @@ Kasneje jih lahko pošljete iz glavne menijske vrstice (Pomoč-&gt;Pošlji povra
     <value>Pri preverjanju obstoja posodobitev je prišlo je do napake </value>
   </data>
   <data name="MessageBoxes_UpdateFailed_Details" xml:space="preserve">
-    <value>Zagotovite, da BCUninstaller ni blokiran z vašim požarnim zidom in, da ste povezani z internetom.</value>
+    <value>Zagotovite, da OUROuninstaller ni blokiran z vašim požarnim zidom in, da ste povezani z internetom.</value>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Message" xml:space="preserve">
     <value>Na voljo je nova različica {0}. Ali jo želita zdaj nadgraditi?</value>
     <comment>0 is version number</comment>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Details" xml:space="preserve">
-    <value>BCUninstaller bo samodejno prenesel posodobitve in jih uporabil po ponovnem zagonu. Upoštevajte, da boste med postopkom morda izgubili vaše nastavitve.
+    <value>OUROuninstaller bo samodejno prenesel posodobitve in jih uporabil po ponovnem zagonu. Upoštevajte, da boste med postopkom morda izgubili vaše nastavitve.
 
 Dnevnik sprememb:
 - {0}
@@ -300,7 +300,7 @@ Opozorilo: Med posodabljanjem bo odstranjena mapa "Update" in datoteka "Update.z
     <value>Če obstaja napaka, poskusite shraniti v drugo mapo! Npr. na Namizje.</value>
   </data>
   <data name="MessageBoxes_GetSystemRestoreDescription" xml:space="preserve">
-    <value>BCUninstaller odstranjuje {0} aplikacij</value>
+    <value>OUROuninstaller odstranjuje {0} aplikacij</value>
     <comment>0 is the uninstaller count</comment>
   </data>
   <data name="MessageBoxes_Title_Rename_uninstaller" xml:space="preserve">
@@ -347,10 +347,10 @@ Opozorilo: Med posodabljanjem bo odstranjena mapa "Update" in datoteka "Update.z
     <value>Ničr ni za iskanje</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Title" xml:space="preserve">
-    <value>Odstrani BCUninstaller</value>
+    <value>Odstrani OUROuninstaller</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Message" xml:space="preserve">
-    <value>Ali res želite odstraniti BCUninstaller?</value>
+    <value>Ali res želite odstraniti OUROuninstaller?</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
     <value>Glejte. Žal mi je, da greste! Če imate vsaj minuto časa,  na moji spletni strani (http://klocmansoftware.weebly.com/) napišite kakšno besedo o tem zakaj ste odstranili BCU. Po svojih najboljših močeh se bom potrudil popraviti vse legitimne težave.</value>
@@ -447,7 +447,7 @@ Ali želite za te vnose uporabiti "glasne" odstranjevalce, ali morajo ti biti od
     <value>Obnovi privzete nastavitve</value>
   </data>
   <data name="MessageBoxes_ResetSettingsConfirmation_Details" xml:space="preserve">
-    <value>Vse vaše nastavitve bodo trajno izgubljene. BCUninstaller boste morali ponovno zagnati, da dokončate ta postopek.</value>
+    <value>Vse vaše nastavitve bodo trajno izgubljene. OUROuninstaller boste morali ponovno zagnati, da dokončate ta postopek.</value>
   </data>
   <data name="MessageBoxes_Title_Open_Uninstall_List" xml:space="preserve">
     <value>Odpri seznam odstranjevanja</value>

@@ -143,10 +143,10 @@ namespace BulkCrapUninstaller.Forms
 
             // Setup update manager, skip at first boot to let user change the setting
             UpdateGrabber.Setup();
-            if (!_setMan.Selected.Settings.MiscFirstRun)
-            {
-                BackgroundSearchForUpdates();
-            }
+            // OUROuninstaller: the update check points at upstream BCU releases, so it stays off in this fork
+
+            Ouro.OuroUi.MainForm = this;
+            if (Ouro.Handoff.IsIncoming) Ouro.OuroUi.SuppressPop(this);
 
             // Setup the main window
             Icon = Resources.Icon_Logo;
@@ -248,7 +248,7 @@ namespace BulkCrapUninstaller.Forms
         {
             try
             {
-                new Thread(UsageTrackerSendData).Start();
+                // OUROuninstaller: no usage statistics are sent (upstream BCU's server)
 
                 DisposeListPostProcessor(this, e);
                 _listLegendWindow?.Dispose();
@@ -598,14 +598,8 @@ namespace BulkCrapUninstaller.Forms
                 item.Click += (s, e) =>
                 {
                     if (Settings.Default.WindowColorMode == mode) return;
-                    Settings.Default.WindowColorMode = mode;
-                    Settings.Default.Save();
-                    if (MessageBox.Show(this, "Restart BCUninstaller now to apply the new color mode?", "Color mode",
-                            MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-                        EntryPoint.Restart();
-                    else
-                        foreach (ToolStripMenuItem other in root.DropDownItems)
-                            other.Checked = ReferenceEquals(other, s);
+                    // Restarts behind a snapshot of this window and crossfades into the new theme
+                    BeginInvoke((Action)(() => Ouro.Handoff.SwitchTheme(this, () => _setMan.SaveSettings(), mode)));
                 };
                 root.DropDownItems.Add(item);
             }
@@ -854,25 +848,12 @@ namespace BulkCrapUninstaller.Forms
 
         private void MainWindow_FormClosing(object sender, FormClosingEventArgs e)
         {
-            if (e.CloseReason != CloseReason.UserClosing || _setMan.Selected.Settings.MiscFirstRun ||
-                !WindowsTools.IsNetworkAvailable())
-                return;
-
-            if (!_setMan.Selected.Settings.MiscFeedbackNagNeverShow)
-            {
-                if (!_setMan.Selected.Settings.MiscFeedbackNagShown &&
-                    DateTime.Now - Process.GetCurrentProcess().StartTime > TimeSpan.FromMinutes(3))
-                {
-                    FeedbackBox.ShowFeedbackBox(this, true);
-                }
-
-                // Show the nag every other time
-                _setMan.Selected.Settings.MiscFeedbackNagShown = !_setMan.Selected.Settings.MiscFeedbackNagShown;
-            }
+            // OUROuninstaller: upstream BCU showed a feedback nag here that sends to its own server; removed in this fork
         }
 
         private void MainWindow_Shown(object sender, EventArgs e)
         {
+            Ouro.TestHooks.Run(this);
             _setMan.Selected.SendUpdates();
 
             // Work around a bug in Object list view
@@ -886,7 +867,8 @@ namespace BulkCrapUninstaller.Forms
                 ResumeLayout();
             }
 
-            _listView.InitiateListRefresh();
+            // Start loading after the window intro so the animation is not starved by the list build
+            Ouro.OuroUi.AfterIntro(this, _listView.InitiateListRefresh);
 
             settingsSidebarPanel.Width = propertiesSidebar.GetSuggestedWidth() +
                 settingsSidebarPanel.Padding.Left +

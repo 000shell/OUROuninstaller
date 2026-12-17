@@ -3,7 +3,7 @@
 		<Version>6.3</Version>
 
 		<Authors>https://github.com/Klocman/Bulk-Crap-Uninstaller</Authors>
-		<Copyright>Copyright Apache-2.0 © 2026</Copyright>
+		<Copyright>Apache-2.0 © 2026 mzeera. Based on Bulk Crap Uninstaller © Marcin Szeniak</Copyright>
 
 		<Platforms>AnyCPU;x64;x86;ARM64</Platforms>
 		<TargetFramework>net9.0-windows10.0.18362.0</TargetFramework>

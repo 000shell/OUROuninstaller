@@ -136,7 +136,7 @@
     <value>Nincs a keresési feltételnek megfelelő bejegyzés.</value>
   </data>
   <data name="StrExportHeader" xml:space="preserve">
-    <value>BCUninstaller exportálás
+    <value>OUROuninstaller exportálás
 Kiadó | Verzió | Dátum | Méret | Beállításjegyzék | Eltávolító típusa | Eltávolítási karaktersorozat | Csendes eltávolító karaktersorozat | Megjegyzések</value>
   </data>
   <data name="StrIsPortable" xml:space="preserve">
@@ -214,7 +214,7 @@ Szeretné a funkciók bővítését, vagy hibával találkozott? Kérjük, hogy 
     <value>Hiba történt a frissítések ellenőrzése közben</value>
   </data>
   <data name="MessageBoxes_UpdateFailed_Details" xml:space="preserve">
-    <value>Kérem ellenőrizze, hogy a BCUninstaller-t nem blokkolja-e a tűzfala, és működik-e az Internetkapcsolata.
+    <value>Kérem ellenőrizze, hogy a OUROuninstaller-t nem blokkolja-e a tűzfala, és működik-e az Internetkapcsolata.
 
 </value>
   </data>
@@ -302,7 +302,7 @@ Figyelem: A frissítés közben a BCU könyvtárában levő "Update" mappa, és 
     <value>Ha a hiba továbbra is fennáll, próbálja meg egy másik könyvtárba, például az Asztalra elmenteni.</value>
   </data>
   <data name="MessageBoxes_GetSystemRestoreDescription" xml:space="preserve">
-    <value>A BCUninstaller eltávolított {0} alkalmazást</value>
+    <value>A OUROuninstaller eltávolított {0} alkalmazást</value>
     <comment>0 is the uninstaller count</comment>
   </data>
   <data name="MessageBoxes_Title_Rename_uninstaller" xml:space="preserve">
@@ -349,10 +349,10 @@ Figyelem: A frissítés közben a BCU könyvtárában levő "Update" mappa, és 
     <value>Nincs megadva semmi keresendő</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Title" xml:space="preserve">
-    <value>BCUninstaller eltávolítása</value>
+    <value>OUROuninstaller eltávolítása</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Message" xml:space="preserve">
-    <value>Biztos benne, hogy szeretné eltávolítani a BCUninstaller-t?</value>
+    <value>Biztos benne, hogy szeretné eltávolítani a OUROuninstaller-t?</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
     <value>Sajnáljuk, hogy nem tetszett önnek a program! Ha van egy-két perce írjon pár szót a webhelyünkön (http://klocmansoftware.weebly.com/), hogy miért távolította el a BCU-t. Mindent megteszünk, hogy kijavítsuk a valós problémákat.</value>
@@ -448,7 +448,7 @@ Szeretne normál eltávolítást ezekhez az elemekhez, vagy inkább eltávolítj
     <value>Alapbeállítások visszaállítása</value>
   </data>
   <data name="MessageBoxes_ResetSettingsConfirmation_Details" xml:space="preserve">
-    <value>Az összes saját beállítása elfog veszni. A BCUninstaller-t újra kell indítani a művelet befejezéséhez.</value>
+    <value>Az összes saját beállítása elfog veszni. A OUROuninstaller-t újra kell indítani a művelet befejezéséhez.</value>
   </data>
   <data name="MessageBoxes_Title_Open_Uninstall_List" xml:space="preserve">
     <value>Eltávolítási lista megnyitása</value>

@@ -1,8 +1,12 @@
+OUROuninstaller
+Copyright (c) 2026 mzeera
+
+This product is a modified version of Bulk Crap Uninstaller.
 Bulk Crap Uninstaller is a free open-source project hosted on GitHub. Marcin Szeniak is the project manager and lead developer.
 The official project is hosted at https://github.com/Klocman/Bulk-Crap-Uninstaller
 
-In case of issues, please update to the latest official release. Non-official releases are not supported.
-If the issue presists, please post a bug report to https://github.com/Klocman/Bulk-Crap-Uninstaller/issues
+Changes made in OUROuninstaller: rebranding (name and icon), dark theme fixes, UI animations,
+smooth list scrolling, a Rust scanning engine (engine/) called through bcu_ffi.dll, and removal of
+the update check and usage statistics. Files in source/BulkCrapUninstaller/Ouro/ and engine/ are new.
 
-If you wish to contribute, donate or otherwise help the project, please read the CONTRIBUTING file.
-https://github.com/Klocman/Bulk-Crap-Uninstaller/blob/master/CONTRIBUTING.md
+OUROuninstaller is not an official release of Bulk Crap Uninstaller and is not supported by its authors.

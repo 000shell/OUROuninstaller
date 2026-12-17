@@ -288,6 +288,6 @@ BCU는 현재 실행 중인 명령어가 완료될 때까지 다음 명령어를
     <value>기타</value>
   </data>
   <data name="$this.Text" xml:space="preserve">
-    <value>Bulk Crap Uninstaller 설정들</value>
+    <value>OUROuninstaller 설정들</value>
   </data>
 </root>

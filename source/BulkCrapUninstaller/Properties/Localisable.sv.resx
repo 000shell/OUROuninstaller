@@ -136,7 +136,7 @@
     <value>Inga poster matchar dina sökkriterier.</value>
   </data>
   <data name="StrExportHeader" xml:space="preserve">
-    <value>BCUninstaller export
+    <value>OUROuninstaller export
 Utgivare | Version | Datum | Storlek | Register | Avinstallations typ | Avinstallationssträng | Tyst avinstallationssträng | Kommentarer</value>
   </data>
   <data name="StrIsPortable" xml:space="preserve">
@@ -214,14 +214,14 @@ Vill du ha någon funktionalitet tillagd eller en bugg fixad? Skicka gärna din 
     <value>Ett fel uppstod vid kontroll av uppdateringar</value>
   </data>
   <data name="MessageBoxes_UpdateFailed_Details" xml:space="preserve">
-    <value>Se till att BCUninstaller inte är blockerad i din brandvägg och att du har en fungerande internetanslutning.</value>
+    <value>Se till att OUROuninstaller inte är blockerad i din brandvägg och att du har en fungerande internetanslutning.</value>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Message" xml:space="preserve">
     <value>Ny version {0} är tillgänglig, vill du uppgradera nu?</value>
     <comment>0 is version number</comment>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Details" xml:space="preserve">
-    <value>BCUninstaller kommer automatiskt att hämta uppdateringen och tillämpa den efter en omstart. Observera att du kanske förlorar dina inställningar i processen.
+    <value>OUROuninstaller kommer automatiskt att hämta uppdateringen och tillämpa den efter en omstart. Observera att du kanske förlorar dina inställningar i processen.
 
 Ändringslogg:
 - {0}
@@ -300,7 +300,7 @@ Varning: Under uppdateringen kommer mappen "Update" och filen "Update.zip" inuti
     <value>Om felet kvarstår, försök spara till en annan plats, till exempel till skrivbordet.</value>
   </data>
   <data name="MessageBoxes_GetSystemRestoreDescription" xml:space="preserve">
-    <value>BCUninstaller avinstallerar {0} app(ar)</value>
+    <value>OUROuninstaller avinstallerar {0} app(ar)</value>
     <comment>0 is the uninstaller count</comment>
   </data>
   <data name="MessageBoxes_Title_Rename_uninstaller" xml:space="preserve">
@@ -347,10 +347,10 @@ Varning: Under uppdateringen kommer mappen "Update" och filen "Update.zip" inuti
     <value>Inget att söka efter</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Title" xml:space="preserve">
-    <value>Avinstallera BCUninstaller</value>
+    <value>Avinstallera OUROuninstaller</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Message" xml:space="preserve">
-    <value>Är du säker på att du vill avinstallera BCUninstaller?</value>
+    <value>Är du säker på att du vill avinstallera OUROuninstaller?</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
     <value>Tråkigt att du lämnar! Om du har en minut eller två, vänligen lämna några ord om varför du avinstallerade BCU på min webbplats (http://klocmansoftware.weebly.com/). Jag kommer att göra mitt bästa för att åtgärda eventuella legitima problem.</value>
@@ -445,7 +445,7 @@ Vill du använda synliga avinstallationsprogram för dessa objekt, eller ska de 
     <value>Återställ standardinställningar</value>
   </data>
   <data name="MessageBoxes_ResetSettingsConfirmation_Details" xml:space="preserve">
-    <value>Alla dina inställningar kommer att gå förlorade permanent. BCUninstaller måste startas om för att slutföra denna åtgärd.</value>
+    <value>Alla dina inställningar kommer att gå förlorade permanent. OUROuninstaller måste startas om för att slutföra denna åtgärd.</value>
   </data>
   <data name="MessageBoxes_Title_Open_Uninstall_List" xml:space="preserve">
     <value>Öppna avinstallationslistan</value>

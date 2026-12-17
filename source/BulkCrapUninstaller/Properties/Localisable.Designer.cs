@@ -827,7 +827,7 @@ namespace BulkCrapUninstaller.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to BCUninstaller is uninstalling {0} application(s).
+        ///   Looks up a localized string similar to OUROuninstaller is uninstalling {0} application(s).
         /// </summary>
         internal static string MessageBoxes_GetSystemRestoreDescription {
             get {
@@ -1187,7 +1187,7 @@ namespace BulkCrapUninstaller.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to All of your settings will be lost permanently. BCUninstaller will have to restart to complete this action..
+        ///   Looks up a localized string similar to All of your settings will be lost permanently. OUROuninstaller will have to restart to complete this action..
         /// </summary>
         internal static string MessageBoxes_ResetSettingsConfirmation_Details {
             get {
@@ -1268,7 +1268,7 @@ namespace BulkCrapUninstaller.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Are you sure you want to uninstall BCUninstaller?.
+        ///   Looks up a localized string similar to Are you sure you want to uninstall OUROuninstaller?.
         /// </summary>
         internal static string MessageBoxes_SelfUninstallQuestion_Message {
             get {
@@ -1277,7 +1277,7 @@ namespace BulkCrapUninstaller.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Uninstall BCUninstaller.
+        ///   Looks up a localized string similar to Uninstall OUROuninstaller.
         /// </summary>
         internal static string MessageBoxes_SelfUninstallQuestion_Title {
             get {
@@ -1595,7 +1595,7 @@ namespace BulkCrapUninstaller.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to BCUninstaller will automatically download the update and apply it after a restart. Please note that you might lose your settings in the process. 
+        ///   Looks up a localized string similar to OUROuninstaller will automatically download the update and apply it after a restart. Please note that you might lose your settings in the process. 
         ///
         ///Changelog:
         ///- {0}
@@ -1618,7 +1618,7 @@ namespace BulkCrapUninstaller.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Make sure that BCUninstaller is not blocked in your firewall and that you have a working internet connection.
+        ///   Looks up a localized string similar to Make sure that OUROuninstaller is not blocked in your firewall and that you have a working internet connection.
         ///
         ///.
         /// </summary>
@@ -1820,7 +1820,7 @@ namespace BulkCrapUninstaller.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to BCUninstaller export
+        ///   Looks up a localized string similar to OUROuninstaller export
         ///Publisher | Version | Date | Size | Registry | Uninstaller type | Uninstall string | Quiet uninstall string | Comments.
         /// </summary>
         internal static string StrExportHeader {

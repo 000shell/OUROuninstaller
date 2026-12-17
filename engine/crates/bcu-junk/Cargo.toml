@@ -1,0 +1,11 @@
+[package]
+name = "bcu-junk"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+bcu-core = { path = "../bcu-core" }
+serde.workspace = true
+winreg.workspace = true
+rayon.workspace = true

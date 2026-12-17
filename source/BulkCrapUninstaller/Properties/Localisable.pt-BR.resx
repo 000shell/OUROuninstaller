@@ -136,7 +136,7 @@
     <value>Não há entradas que correspondam aos seus critérios de pesquisa.</value>
   </data>
   <data name="StrExportHeader" xml:space="preserve">
-    <value>Exportação BCUninstaller
+    <value>Exportação OUROuninstaller
 Editora | Versão | Data | Tamanho | Registro | Tipo de desinstalador | Cadeia de desinstalação | Cadeia de desinstalação silenciosa | Comentários</value>
   </data>
   <data name="StrIsPortable" xml:space="preserve">
@@ -215,14 +215,14 @@ Quer algum recurso ou bug arrumado? Envie por favor seu feedback usando o menu "
     <value>Aconteceu um erro ao buscar por atualizações</value>
   </data>
   <data name="MessageBoxes_UpdateFailed_Details" xml:space="preserve">
-    <value>Verifique se o BCUninstaller não está bloqueado pelo seu firewall e que sua conexão com a internet está funcionando.</value>
+    <value>Verifique se o OUROuninstaller não está bloqueado pelo seu firewall e que sua conexão com a internet está funcionando.</value>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Message" xml:space="preserve">
     <value>Nova versão {0} disponível, deseja atualizar agora?</value>
     <comment>0 is version number</comment>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Details" xml:space="preserve">
-    <value>BCUninstaller irá baixar automaticamente a atualização e instalar após um reinício. Você irá perder dados não salvos.
+    <value>OUROuninstaller irá baixar automaticamente a atualização e instalar após um reinício. Você irá perder dados não salvos.
 
 Changelog:
 - {0}
@@ -301,7 +301,7 @@ Atenção: Durante a atualização a pasta "Update" e o arquivo "Update.zip" den
     <value>Se o erro persiste tente salvar em um local diferente, por exemplo a Área de trabalho.</value>
   </data>
   <data name="MessageBoxes_GetSystemRestoreDescription" xml:space="preserve">
-    <value>BCUninstaller está desinstalando {0} aplicação(ões)</value>
+    <value>OUROuninstaller está desinstalando {0} aplicação(ões)</value>
     <comment>0 is the uninstaller count</comment>
   </data>
   <data name="MessageBoxes_Title_Rename_uninstaller" xml:space="preserve">
@@ -348,10 +348,10 @@ Atenção: Durante a atualização a pasta "Update" e o arquivo "Update.zip" den
     <value>Nada para procurar</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Title" xml:space="preserve">
-    <value>Desinstalar o BCUninstaller</value>
+    <value>Desinstalar o OUROuninstaller</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Message" xml:space="preserve">
-    <value>Tem certeza que deseja desinstalar o BCUninstaller?</value>
+    <value>Tem certeza que deseja desinstalar o OUROuninstaller?</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
     <value>Lamento em vê-lo partir! Se tiver um minuto ou dois, por favor, deixe um comentário sobre o motivo de ter desinstalado o BCU no meu site (http://klocmansoftware.weebly.com/). Farei o meu melhor para corrigir qualquer problema legítimo.</value>
@@ -447,7 +447,7 @@ Você quer usar desinstaladores "em primeiro plano" para esses itens, ou prefere
     <value>Restaurar configurações de fábrica</value>
   </data>
   <data name="MessageBoxes_ResetSettingsConfirmation_Details" xml:space="preserve">
-    <value>Todas as suas configurações serão perdidas permanentemente. O BCUninstaller precisará reiniciar para concluir esta ação.</value>
+    <value>Todas as suas configurações serão perdidas permanentemente. O OUROuninstaller precisará reiniciar para concluir esta ação.</value>
   </data>
   <data name="MessageBoxes_Title_Open_Uninstall_List" xml:space="preserve">
     <value>Abrir lista de desinstalaçao</value>

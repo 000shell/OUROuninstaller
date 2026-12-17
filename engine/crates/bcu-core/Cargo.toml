@@ -1,0 +1,12 @@
+[package]
+name = "bcu-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+winreg.workspace = true
+rayon.workspace = true
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+windows = { version = "0.101.0", features = ["Management_Deployment", "ApplicationModel", "Foundation", "Foundation_Collections"] }

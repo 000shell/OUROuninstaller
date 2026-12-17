@@ -1,9 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
-		<AssemblyName>BCUninstaller</AssemblyName>
+		<AssemblyName>OUROuninstaller</AssemblyName>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 		
-		<Product>Bulk Crap Uninstaller</Product>
+		<Product>OUROuninstaller</Product>
 		<AssemblyTitle>Remove large amounts of unwanted applications quickly</AssemblyTitle>
 
 		<ApplicationIcon>Resources\logo.ico</ApplicationIcon>
@@ -55,6 +56,9 @@
 		<ProjectReference Include="..\PortableSettingsProvider\PortableSettingsProvider.csproj" />
 		<ProjectReference Include="..\SimpleTreeMap\SimpleTreeMap.csproj" />
 		<ProjectReference Include="..\UninstallTools\UninstallTools.csproj" />
+		<!-- Helper exes the uninstall strings point at (Steam games, Store apps); built next to the main exe -->
+		<ProjectReference Include="..\SteamHelper\SteamHelper.csproj" ReferenceOutputAssembly="false" />
+		<ProjectReference Include="..\StoreAppHelper\StoreAppHelper.csproj" ReferenceOutputAssembly="false" />
 	</ItemGroup>
 
 	<ItemGroup>

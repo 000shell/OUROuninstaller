@@ -1,68 +1,42 @@
-[![Donate](https://img.shields.io/badge/donate-paypal-brightgreen.svg)](http://klocmansoftware.weebly.com/donate.html)
-[![GitHub release](https://img.shields.io/github/release/klocman/Bulk-Crap-Uninstaller.svg)](https://github.com/Klocman/Bulk-Crap-Uninstaller/releases)
-[![license](https://img.shields.io/github/license/klocman/Bulk-Crap-Uninstaller.svg)](https://github.com/Klocman/Bulk-Crap-Uninstaller/blob/master/Licence.txt)
+# OUROuninstaller
 
-### [:warning: Looking for maintainers :warning:](https://github.com/Klocman/Bulk-Crap-Uninstaller/discussions/289)
+OUROuninstaller is a program uninstaller for Windows. It is a fork of
+[Bulk Crap Uninstaller (BCU)](https://github.com/Klocman/Bulk-Crap-Uninstaller) by Marcin Szeniak,
+with a fixed dark theme, smooth animations and a Rust engine for the fast parts.
 
-# Bulk Crap Uninstaller
-Bulk Crap Uninstaller (or BCUninstaller) is a free (as in speech) program uninstaller. It excels at removing large amounts of applications with minimal user input. It can clean up leftovers, detect orphaned applications, run uninstallers according to premade lists, and much more! Even though BCU was made with IT pros in mind, it can be used by anyone with a basic understanding of how applications are installed/uninstalled in Windows.
+All uninstalling, leftover cleaning and detection features come from BCU. Read BCU's original
+readme in [doc/BCU-README.md](doc/BCU-README.md) and its manual in [doc/](doc/).
 
-BCU is fully compatible with Windows Store Apps, Steam, Windows Features and has special support for many uninstalling systems (NSIS, InnoSetup, Msiexec, and many other). Check below for a full list of functions.
+## What is different from BCU
 
-Bulk Crap Uninstaller is licensed under Apache 2.0 open source license, and can be used in both private and commercial settings for free and with no obligations, as long as no conditions of the license are broken.
+- **Dark theme fixes**: readable column headers, light icons on the toolbars and menus, a light
+  outline around dark app icons, and a dark loading screen for the app list.
+- **Animations**: windows open with a short pop-in and close with a fade, tabs slide when you
+  switch them, menus fade in, and changing the color mode crossfades into the new theme.
+  The animations are paced by the display compositor, so they follow the monitor's refresh rate.
+- **Smooth scrolling**: the mouse wheel scrolls the app list pixel by pixel instead of jumping.
+- **Rust engine** (`engine/`): registry, Steam and Windows Store scanning and the leftover
+  scanners run in Rust (`bcu_ffi.dll`). If the DLL is missing, the original C# code runs instead.
+- New name and gold coin icon. The update check and usage statistics of BCU are removed.
 
-[Visit the official homepage](https://www.bcuninstaller.com/) to see the full list of quirks and features!
+Set `OURO_NO_ANIM=1` to turn the animations off.
 
-[Read the online documentation](https://htmlpreview.github.io/?https://github.com/Klocman/Bulk-Crap-Uninstaller/blob/master/doc/BCU_manual.html) if you have any questions or issues (the help file included with all releases). If you didn't find an answer to your question, feel free to [open a new issue](https://github.com/Klocman/Bulk-Crap-Uninstaller/issues/new).
+## Building
 
-## Download
-You can get the latest version from the releases page. Alternatively you can download it from one of these hosts:
-- [Download from dAppCDN](https://dappcdn.com/download/utilities/bulk-crap-uninstaller)
-- [Download from SourceForge](https://sourceforge.net/projects/bulk-crap-uninstaller/)
-- [Download from FossHub](https://www.fosshub.com/Bulk-Crap-Uninstaller.html)
+Requirements: Visual Studio 2022 Build Tools (.NET 9 SDK) and the Rust toolchain (`cargo`).
 
-#### What are the different variants?
-- Setup - Installs BCU as a normal application. If your system is missing the required .NET runtime, it is automatically installed as well.
-- Portable - Self-contained version that does not require the .NET runtime to run. It includes a runtime which is why the file size is so large.
-- net - Stand-alone portable version that requires the .NET runtime to be installed. Much smaller file size than the full Portable version.
+```
+MSBuild source\BulkCrapUninstaller\BulkCrapUninstaller.csproj -restore -p:Configuration=Release -p:Platform=x64
+```
 
-#### Nightly builds
-If you want to get the latest features and fixes as soon as they are available, you can download a nightly build from the [actions page](https://github.com/Klocman/Bulk-Crap-Uninstaller/actions/workflows/ci.yaml).
+The build runs `cargo build --release -p bcu-ffi` in `engine/` and copies the DLL next to
+`bin\Release\x64\OUROuninstaller.exe`.
 
-## System requirements
-#### BCUninstaller v6
-- Earliest supported OS: Windows 10 (may work on Windows 7)
-- Requirements: .NET 8 desktop runtime (not needed for portable)
+## Credits and license
 
-To get this version download the latest release from the links below.
+OUROuninstaller is based on Bulk Crap Uninstaller, Copyright (c) Marcin Szeniak,
+<https://github.com/Klocman/Bulk-Crap-Uninstaller>. Both are licensed under the Apache License 2.0
+(see [Licence.txt](Licence.txt) and [NOTICE](NOTICE)).
 
-_*Note: Since none of the supported systems have x86 versions, v6 releases no longer include an x86 build. If you need one you can still compile it yourself, or you can use the AnyCPU build instead._
-
-#### BCUninstaller v5
-- Earliest supported OS: Windows 7 SP1 with all Platform Updates (KB2670838, KB2533623, etc.)
-- Requirements: .NET 6 desktop runtime (not needed for portable)
-
-If you get a DLL error on startup then try running Windows Update. If you get a framework error, install .NET6 either manually or through Windows Update.
-
-To get this version download the [latest available 5.x release](https://github.com/Klocman/Bulk-Crap-Uninstaller/releases/tag/v5.9).
-
-_*Note: The Portable version does not require the .NET6 runtime to be installed, since it is included (that's why the portable version is so large)._
-
-#### BCUninstaller v1 - v4
-- Earliest supported OS: Windows XP (XP support may be dodgy in later releases)
-- Requirements: .Net Framework 4.5 (some versions can run on .Net Framework 3.5 with reduced functionality)
-
-Make sure you have .Net Framework 4.5 installed with all available updates for your system (it is not installed on XP by default).
-
-To get this version compile the [legacy 4.x branch](https://github.com/Klocman/Bulk-Crap-Uninstaller/tree/legacy-4.x) or download the [latest available 4.x release](https://github.com/Klocman/Bulk-Crap-Uninstaller/releases/tag/v4.16).
-
-## How can I help?
-Please check the [contribution](CONTRIBUTING.md) notes!
-
-## Compiling
-Development is done on Visual Studio 2022. The solution should just load and build without doing anything extra, provided necessary VS features are installed.
-The installer is compiled with InnoSetup v6.4. To make a release you have to first run the `publish.bat` script.
-
-## Screenshots
-![preview](../gh-pages/assets/1.png)
-![preview](../gh-pages/assets/4.png)
+OUROuninstaller is not affiliated with or supported by the BCU project. Do not report
+OUROuninstaller issues to BCU.

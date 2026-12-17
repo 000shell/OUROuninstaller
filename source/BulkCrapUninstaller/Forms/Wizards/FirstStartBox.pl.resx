@@ -130,7 +130,7 @@
     <value>Zakończ konfigurację</value>
   </data>
   <data name="p5finishContact.Text" xml:space="preserve">
-    <value>Teraz możesz zacząć używać BCUninstaller. Jeśli masz jakieś pytania lub sugestie dotyczące nowych funkcji programu kliknij poniższy link.</value>
+    <value>Teraz możesz zacząć używać OUROuninstaller. Jeśli masz jakieś pytania lub sugestie dotyczące nowych funkcji programu kliknij poniższy link.</value>
   </data>
   <data name="p5LinkContact.Text" xml:space="preserve">
     <value>Otwórz formularz kontaktowy</value>
@@ -148,7 +148,7 @@
     <value>Dostęp do sieci</value>
   </data>
   <data name="p4netDesc.Text" xml:space="preserve">
-    <value>BCUninstaller może próbować połączyć się z Internetem z następujących powodów:</value>
+    <value>OUROuninstaller może próbować połączyć się z Internetem z następujących powodów:</value>
   </data>
   <data name="p4netDesc1.Text" xml:space="preserve">
     <value>● Aby wyszukać aktualizacje.</value>
@@ -160,7 +160,7 @@
     <value>● Aby wysłać anonimowe dane statystyczne.</value>
   </data>
   <data name="p4netErrors.Text" xml:space="preserve">
-    <value>Za każdym razem po wystąpieniu błędu wystąpi zapytanie o przesłanie raportu. Możesz sprawdzić jakie dane przesyłane są w raportach o błędach i w danych statystycznych sprawdzając pliki XML w katalogu BCUninstaller. Przesyłane dane nie są udostępnianie osobom trzecim.</value>
+    <value>Za każdym razem po wystąpieniu błędu wystąpi zapytanie o przesłanie raportu. Możesz sprawdzić jakie dane przesyłane są w raportach o błędach i w danych statystycznych sprawdzając pliki XML w katalogu OUROuninstaller. Przesyłane dane nie są udostępnianie osobom trzecim.</value>
   </data>
   <data name="checkBoxUpdateSearch.Text" xml:space="preserve">
     <value>Automatycznie sprawdź aktualizacje przy starcie aplikacji</value>
@@ -172,7 +172,7 @@
     <value>Automatycznie przesyłaj dane statystyczne</value>
   </data>
   <data name="p4netUsageAdd.Text" xml:space="preserve">
-    <value>Wysyłanie tych statystyk pomoże usprawnić działanie BCUninstaller.</value>
+    <value>Wysyłanie tych statystyk pomoże usprawnić działanie OUROuninstaller.</value>
   </data>
   <data name="pCorTitle.Text" xml:space="preserve">
     <value>Uszkodzone dezinstalatory</value>
@@ -209,7 +209,7 @@ Jeśli oryginalny dezinstalator nie zostanie znaleziony będziesz musiał skorzy
     <value>Użytkownicy zaawansowani</value>
   </data>
   <data name="p3advDesc.Text" xml:space="preserve">
-    <value>BCUninstaller może być używany jako podstawowy dezinstalator. Większość jego funkcji przeznaczona jest dla użytkowników zaawansowanych. Postępuj ostrożnie!</value>
+    <value>OUROuninstaller może być używany jako podstawowy dezinstalator. Większość jego funkcji przeznaczona jest dla użytkowników zaawansowanych. Postępuj ostrożnie!</value>
   </data>
   <data name="p3advSyscompTitle.Text" xml:space="preserve">
     <value>Komponenty systemu</value>
@@ -270,7 +270,7 @@ jako "chronione"</value>
     <value>Zweryfikowane dezinstalatory są zaznaczone na zielone, niezweryfikowane na niebiesko. Uwaga: Weryfikacja może zając dużo czasu.</value>
   </data>
   <data name="p1welcomeHeading.Text" xml:space="preserve">
-    <value>Witaj w BCUninstaller!</value>
+    <value>Witaj w OUROuninstaller!</value>
   </data>
   <data name="p1welcomeSubheading.Text" xml:space="preserve">
     <value>Ten kreator pomoże ci w szybkiej konfiguracji programu.</value>
@@ -285,13 +285,13 @@ jako "chronione"</value>
     <value>Zastosuj</value>
   </data>
   <data name="p1languageExtradetails.Text" xml:space="preserve">
-    <value>Jeśli chcesz pomóc w tłumaczeniu BCUninstaller na swój język, kliknij na link poniżej i skontaktuj się ze mną. Każda pomoc jest mile widziana!</value>
+    <value>Jeśli chcesz pomóc w tłumaczeniu OUROuninstaller na swój język, kliknij na link poniżej i skontaktuj się ze mną. Każda pomoc jest mile widziana!</value>
   </data>
   <data name="p1linkLabelContact.Text" xml:space="preserve">
     <value>Otwórz formularz kontaktowy</value>
   </data>
   <data name="$this.Text" xml:space="preserve">
-    <value>Witaj w BCUninstaller</value>
+    <value>Witaj w OUROuninstaller</value>
   </data>
   <data name="label2.Text" xml:space="preserve">
     <value>ulk crap

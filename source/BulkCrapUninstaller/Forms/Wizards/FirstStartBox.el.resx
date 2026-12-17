@@ -139,7 +139,7 @@
     <value>Ολοκλήρωση ρυθμίσεων</value>
   </data>
   <data name="p5finishContact.Text" xml:space="preserve">
-    <value>Μπορείτε τώρα να αρχίσετε να χρησιμοποιείτε το BCUninstaller. Αν έχετε οποιαδήποτε ερώτηση ή θέλετε να προτείνετε μία νέα δυνατότητα επισκεφθείτε τον παρακάτω σύνδεσμο.</value>
+    <value>Μπορείτε τώρα να αρχίσετε να χρησιμοποιείτε το OUROuninstaller. Αν έχετε οποιαδήποτε ερώτηση ή θέλετε να προτείνετε μία νέα δυνατότητα επισκεφθείτε τον παρακάτω σύνδεσμο.</value>
   </data>
   <data name="p5LinkContact.Text" xml:space="preserve">
     <value>Άνοιγμα της φόρμας επαφής</value>
@@ -157,7 +157,7 @@
     <value>Πρόσβαση στο δίκτυο</value>
   </data>
   <data name="p4netDesc.Text" xml:space="preserve">
-    <value>Το BCUninstaller μπορεί να προσπαθήσει να συνδεθεί στο internet για αυτούς τους λόγους:</value>
+    <value>Το OUROuninstaller μπορεί να προσπαθήσει να συνδεθεί στο internet για αυτούς τους λόγους:</value>
   </data>
   <data name="p4netDesc1.Text" xml:space="preserve">
     <value>● Για αναζήτηση ενημερώσεων προγραμμάτων.</value>
@@ -173,7 +173,7 @@
 </value>
   </data>
   <data name="p4netErrors.Text" xml:space="preserve">
-    <value>Κάθε φορά που συμβαίνει ένα σφάλμα θα ερωτάστε αν θέλετε να το αποστείλετε. Μπορείτε να ελέγξετε τι δεδομένα στέλνονται στις αναφορές σφαλμάτων και χρήσης εξετάζοντας τα αντίστοιχα αρχεία XML στον φάκελο του BCUninstaller. Τα δεδομένα που αποστέλλονται δεν κοινοποιούνται σε τρίτους.</value>
+    <value>Κάθε φορά που συμβαίνει ένα σφάλμα θα ερωτάστε αν θέλετε να το αποστείλετε. Μπορείτε να ελέγξετε τι δεδομένα στέλνονται στις αναφορές σφαλμάτων και χρήσης εξετάζοντας τα αντίστοιχα αρχεία XML στον φάκελο του OUROuninstaller. Τα δεδομένα που αποστέλλονται δεν κοινοποιούνται σε τρίτους.</value>
   </data>
   <data name="checkBoxUpdateSearch.Text" xml:space="preserve">
     <value>Αυτόματος έλεγχος για ενημερώσεις κατά την έναρξη της εφαρμογής</value>
@@ -185,7 +185,7 @@
     <value>Αυτόματη αποστολή ανώνυμων στατιστικών χρήσης</value>
   </data>
   <data name="p4netUsageAdd.Text" xml:space="preserve">
-    <value>Στέλνοντας αυτά τα στατιστικά θα βοηθηθεί η βελτίωση του BCUninstaller.</value>
+    <value>Στέλνοντας αυτά τα στατιστικά θα βοηθηθεί η βελτίωση του OUROuninstaller.</value>
   </data>
   <data name="checkBoxRatings.Text" xml:space="preserve">
     <value>Ενεργοποίηση της βαθμολογίας εφαρμογών από τον χρήστη</value>
@@ -200,7 +200,7 @@
     <value>Κατεστραμμένοι ή ελλιπείς απεγκαταστάτες</value>
   </data>
   <data name="pCorViewInvalid.Text" xml:space="preserve">
-    <value>Σε κάποιες περιπτώσεις οι απεγκαταστάτες μπορεί να καταστραφούν, κάνοντάς τους μη απεγκαταστάσημους. Το BCUninstaller μπορεί να αφαιρέσει αυτές τις καταχωρήσεις εύκολα με την επιλογή "Χειροκίνητη απεγκατάσταση".</value>
+    <value>Σε κάποιες περιπτώσεις οι απεγκαταστάτες μπορεί να καταστραφούν, κάνοντάς τους μη απεγκαταστάσημους. Το OUROuninstaller μπορεί να αφαιρέσει αυτές τις καταχωρήσεις εύκολα με την επιλογή "Χειροκίνητη απεγκατάσταση".</value>
   </data>
   <data name="checkBoxInvalidTest.Text" xml:space="preserve">
     <value>Επισήμανση με χρώμα των μη έγκυρων προγραμμάτων απεγκατάστασης</value>
@@ -224,7 +224,7 @@
     <value>Προχωρημένοι χρήστες</value>
   </data>
   <data name="p3advDesc.Text" xml:space="preserve">
-    <value>Ενώ το BCUninstaller μπορεί να χρησιμοποιηθεί σαν βασικός απεγκαταστάτης, οι περισσότερες από τις λειτουργίες του απευθύνονται σε έμπειρους χρήστες.
+    <value>Ενώ το OUROuninstaller μπορεί να χρησιμοποιηθεί σαν βασικός απεγκαταστάτης, οι περισσότερες από τις λειτουργίες του απευθύνονται σε έμπειρους χρήστες.
 Συνεχίστε με προσοχή !</value>
   </data>
   <data name="p3advSyscompTitle.Text" xml:space="preserve">
@@ -286,7 +286,7 @@
 Προσοχή: Η επαλήθευση μπορεί να πάρει αρκετό χρόνο.</value>
   </data>
   <data name="p1welcomeHeading.Text" xml:space="preserve">
-    <value>Καλωσήρθατε στο BCUninstaller !</value>
+    <value>Καλωσήρθατε στο OUROuninstaller !</value>
   </data>
   <data name="p1welcomeSubheading.Text" xml:space="preserve">
     <value>Αυτός ο οδηγός θα σας κάνει μία γρήγορη επίδειξη και θα βοηθήσει να ρυθμιστεί η εφαρμογή.</value>
@@ -295,13 +295,13 @@
     <value>Επιλεγμένη γλώσσα</value>
   </data>
   <data name="p1languageDesc.Text" xml:space="preserve">
-    <value>Μπορείτε να αναγκάσετε το BCUninstaller να χρησιμοποιήσει συγκεκριμένη τοπική προσαρμογή εάν η προεπιλεγμένη γλώσσα είναι λανθασμένη. Θα πραγματοποιηθεί επανεκκίνηση για να εφαρμοστεί η νέα γλώσσα.</value>
+    <value>Μπορείτε να αναγκάσετε το OUROuninstaller να χρησιμοποιήσει συγκεκριμένη τοπική προσαρμογή εάν η προεπιλεγμένη γλώσσα είναι λανθασμένη. Θα πραγματοποιηθεί επανεκκίνηση για να εφαρμοστεί η νέα γλώσσα.</value>
   </data>
   <data name="buttonLanguageApply.Text" xml:space="preserve">
     <value>Εφαρμογή</value>
   </data>
   <data name="p1languageExtradetails.Text" xml:space="preserve">
-    <value>Αν θέλετε να βοηθήσετε στη μετάφραση του BCUninstaller στη γλώσσα σας, κάντε κλικ στον παρακάτω σύνδεσμο για να έρθετε σε επαφή μαζί μου. Κάθε βοήθεια εκτιμάται ιδιαίτερα !</value>
+    <value>Αν θέλετε να βοηθήσετε στη μετάφραση του OUROuninstaller στη γλώσσα σας, κάντε κλικ στον παρακάτω σύνδεσμο για να έρθετε σε επαφή μαζί μου. Κάθε βοήθεια εκτιμάται ιδιαίτερα !</value>
   </data>
   <data name="p1linkLabelContact.Text" xml:space="preserve">
     <value>Άνοιγμα της φόρμας επαφής</value>

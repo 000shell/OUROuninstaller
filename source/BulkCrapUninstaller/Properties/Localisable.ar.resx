@@ -136,7 +136,7 @@
     <value>لا توجد عناصر تطابق معايير البحث الخاصة بك.</value>
   </data>
   <data name="StrExportHeader" xml:space="preserve">
-    <value>تصدير BCUninstaller
+    <value>تصدير OUROuninstaller
 الناشر | الإصدار | التاريخ | الحجم | السجل | نوع برنامج إلغاء التثبيت | أمر إلغاء التثبيت | أمر إلغاء التثبيت الصامت | ملاحظات</value>
   </data>
   <data name="StrIsPortable" xml:space="preserve">
@@ -214,7 +214,7 @@
     <value>حدث خطأ أثناء التحقق من وجود تحديثات</value>
   </data>
   <data name="MessageBoxes_UpdateFailed_Details" xml:space="preserve">
-    <value>تأكد من أن BCUninstaller غير محظور في جدار الحماية الخاص بك، وأن لديك اتصالاً فعالاً بالإنترنت.
+    <value>تأكد من أن OUROuninstaller غير محظور في جدار الحماية الخاص بك، وأن لديك اتصالاً فعالاً بالإنترنت.
 
 </value>
   </data>
@@ -223,7 +223,7 @@
     <comment>0 is version number</comment>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Details" xml:space="preserve">
-    <value>سيقوم BCUninstaller تلقائيًا بتنزيل التحديث وتطبيقه بعد إعادة التشغيل. يرجى ملاحظة أنك قد تفقد إعداداتك أثناء هذه العملية. 
+    <value>سيقوم OUROuninstaller تلقائيًا بتنزيل التحديث وتطبيقه بعد إعادة التشغيل. يرجى ملاحظة أنك قد تفقد إعداداتك أثناء هذه العملية. 
 
 سجل التغييرات:
 - {0}
@@ -302,7 +302,7 @@
     <value>إذا استمر حدوث الخطأ، حاول الحفظ في مجلد آخر، مثل سطح المكتب.</value>
   </data>
   <data name="MessageBoxes_GetSystemRestoreDescription" xml:space="preserve">
-    <value>يقوم BCUninstaller بإلغاء تثبيت {0} تطبيق(ات)</value>
+    <value>يقوم OUROuninstaller بإلغاء تثبيت {0} تطبيق(ات)</value>
     <comment>0 is the uninstaller count</comment>
   </data>
   <data name="MessageBoxes_Title_Rename_uninstaller" xml:space="preserve">
@@ -349,10 +349,10 @@
     <value>لا يوجد شيء للبحث عنه</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Title" xml:space="preserve">
-    <value>إلغاء تثبيت BCUninstaller</value>
+    <value>إلغاء تثبيت OUROuninstaller</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Message" xml:space="preserve">
-    <value>هل أنت متأكد أنك تريد إلغاء تثبيت BCUninstaller؟</value>
+    <value>هل أنت متأكد أنك تريد إلغاء تثبيت OUROuninstaller؟</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
     <value>يؤسفني أن أراك ترحل! إذا كان لديك دقيقة أو دقيقتان، أرجو أن تترك كلمة عن سبب إلغائك تثبيت BCU على موقعي (http://klocmansoftware.weebly.com/). سأبذل قصارى جهدي لحل أي مشكلة حقيقية.</value>
@@ -448,7 +448,7 @@
     <value>استعادة الإعدادات الافتراضية</value>
   </data>
   <data name="MessageBoxes_ResetSettingsConfirmation_Details" xml:space="preserve">
-    <value>ستفقد جميع إعداداتك بشكل نهائي. سيتعين على BCUninstaller إعادة التشغيل لإتمام هذا الإجراء.</value>
+    <value>ستفقد جميع إعداداتك بشكل نهائي. سيتعين على OUROuninstaller إعادة التشغيل لإتمام هذا الإجراء.</value>
   </data>
   <data name="MessageBoxes_Title_Open_Uninstall_List" xml:space="preserve">
     <value>فتح قائمة إلغاء التثبيت</value>

@@ -136,7 +136,7 @@
     <value>검색 조건과 일치하는 항목이 없습니다.</value>
   </data>
   <data name="StrExportHeader" xml:space="preserve">
-    <value>BCUninstaller 내보내기
+    <value>OUROuninstaller 내보내기
 게시자 | 판번호 | 날짜 | 크기 | 레지스트리 | 제거 프로그램 유형 | 제거 문자열 | 조용한 제거 문자열 | 주석</value>
   </data>
   <data name="StrIsPortable" xml:space="preserve">
@@ -218,7 +218,7 @@
     <value>업데이트를 확인하는 동안 오류가 발생했습니다</value>
   </data>
   <data name="MessageBoxes_UpdateFailed_Details" xml:space="preserve">
-    <value>BCUninstaller가 방화벽에서 차단되어 있지 않은지, 인터넷에 정상적으로 연결되어 있는지 확인하십시오.
+    <value>OUROuninstaller가 방화벽에서 차단되어 있지 않은지, 인터넷에 정상적으로 연결되어 있는지 확인하십시오.
 
 </value>
   </data>
@@ -227,7 +227,7 @@
     <comment>0 is version number</comment>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Details" xml:space="preserve">
-    <value>BCUninstaller가 자동으로 업데이트를 다운로드하고 재시작 후 적용합니다. 이 과정에서 설정이 손실될 수 있으니 참고하시기 바랍니다.
+    <value>OUROuninstaller가 자동으로 업데이트를 다운로드하고 재시작 후 적용합니다. 이 과정에서 설정이 손실될 수 있으니 참고하시기 바랍니다.
 
 바뀐 내역:
 - {0}
@@ -307,7 +307,7 @@
     <value>오류가 지속되면 바탕 화면과 같은 다른 디렉토리에 저장을 시도해 보십시오.</value>
   </data>
   <data name="MessageBoxes_GetSystemRestoreDescription" xml:space="preserve">
-    <value>BCUninstaller가 {0}개의 응용 프로그램을 제거하는 중입니다</value>
+    <value>OUROuninstaller가 {0}개의 응용 프로그램을 제거하는 중입니다</value>
     <comment>0 is the uninstaller count</comment>
   </data>
   <data name="MessageBoxes_Title_Rename_uninstaller" xml:space="preserve">
@@ -354,10 +354,10 @@
     <value>검색할 내용이 없습니다</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Title" xml:space="preserve">
-    <value>BCUninstaller를 제거</value>
+    <value>OUROuninstaller를 제거</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Message" xml:space="preserve">
-    <value>BCUninstaller를 정말 제거하겠습니까?</value>
+    <value>OUROuninstaller를 정말 제거하겠습니까?</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
     <value>떠난다니 아쉽습니다!
@@ -455,7 +455,7 @@
     <value>기본 설정을 복원</value>
   </data>
   <data name="MessageBoxes_ResetSettingsConfirmation_Details" xml:space="preserve">
-    <value>모든 설정이 영구적으로 손실됩니다. 이 작업을 완료하려면 BCUninstaller를 다시 시작해야 합니다.</value>
+    <value>모든 설정이 영구적으로 손실됩니다. 이 작업을 완료하려면 OUROuninstaller를 다시 시작해야 합니다.</value>
   </data>
   <data name="MessageBoxes_Title_Open_Uninstall_List" xml:space="preserve">
     <value>제거 목록을 열기</value>

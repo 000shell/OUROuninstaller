@@ -29,6 +29,9 @@ namespace UninstallTools.Controls
 
         public ImageList IconList { get; private set; }
 
+        /// <summary>Optional hook to restyle app icons (OUROuninstaller uses it for dark mode).</summary>
+        public static Func<Image, Image> Decorator { get; set; }
+
         public object ColumnImageGetter(object rowObj)
         {
             if (rowObj is not ApplicationUninstallerEntry entry || IconList == null)
@@ -61,7 +64,7 @@ namespace UninstallTools.Controls
         /// <exception cref="PlatformNotSupportedException">The current platform is not supported.</exception>
         public void UpdateIconList(IEnumerable<ApplicationUninstallerEntry> objList)
         {
-            IconList = new ImageList();
+            IconList = new ImageList { ColorDepth = ColorDepth.Depth32Bit };
             var windowsPath = Environment.GetFolderPath(Environment.SpecialFolder.System);
             IconList.Images.Add(ApplicationIconKey, SystemIcons.Application);
             IconList.Images.Add(InvalidIconKey, SystemIcons.Exclamation);
@@ -80,7 +83,10 @@ namespace UninstallTools.Controls
                     var image = obj.GetIcon();
                     if (image != null)
                     {
-                        IconList.Images.Add(obj.DisplayName, image);
+                        if (Decorator != null)
+                            IconList.Images.Add(obj.DisplayName, Decorator(new Icon(image, IconList.ImageSize).ToBitmap()));
+                        else
+                            IconList.Images.Add(obj.DisplayName, image);
                     }
                 }
                 catch

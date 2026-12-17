@@ -136,7 +136,7 @@
     <value>Arama kriterinizle eşleşen giriş yok.</value>
   </data>
   <data name="StrExportHeader" xml:space="preserve">
-    <value>BCUninstaller dışa aktarma. Yayıncı | Sürüm | Tarih | Boyut | Kayıt defteri | Kaldırıcı türü | Dizgiyi kaldır | Sessiz kaldırma dizesi | Yorumlar</value>
+    <value>OUROuninstaller dışa aktarma. Yayıncı | Sürüm | Tarih | Boyut | Kayıt defteri | Kaldırıcı türü | Dizgiyi kaldır | Sessiz kaldırma dizesi | Yorumlar</value>
   </data>
   <data name="StrIsPortable" xml:space="preserve">
     <value>Taşınabilir</value>
@@ -204,14 +204,14 @@
     <value>Encountered an error while checking for updates</value>
   </data>
   <data name="MessageBoxes_UpdateFailed_Details" xml:space="preserve">
-    <value>Güvenlik duvarınızda BCUninstaller'ın engellenmediğinden ve çalışan bir internet bağlantınızın olduğundan emin olun.</value>
+    <value>Güvenlik duvarınızda OUROuninstaller'ın engellenmediğinden ve çalışan bir internet bağlantınızın olduğundan emin olun.</value>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Message" xml:space="preserve">
     <value>Yeni sürüm {0} kullanılabilir, şimdi yeni sürüme geçmek istiyor musunuz?</value>
     <comment>0 is version number</comment>
   </data>
   <data name="MessageBoxes_UpdateAskToDownload_Details" xml:space="preserve">
-    <value>BCUninstaller güncellemeyi otomatik olarak indirecek ve yeniden başlattıktan sonra uygulayacaktır. Lütfen ayarlarınızı bu süreçte kaybedebileceğinizi unutmayın.
+    <value>OUROuninstaller güncellemeyi otomatik olarak indirecek ve yeniden başlattıktan sonra uygulayacaktır. Lütfen ayarlarınızı bu süreçte kaybedebileceğinizi unutmayın.
 
 Değişiklikler:
 
@@ -292,7 +292,7 @@ Uyarı: Güncelleme sırasında "Update" klasörü ve BCU dizininin içindeki "U
     <value>Hata devam ederse, örneğin masaüstüne farklı bir dizine kaydetmeyi deneyin.</value>
   </data>
   <data name="MessageBoxes_GetSystemRestoreDescription" xml:space="preserve">
-    <value>BCUninstaller, {0} uygulamasını kaldırıyor</value>
+    <value>OUROuninstaller, {0} uygulamasını kaldırıyor</value>
     <comment>0 is the uninstaller count</comment>
   </data>
   <data name="MessageBoxes_Title_Rename_uninstaller" xml:space="preserve">
@@ -339,10 +339,10 @@ Uyarı: Güncelleme sırasında "Update" klasörü ve BCU dizininin içindeki "U
     <value>Aranacak bir şey yok</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Title" xml:space="preserve">
-    <value>BCUninstaller öğesini kaldır</value>
+    <value>OUROuninstaller öğesini kaldır</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Message" xml:space="preserve">
-    <value>BCUninstaller'ı kaldırmak istediğinizden emin misiniz?</value>
+    <value>OUROuninstaller'ı kaldırmak istediğinizden emin misiniz?</value>
   </data>
   <data name="MessageBoxes_SelfUninstallQuestion_Details" xml:space="preserve">
     <value>Ayrıldığın için üzgünüm! Bir iki dakikanız varsa, lütfen web sitemde BCU'yu kaldırdığınıza dair bir söz bırakın (http://klocmansoftware.weebly.com/). Herhangi bir meşru sorunu çözmek için elimden geleni yapacağım.</value>
@@ -437,7 +437,7 @@ Bu öğeler için "yüksek" kaldırıcıları mı kullanmak istiyorsunuz yoksa g
     <value>Ayarları varsayılan duruma getir</value>
   </data>
   <data name="MessageBoxes_ResetSettingsConfirmation_Details" xml:space="preserve">
-    <value>Tüm ayarlarınız kalıcı olarak kaybolacak. Bu eylemi tamamlamak için BCUninstaller'ın yeniden başlatılması gerekecektir.</value>
+    <value>Tüm ayarlarınız kalıcı olarak kaybolacak. Bu eylemi tamamlamak için OUROuninstaller'ın yeniden başlatılması gerekecektir.</value>
   </data>
   <data name="MessageBoxes_Title_Open_Uninstall_List" xml:space="preserve">
     <value>Yükleme Kaldırma Listesi</value>

@@ -55,8 +55,15 @@
 	    <LastGenOutput>Resources.Designer.cs</LastGenOutput>
 	  </EmbeddedResource>
 	</ItemGroup>
-  <ItemGroup>
-    <!-- Rust port (bcu-rs/crates/bcu-ffi). Optional: without it the C# factories and scanners are used -->
-    <None Include="..\..\..\bcu-rs\target\release\bcu_ffi.dll" Condition="Exists('..\..\..\bcu-rs\target\release\bcu_ffi.dll')" Link="bcu_ffi.dll" CopyToOutputDirectory="PreserveNewest" />
-  </ItemGroup>
+  <!-- Rust engine (engine/crates/bcu-ffi). Built here when cargo is installed; without the DLL the C# code is used -->
+  <PropertyGroup>
+    <RustEngineDir>$(MSBuildThisFileDirectory)..\..\engine\</RustEngineDir>
+    <RustEngineDll>$(RustEngineDir)target\release\bcu_ffi.dll</RustEngineDll>
+  </PropertyGroup>
+  <Target Name="BuildRustEngine" BeforeTargets="BeforeBuild" Condition="Exists('$(RustEngineDir)Cargo.toml')">
+    <Exec Command="cargo build --release -p bcu-ffi" WorkingDirectory="$(RustEngineDir)" ContinueOnError="true" />
+    <ItemGroup>
+      <None Include="$(RustEngineDll)" Condition="Exists('$(RustEngineDll)')" Link="bcu_ffi.dll" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
 </Project>
